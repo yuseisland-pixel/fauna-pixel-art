@@ -46,11 +46,13 @@ python3 tools/fauna.py add --sci 'Genus species' --name 和名 --group beetle \
 python3 tools/fauna.py photo refs/<key>/03.jpg --corner 120,340 --dot 25 --cells 0,0,32,16
 ```
 
+負の値で始まるときは、`--corner=-10,340` のように `=` でつなぐ。
+
 描いた後は `--sprite <key>` で、同じ方眼に絵を並べて比べる。`write_sprite` は枠の余白を切り詰めるので、表示された切り詰めの数に `--dot` を掛けて `--corner` に加える。
 
 ## 6. 描く
 
-`out/<key>.py` に `lib/canvas.py` を使用するスクリプトを書き、`PYTHONPATH=tools python3 out/<key>.py` で実行する。
+`out/<key>.py` に `tools/lib/canvas.py` を使用するスクリプトを書き、`PYTHONPATH=tools python3 out/<key>.py` で実行する。
 
 1. 描く特徴を 3〜5 個に決める。似た種との違いを 1 つ以上含める。
 2. 影絵、ベタ塗り、陰、輪郭、模様と目、光沢の順に描く。画風は [style.md](style.md)。
@@ -64,11 +66,11 @@ python3 tools/fauna.py photo refs/<key>/03.jpg --corner 120,340 --dot 25 --cells
 python3 tools/fauna.py fmt <key>
 python3 tools/fauna.py check <key>
 python3 tools/fauna.py inspect <key>
-python3 tools/fauna.py preview <key> --shot out/<key>.png --zoom 4
+python3 tools/fauna.py preview <key> --shot out/<key>-field.png --zoom 4
 python3 tools/fauna.py field
 ```
 
-`inspect` と `field` の読み方は [field.md](field.md) にある。`field` は 1〜3 分かかるので、コマンドの制限時間を 5 分以上にする。複数の種を描いたら最後に 1 回実行する。
+`inspect` と `field` の読み方は [field.md](field.md) にある。`field` は 1〜3 分かかるので、コマンドの制限時間を 5 分以上にする。複数の種を描いたら最後に 1 回実行する。失敗した項目のみを検査し直すときは、`field plan`・`field sim`・`field cycle` のどれかを実行する。項目ごとの番号は field.md の表にある。
 
 ## 8. 点検を受ける
 
@@ -91,5 +93,5 @@ python3 tools/fauna.py field
 ## 並行して描く
 
 - 1 つの担当が 1 種を描く。ほかの担当の `species/<key>/` を変更しない。
-- 画像を保存するコマンドに `--out out/<key>` を指定し、保存先を種ごとに分割する。
+- 画像を保存するコマンドに `--out out/<key>` を指定し、保存先を種ごとに分割する。`export-png` には `--out` がないので `--png out/<key>/<ファイル名>` を指定する。`preview` の画像の保存先は `--shot` で指定する。
 - 始める前に、担当する種をブランチごとに決める。

@@ -111,7 +111,7 @@
 | ★ | ギンボシザトウムシ | Pseudogagrella amamiana | spider | trunk log | walk | night | 5-11 | 5 |  |
 | ★ | オオアカザトウムシ | Epedanellus tuberculatus | spider | trunk forest_floor | walk | night | 5-10 | 5 | 写真が少ない |
 |  | トラマイマイ | Euhadra peliomphala nimbosa | snail | forest_floor shrub trunk | crawl | both | 4-11 | 45 | `refs` の写真は全部の亜種 |
-|  | コハクオナジマイマイ | Bradybaena pellucida | snail | meadow shrub | crawl | both | 5-11 | 25 |  |
+|  | コハクオナジマイマイ | Bradybaena pellucida | snail | meadow shrub | crawl | both | 4-10 | 25 | 成貝は 7〜10 月。4〜6 月は幼貝（Nyumura & Asami 2015） |
 |  | ベッコウマイマイ | Bekkochlamys perfragilis | snail | forest_floor shrub | crawl | night | 4-11 | 25 |  |
 |  | チリメンマイマイ | Satsuma rugosa | snail | forest_floor | crawl | night | 4-11 | 30 | 写真が少ない |
 |  | オオシマケマイマイ | Plectotropis kiusiuensis oshimana | snail | forest_floor rock | crawl | night | 4-11 | 25 | 写真が少ない |
@@ -129,9 +129,9 @@
 | ★ | ノウタケ | Calvatia craniiformis | mushroom | forest_floor meadow | sway | both | 6-10 | 100 |  |
 | ★ | ツノマタタケ | Dacrymyces spathularius | mushroom | log | sway | both | 5-10 | 15 | `refs` は `--sci 'Dacryopinax spathularia'` |
 | ★ | オジギソウ | Mimosa pudica | flower | meadow | sway | both | 7-10 | 250 |  |
-| ★ | ユウスゲ | Hemerocallis citrina var. vespertina | flower | meadow | sway | night | 7-9 | 1000 |  |
+| ★ | ユウスゲ | Hemerocallis citrina var. vespertina | flower | meadow | sway | night | 7-9 | 1000 | 幅 412 px 以下の画面に表示されない |
 | ★ | マイヅルソウ | Maianthemum dilatatum | flower | forest_floor | sway | both | 5-10 | 150 |  |
-| ★ | ヒメゴショウ | Peperomia tetraphylla | flower | canopy rock | sway | both | 一年中 | 60 |  |
+| ★ | ヒメゴショウ | Peperomia tetraphylla | flower | canopy rock | sway | both | 一年中 | 60 | 高さは 32 ドットまで |
 | ★ | ツノギリソウ | Hemiboea bicornuta | flower | forest_floor rock | sway | both | 8-10 | 300 |  |
 |  | ツルラン | Calanthe triplicata | flower | forest_floor | sway | both | 7-9 | 600 |  |
 |  | ヤマジノホトトギス | Tricyrtis affinis | flower | forest_floor | sway | both | 8-10 | 400 |  |

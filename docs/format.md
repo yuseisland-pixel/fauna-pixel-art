@@ -5,7 +5,7 @@
 | ファイル | 内容 | 書き方 |
 | --- | --- | --- |
 | `cast.json` | 種の行 | `add` で作成し、手で編集する |
-| `sprite.json` | 絵 | `lib/canvas.py` か `import-png` で書く |
+| `sprite.json` | 絵 | `tools/lib/canvas.py` か `import-png` で書く |
 | `notes.md` | 出典・測った比・補完した部分・要望 | `add` で作成し、手で書く |
 
 編集した後に `python3 tools/fauna.py fmt` で形を整え、`check` で検査する。`check` の誤りは 0 にする。注意は修正するか、理由を `notes.md` に書く。
@@ -68,7 +68,7 @@
 | `anchor` | 絵 | 接地点か体の中心の `[x, y]`。左上が `[0, 0]` |
 | `facing` | 絵・アニメ | 頭の向き。`right`・`left`・`up`・`down` |
 | `mirror` | 絵 | `false` なら左右に反転しない |
-| `anims_other` `anchor_other` | 絵 | 逆の側から見た絵と接地点。`mirror: false` の種に書く |
+| `anims_other` `anchor_other` | 絵 | 逆の側から見た絵と接地点。`mirror: false` の種に書く。`anims` と同じ幅と高さの枠に、頭を `facing` と逆の向きに描く |
 | `fps` | アニメ | 1 秒のコマの数。30 まで |
 | `hold` | アニメ | コマごとの長さ。`1/fps` の何倍か |
 | `dx` | アニメ | そのコマに変わるときに進むドット数。0 以上 |
@@ -95,6 +95,8 @@
 ## 絵を書くスクリプト
 
 `tools/lib/canvas.py` の `Canvas` に層ごとに描き、`write_sprite` で保存する。枠の切り詰めと `legend` は自動で行う。使用例はファイルの先頭にある。スクリプトは `out/` に保存し、コミットしない。
+
+左右に反転しない種は、`write_sprite` に `mirror=False`、逆の側から見た絵 `other`、その接地点 `anchor_other` を渡す。`anchor_other` は必ず渡す。省略すると `anchor` と同じ点になり、逆の向きの絵の位置がずれる。
 
 PNG で描くときは、`export-png` で書き出した画像を編集し、`import-png` で読み込む。シートは 1 行が 1 つのアニメ、1 列が 1 コマで、背景は透明。新しい絵には `--cell`・`--rows`・`--fps` を指定する。`hold`・`dx`・`dy` とアニメごとの `facing` は、読み込んだ後に `sprite.json` に書く。
 

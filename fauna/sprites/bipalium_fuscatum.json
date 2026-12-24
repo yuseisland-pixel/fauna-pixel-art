@@ -1,0 +1,77 @@
+{
+  "key": "bipalium_fuscatum",
+  "w": 48,
+  "h": 7,
+  "anchor": [24, 6],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "L": "brown_6",
+    "M": "brown_5",
+    "D": "brown_4",
+    "q": "mauve_4",
+    "r": "mauve_3",
+    "R": "mauve_2",
+    "Q": "mauve_1"
+  },
+  "anims": {
+    "idle": {"fps": 2, "hold": [6, 3], "frames": [
+      [
+        "................................................",
+        "............................................MLL.",
+        ".............................................LLD",
+        "..........................................LLLLLD",
+        ".......rrrrrqqqqqrrrrrrrqqqrrrrrrrrMLLLLLLMMMMMD",
+        "...rrrrRRRRRRRRRRRRRRRRRRRRRRRRRRMMMMMMMMM...MMD",
+        "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQDDDDDDDDDD....DMD."
+      ],
+      [
+        "............................................MLL.",
+        ".............................................LLD",
+        "..........................................LLLLLD",
+        ".......................................LLLMMMMMD",
+        ".......rrrrrqqqqqrrrrrrrqqqrrrrrrrrMLLLMMM...MMD",
+        "...rrrrRRRRRRRRRRRRRRRRRRRRRRRRRRMMMMMMD....DMD.",
+        "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQDDDDDDDDD........."
+      ]
+    ]},
+    "move": {"fps": 3, "frames": [
+      [
+        "................................................",
+        "............................................MLL.",
+        ".............................................LLD",
+        "..........................................LLLLLD",
+        ".......rrrrrqqqqqrrrrrrrqqqrrrrrrrrMLLLLLLMMMMMD",
+        "...rrrrRRRRRRRRRRRRRRRRRRRRRRRRRRMMMMMMMMM...MMD",
+        "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQDDDDDDDDDD....DMD."
+      ],
+      [
+        "................................................",
+        ".............................................MLL",
+        ".............................................LLD",
+        "..........................................LLLLLD",
+        ".......rrrrrqqqqqrrrrrrrqqqrrrrrrrrMLLLLLLMMMMMD",
+        "...rrrrRRRRRRRRRRRRRRRRRRRRRRRRRRMMMMMMMMM..MMD.",
+        "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQDDDDDDDDDD...DMD.."
+      ],
+      [
+        "................................................",
+        "............................................MLL.",
+        ".............................................LLD",
+        "..........................................LLLLLD",
+        ".......rrrrrqqqqqrrrrrrrqqqrrrrrrrrMLLLLLLMMMMMD",
+        "...rrrrRRRRRRRRRRRRRRRRRRRRRRRRRRMMMMMMMMM...MMD",
+        "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQDDDDDDDDDD....DMD."
+      ],
+      [
+        "................................................",
+        "...........................................MLL..",
+        "............................................LLLD",
+        "..........................................LLLLLD",
+        ".......rrrrrqqqqqrrrrrrrqqqrrrrrrrrMLLLLLLMMMMMD",
+        "...rrrrRRRRRRRRRRRRRRRRRRRRRRRRRRMMMMMMMMM...MMD",
+        "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQDDDDDDDDDD.....DMD"
+      ]
+    ]}
+  }
+}

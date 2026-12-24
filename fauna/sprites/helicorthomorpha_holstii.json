@@ -1,0 +1,88 @@
+{
+  "key": "helicorthomorpha_holstii",
+  "w": 32,
+  "h": 8,
+  "anchor": [16, 7],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "K": "ink",
+    "d": "chestnut_1",
+    "b": "chestnut_2",
+    "B": "chestnut_3",
+    "p": "rosybrown_5",
+    "P": "cream_1",
+    "q": "rosybrown_4",
+    "o": "orange_3",
+    "L": "rosybrown_3",
+    "a": "brown_5",
+    "A": "brown_4",
+    "h": "chestnut_4"
+  },
+  "anims": {
+    "idle": {"fps": 2, "hold": [5, 2], "frames": [
+      [
+        "...q..q..q..q..q..q..q..q.q.....",
+        ".ddbBdbBdbBdbBdbBdbBdbBdbBbBb...",
+        "dbKPpKPpKPpKPpKPpKPpKPpKPpbbBA..",
+        "dbKpoKpoKpoKpoKpoKpoKpoKpopbhha.",
+        ".dddddddddddddddddddddddddddhdaa",
+        "...LL.LL.LL.LL.LL.LL.LL.LL.....a",
+        "...L.L.q.q...q.L.L.q.q...q......",
+        "...L.L.q.q...q.L.L.q.q...q......"
+      ],
+      [
+        "...q..q..q..q..q..q..q..q.q.....",
+        ".ddbBdbBdbBdbBdbBdbBdbBdbBbBb...",
+        "dbKPpKPpKPpKPpKPpKPpKPpKPpbbBA..",
+        "dbKpoKpoKpoKpoKpoKpoKpoKpopbhhaa",
+        ".dddddddddddddddddddddddddddhd.a",
+        "...LL.LL.LL.LL.LL.LL.LL.LL.....a",
+        "...L.L.q.q...q.L.L.q.q...q......",
+        "...L.L.q.q...q.L.L.q.q...q......"
+      ]
+    ]},
+    "move": {"fps": 8, "dx": [1, 1, 1, 1], "frames": [
+      [
+        "...q..q..q..q..q..q..q..q.q.....",
+        ".ddbBdbBdbBdbBdbBdbBdbBdbBbBb...",
+        "dbKPpKPpKPpKPpKPpKPpKPpKPpbbBA..",
+        "dbKpoKpoKpoKpoKpoKpoKpoKpopbhha.",
+        ".dddddddddddddddddddddddddddhdaa",
+        "...LL.LL.LL.LL.LL.LL.LL.LL.....a",
+        "....LL..qq...q..LL..qq...q......",
+        ".....L...q...q...L...q...q......"
+      ],
+      [
+        "...q..q..q..q..q..q..q..q.q.....",
+        ".ddbBdbBdbBdbBdbBdbBdbBdbBbBb...",
+        "dbKPpKPpKPpKPpKPpKPpKPpKPpbbBA..",
+        "dbKpoKpoKpoKpoKpoKpoKpoKpopbhhaa",
+        ".dddddddddddddddddddddddddddhd.a",
+        "...LL.LL.LL.LL.LL.LL.LL.LL.....a",
+        "....q..LL..qq...q..LL..qq.......",
+        "....q...L...q...q...L...q......."
+      ],
+      [
+        "...q..q..q..q..q..q..q..q.q.....",
+        ".ddbBdbBdbBdbBdbBdbBdbBdbBbBb...",
+        "dbKPpKPpKPpKPpKPpKPpKPpKPpbbBA..",
+        "dbKpoKpoKpoKpoKpoKpoKpoKpopbhhaa",
+        ".dddddddddddddddddddddddddddhd.a",
+        "...LL.LL.LL.LL.LL.LL.LL.LL.....a",
+        "...q...q..LL..qq...q..LL..q.....",
+        "...q...q...L...q...q...L........"
+      ],
+      [
+        "...q..q..q..q..q..q..q..q.q.....",
+        ".ddbBdbBdbBdbBdbBdbBdbBdbBbBb...",
+        "dbKPpKPpKPpKPpKPpKPpKPpKPpbbBA..",
+        "dbKpoKpoKpoKpoKpoKpoKpoKpopbhha.",
+        ".dddddddddddddddddddddddddddhdaa",
+        "...LL.LL.LL.LL.LL.LL.LL.LL.....a",
+        "..L..qq...q..LL..qq...q..Lq.....",
+        "..L...q...q...L...q...q...q....."
+      ]
+    ]}
+  }
+}

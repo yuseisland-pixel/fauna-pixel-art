@@ -1,0 +1,98 @@
+{
+  "key": "diploderma_swinhonis",
+  "w": 49,
+  "h": 10,
+  "anchor": [37, 9],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "K": "olive_1",
+    "D": "olive_2",
+    "o": "olive_3",
+    "L": "olive_4",
+    "P": "olive_5",
+    "y": "yellow_3",
+    "Y": "yellow_4",
+    "u": "yellow_2",
+    "e": "eye_black",
+    "r": "chestnut_3"
+  },
+  "anims": {
+    "idle": {"fps": 4, "hold": [8, 2], "frames": [
+      [
+        ".....................................D..D.D......",
+        "..................................DDDDDDDDDDDDD..",
+        "................................ooDKKKKKKKKoKLoD.",
+        "...........................ooKKoKDDyyYyyYyyoreroD",
+        "......................ooKooDDKKoDooKuyyuyKKLKrKPP",
+        ".................oKKooDDKDoDDKKDKKKDKKKKKKoKPPP..",
+        "...........ooKoooDKKDDKKKKKKKKKK...KoKKK.o.......",
+        ".....ooKKooKKKKKKKKKKK...........Koo......oo.....",
+        "DDDKDKKKKKK.....................Ko.........Ko....",
+        "..............................KDoooD......KDoD..."
+      ],
+      [
+        ".....................................D..D.DDDDD..",
+        "..................................DDDDDDDDDoKLoD.",
+        "................................ooDKKKKKKKKoreroD",
+        "...........................ooKKoKDDyyYyyYyyLKrKPP",
+        "......................ooKooDDKKoDooKuyyuyKKKPPP..",
+        ".................oKKooDDKDoDDKKDKKKDKKKKKKo......",
+        "...........ooKoooDKKDDKKKKKKKKKK...KoKKK.o.......",
+        ".....ooKKooKKKKKKKKKKK...........Koo......oo.....",
+        "DDDKDKKKKKK.....................Ko.........Ko....",
+        "..............................KDoooD......KDoD..."
+      ]
+    ]},
+    "move": {"fps": 12, "dx": [3, 3, 3, 3], "frames": [
+      [
+        ".....................................D..D.D......",
+        "..................................DDDDDDDDDDDDD..",
+        "................................ooDKKKKKKKKoKLoD.",
+        "...........................ooKKoKDDyyYyyYyyoreroD",
+        "......................ooKooDDKKoDooKuyyuyKKLKrKPP",
+        ".................oKKooDDKDoDDKKDKKKDKKKKKKoKPPP..",
+        "...........ooKoooDKKDDKKKKKKKKKKKK.KoKKK.oK......",
+        ".....ooKKooKKKKKKKKKKK........KK....o....o.KK....",
+        "DDDKDKKKKKK..................K......o....o...KK..",
+        "...........................KKKKK..DoooD.DoD..KKK."
+      ],
+      [
+        ".....................................D..D.D......",
+        "..................................DDDDDDDDDDDDD..",
+        "................................ooDKKKKKKKKoKLoD.",
+        "...........................ooKKoKDDyyYyyYyyoreroD",
+        "......................ooKooDDKKoDooKuyyuyKKLKrKPP",
+        ".................oKKooDDKDoDDKKDKKKDKKKKKooKPPP..",
+        ".....ooKKooooKoooDKKDDKKKKKKKKKK.KKKoKKK.Koo.....",
+        "DDDKDKKKKKKKKKKKKKKKKK..........K.oo......K.o....",
+        "..............................KKKoK........DoD...",
+        "...............................DoooD......KKK...."
+      ],
+      [
+        ".....................................D..D.D......",
+        "..................................DDDDDDDDDDDDD..",
+        "................................ooDKKKKKKKKoKLoD.",
+        "...........................ooKKoKDDyyYyyYyyoreroD",
+        "......................ooKooDDKKoDooKuyyuyKKLKrKPP",
+        ".................oKKooDDKDoDDKKDKKKDKKKKKKoKPPP..",
+        ".....ooKKooooKoooDKKDDKKKKKKKKKK.ooKKKKK.oo......",
+        "DDDKDKKKKKKKKKKKKKKKKK.........oo...K...K..ooo...",
+        "..............................o....K....K.....oo.",
+        "............................DoooDKKKKK.KKK....DoD"
+      ],
+      [
+        ".....................................D..D.D......",
+        "..................................DDDDDDDDDDDDD..",
+        "................................ooDKKKKKKKKoKLoD.",
+        "...........................ooKKoKDDyyYyyYyyoreroD",
+        "......................ooKooDDKKoDooKuyyuyKKLKrKPP",
+        ".................oKKooDDKDoDDKKDKKKDoKKKKKoKPPP..",
+        "...........ooKoooDKKDDKKKKKKKKKK..ooKKKK.oK......",
+        ".....ooKKooKKKKKKKKKKK...........oK.......oo.....",
+        "DDDKDKKKKKK....................DoooD......KKo....",
+        "..............................KKKKK........DoD..."
+      ]
+    ]}
+  }
+}

@@ -1,0 +1,336 @@
+/* フィールドの見た目。fauna.css の後に読む。--field-* の変数は field.js、--fauna-world-h などのサイズとずれは fauna.js が書く */
+
+.field {
+    position: relative;
+}
+
+.field-stage {
+    --fauna-z: 1;
+    position: relative;
+    width: 100%;
+    height: var(--fauna-world-h, 0px);
+    background: var(--field-sky, #d2d9cb);
+}
+
+/* 2 段のとき、下の段は上の段が断面の下に空けた余白に重ねる。段の間は field_reserve.js の STAGE_GAP と同じ値 */
+.field-stage + .field-stage {
+    margin-top: calc(12px - var(--field-tail, 0px));
+}
+
+/* フォーカスはピント枠で示す */
+.field .field-stage .fauna-actor:focus-visible {
+    outline: none;
+}
+
+/* field--still はマウスとタッチでラベルを表示しないので生き物を押せなくする */
+.field--still .fauna-layer,
+.field--still .fauna-slot,
+.field--still .fauna-actor {
+    pointer-events: none;
+}
+
+/* 生き物の層と同じ画素の格子に乗せるずれ --fauna-snap-x と --fauna-snap-y は、left と top に加える。理由は fauna.css の先頭に書いた */
+.field-terrain,
+.field-water,
+.field-fore,
+.field-weather {
+    position: absolute;
+    left: var(--fauna-snap-x, 0px);
+    top: var(--fauna-snap-y, 0px);
+    width: var(--field-cw, 100%);
+    height: var(--field-ch, 100%);
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.field-terrain,
+.field-water {
+    z-index: 0;
+}
+
+/* 草の先などと降る雨・雪・落ち葉は生き物より手前、ラベルとピント枠より奥に配置する */
+.field-fore,
+.field-weather {
+    z-index: 2;
+}
+
+.field-notes {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* 地層の名前は箱で囲まず、土より 1 段明るい字で表示する */
+.field-layer {
+    position: absolute;
+    top: var(--ny, 0px);
+    right: var(--nr, 0px);
+    padding: 0 4px;
+    transform: translateY(-50%);
+    color: var(--field-layer-ink);
+    font-family: var(--jp, sans-serif);
+    font-size: calc(12px * var(--field-card-scale, 1));
+    line-height: 1.35;
+}
+
+/* ピント枠は四隅の鉤で描く。i が縁、i::before が芯 */
+.field-focus {
+    --d: var(--fauna-dot, 2px);
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    width: var(--fw, 0px);
+    height: var(--fh, 0px);
+    transform: translate(var(--fx, 0px), var(--fy, 0px));
+    pointer-events: none;
+}
+
+.field-focus[hidden],
+.field-lead[hidden],
+.field-card[hidden],
+.field-card-text > [hidden] {
+    display: none;
+}
+
+/* 鉤を描く辺は角ごとの規則が --t・--r・--b・--l を 1 にして指定する */
+.field-focus i {
+    --t: 0;
+    --r: 0;
+    --b: 0;
+    --l: 0;
+    position: absolute;
+    width: calc(var(--d) * 6);
+    height: calc(var(--d) * 6);
+    border: 0 solid var(--field-halo);
+    border-width: calc(var(--d) * 3 * var(--t)) calc(var(--d) * 3 * var(--r)) calc(var(--d) * 3 * var(--b)) calc(var(--d) * 3 * var(--l));
+}
+
+.field-focus i::before {
+    content: '';
+    position: absolute;
+    width: calc(var(--d) * 4);
+    height: calc(var(--d) * 4);
+    border: 0 solid var(--field-core);
+    border-width: calc(var(--d) * var(--t)) calc(var(--d) * var(--r)) calc(var(--d) * var(--b)) calc(var(--d) * var(--l));
+}
+
+.field-focus i:nth-child(1) {
+    --t: 1;
+    --l: 1;
+    left: calc(var(--d) * -1);
+    top: calc(var(--d) * -1);
+}
+
+.field-focus i:nth-child(1)::before {
+    left: calc(var(--d) * -2);
+    top: calc(var(--d) * -2);
+}
+
+.field-focus i:nth-child(2) {
+    --t: 1;
+    --r: 1;
+    right: calc(var(--d) * -1);
+    top: calc(var(--d) * -1);
+}
+
+.field-focus i:nth-child(2)::before {
+    right: calc(var(--d) * -2);
+    top: calc(var(--d) * -2);
+}
+
+.field-focus i:nth-child(3) {
+    --b: 1;
+    --l: 1;
+    left: calc(var(--d) * -1);
+    bottom: calc(var(--d) * -1);
+}
+
+.field-focus i:nth-child(3)::before {
+    left: calc(var(--d) * -2);
+    bottom: calc(var(--d) * -2);
+}
+
+.field-focus i:nth-child(4) {
+    --b: 1;
+    --r: 1;
+    right: calc(var(--d) * -1);
+    bottom: calc(var(--d) * -1);
+}
+
+.field-focus i:nth-child(4)::before {
+    right: calc(var(--d) * -2);
+    bottom: calc(var(--d) * -2);
+}
+
+/* 引き出し線はピント枠の辺からラベルの辺まで引き、芯の両側に 1 ドットの縁を描く */
+.field-lead {
+    --d: var(--fauna-dot, 2px);
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    box-sizing: content-box;
+    width: var(--lw, 0px);
+    height: var(--lh, 0px);
+    transform: translate(calc(var(--lx, 0px) - var(--d)), var(--ly, 0px));
+    border: solid var(--field-halo);
+    border-width: 0 var(--d);
+    background: var(--field-core);
+    pointer-events: none;
+}
+
+.field-lead.is-h {
+    transform: translate(var(--lx, 0px), calc(var(--ly, 0px) - var(--d)));
+    border-width: var(--d) 0;
+}
+
+/* ラベルには吹き出しの三角を描かない。サイズは --field-card-scale 倍にする */
+.field-card {
+    --k: var(--field-card-scale, 1);
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: calc(10px * var(--k));
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(calc(380px * var(--k)), calc(100% - 12px));
+    padding: calc(8px * var(--k)) calc(12px * var(--k)) calc(8px * var(--k)) calc(8px * var(--k));
+    transform: translate(var(--cx, 0px), var(--cy, 0px));
+    border: 1px solid var(--ink, #24232c);
+    border-width: calc(1px * round(down, var(--k), 1));
+    background: var(--paper, #f7f6f1);
+    color: var(--ink, #24232c);
+    font-family: var(--jp, sans-serif);
+    text-decoration: none;
+}
+
+.field-card:hover {
+    color: var(--ink, #24232c);
+}
+
+.field-card-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: calc(13px * var(--k));
+    line-height: 1.5;
+}
+
+.field-card-name {
+    font-size: calc(16px * var(--k));
+    font-weight: 700;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* 和名のない種の名前と学名は欧文の書体にする。斜体は属名と種小名の <i> のみ */
+.field-card-name.is-latin,
+.field-card-sci {
+    font-family: var(--la, sans-serif);
+    font-weight: 400;
+}
+
+.field-card-sci {
+    font-size: calc(14px * var(--k));
+}
+
+/* ───────── 下の行: 断面の下に空けた余白に重ね、段より手前にして押せるようにする ───────── */
+.field-under {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: calc(var(--field-tail, 0px) * -1);
+    padding: 12px var(--side, 16px) 0;
+}
+
+/* 再生と一時停止の記号は CSS の図形で描く。名前は field.js が aria-label に設定する */
+.field-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+    padding: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+/* 再生と一時停止のボタン */
+.field .field-play {
+    border: 1px solid transparent;
+    background: none;
+    color: var(--field-fg);
+}
+
+.field-play[hidden],
+.field-play > [hidden] {
+    display: none;
+}
+
+.field .field-play:hover {
+    border-color: currentColor;
+}
+
+.field-play-bars {
+    display: flex;
+    gap: 4px;
+}
+
+.field-play-bars i {
+    display: block;
+    width: 4px;
+    height: 12px;
+    background: currentColor;
+}
+
+.field-play-tri {
+    display: block;
+    width: 11px;
+    height: 12px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+@media (max-width: 480px) {
+    .field-card {
+        gap: calc(8px * var(--k));
+        padding: calc(6px * var(--k)) calc(8px * var(--k)) calc(6px * var(--k)) calc(6px * var(--k));
+    }
+
+    .field-card-name {
+        font-size: calc(15px * var(--k));
+    }
+
+    .field-card-text {
+        font-size: calc(12px * var(--k));
+    }
+}
+
+@media (forced-colors: active) {
+    .field-focus i {
+        border-color: Canvas;
+    }
+
+    .field-focus i::before {
+        border-color: CanvasText;
+    }
+
+    .field-lead {
+        border-color: Canvas;
+        background: CanvasText;
+    }
+
+    .field-play-bars i,
+    .field-play-tri {
+        background: ButtonText;
+    }
+}

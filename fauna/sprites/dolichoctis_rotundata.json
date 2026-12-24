@@ -1,0 +1,113 @@
+{
+  "key": "dolichoctis_rotundata",
+  "w": 16,
+  "h": 10,
+  "anchor": [7, 9],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "k": "ink",
+    "d": "gray_1",
+    "g": "gray_2",
+    "h": "gray_3",
+    "s": "sheen",
+    "o": "orange_3",
+    "O": "orange_2",
+    "b": "brown_2",
+    "n": "brown_1",
+    "a": "brown_3",
+    "m": "chestnut_3"
+  },
+  "anims": {
+    "idle": {"fps": 4, "hold": [8, 3], "frames": [
+      [
+        "..............aa",
+        "..gggood.....a..",
+        ".oodddddgg..a...",
+        "dkghshdkkhga....",
+        "kookkkkkkkkkm...",
+        "kOokdoodkkka....",
+        ".kkkkkkk.b..aa..",
+        ".n...b.b..b...aa",
+        "....b..b...b....",
+        "..bb..b.....b..."
+      ],
+      [
+        "................",
+        "..gggood.....aaa",
+        ".oodddddgg..a...",
+        "dkghshdkkhga....",
+        "kookkkkkkkkkm...",
+        "kOokdoodkkka....",
+        ".kkkkkkk.b..aa..",
+        ".n...b.b..b...aa",
+        "....b..b...b....",
+        "..bb..b.....b..."
+      ]
+    ]},
+    "move": {"fps": 8, "dx": [1, 1, 1, 1], "frames": [
+      [
+        "..............aa",
+        "..gggood.....a..",
+        ".oodddddgg..a...",
+        "dkghshdkkhga....",
+        "kookkkkkkkkkm...",
+        "kOokdoodkkka....",
+        ".kkkkkkk.b..aa..",
+        ".n...b.b..b...aa",
+        "....b..b...b....",
+        "..bb..b.....b..."
+      ],
+      [
+        "..............aa",
+        "..gggood.....a..",
+        ".oodddddgg..a...",
+        "dkghshdkkhga....",
+        "kookkkkkkkkkm...",
+        "kOokdoodkkka....",
+        ".kkkkkkk.b..aa..",
+        ".n...b.b..b...aa",
+        "...bb...b.b.....",
+        ".bb........b...."
+      ],
+      [
+        "..............aa",
+        "..gggood.....a..",
+        ".oodddddgg..a...",
+        "dkghshdkkhga....",
+        "kookkkkkkkkkm...",
+        "kOokdoodkkka....",
+        ".kkkkkkk.b..aa..",
+        ".n..bb.b.b....aa",
+        "..bb....b.b.....",
+        "bb......b.b....."
+      ],
+      [
+        "..............aa",
+        "..gggood.....a..",
+        ".oodddddgg..a...",
+        "dkghshdkkhga....",
+        "kookkkkkkkkkm...",
+        "kOokdoodkkka....",
+        ".kkkkkkk.b..aa..",
+        ".n...b.b..bb..aa",
+        "...bb..b....b...",
+        ".......b........"
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        "................",
+        "................",
+        "................",
+        "..gggood........",
+        ".oodddddgg..aa..",
+        "dkghshdkkhga....",
+        "kookkkkkkkkkm...",
+        "kOokdoodkkka....",
+        ".kkkkkkk.b..aa..",
+        "...bb..b..b....."
+      ]
+    ]}
+  }
+}

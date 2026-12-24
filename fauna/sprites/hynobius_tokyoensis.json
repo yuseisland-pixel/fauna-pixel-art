@@ -1,0 +1,97 @@
+{
+  "key": "hynobius_tokyoensis",
+  "w": 43,
+  "h": 8,
+  "anchor": [21, 7],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "K": "rosybrown_1",
+    "b": "rosybrown_2",
+    "B": "rosybrown_3",
+    "k": "mauve_1",
+    "m": "mauve_2",
+    "M": "mauve_3",
+    "P": "mauve_4",
+    "s": "silver_4",
+    "e": "eye_black"
+  },
+  "anims": {
+    "idle": {"fps": 4, "hold": [5, 2], "frames": [
+      [
+        ".......................................Bb..",
+        "...................bBBBBBBBBBBBBBBBBBBBbeb.",
+        "................BBBbbbbsbbbbbsbbbbbbsbbMMMb",
+        ".............BBBbsbbsbbbbbsbbbbsbbbbbbMMPMM",
+        "..........BBBbbsbbbbbbKbbKbsKbsKbbKbbmmMMm.",
+        ".......BBBbsbKKKKmmMsPPMsmMMmsMmMsmPmmm....",
+        "...BBBBKKKKKK.........Mmk.........mMm......",
+        "BBBKKKK..............mMPPPmm....kmmMPP....."
+      ],
+      [
+        ".......................................Bb..",
+        "...................bBBBBBBBBBBBBBBBBBBBbeb.",
+        "................BBBbbbbsbbbbbsbbbbbbsbbMMMb",
+        ".............BBBbsbbsbbbbbsbbbbsbbbbbbMMPMM",
+        "..........BBBbbsbbbbbbKbbKbsKbsKbbKbbmmMMm.",
+        ".......BBBbsbKKKKmmMsPPMsmMMmsMmMsmPmmmmm..",
+        "...BBBBKKKKKK.........Mmk.........mMm......",
+        "BBBKKKK..............mMPPPmm....kmmMPP....."
+      ]
+    ]},
+    "move": {"fps": 6, "dx": [2, 2, 2, 2], "frames": [
+      [
+        ".......................................Bb..",
+        "...................bBBBBBBBBBBBBBBBBBBBbeb.",
+        "................BBBbbbbsbbbbbsbbbbbbsbbMMMb",
+        ".............BBBbsbbsbbbbbsbbbbsbbbbbbMMPMM",
+        "..........BBBbbsbbbbbbKbbKbsKbsKbbKbbmmMMm.",
+        ".......BBBbsbKKKKmmMPPmMsmMMmsMmMsmPmmm....",
+        "...BBBBKKKKKK.......Mm.mk.........mkMm.....",
+        "BBBKKKK............mMPPPmmmm....kmmmmMPP..."
+      ],
+      [
+        ".......................................Bb..",
+        "...................bBBBBBBBBBBBBBBBBBBBbeb.",
+        "................BBBbbbbsbbbbbsbbbbbbsbbMMMb",
+        ".............BBBbsbbsbbbbbsbbbbsbbbbbbMMPMM",
+        "..........BBBbbsbbbbbbKbbKbsKbsKbbKbbmmMMm.",
+        ".......BBBbsbKKKKmmMsPPMsmMMmsMmMsmPmmm....",
+        "...BBBBKKKKKK........mMPP.........kMmm.....",
+        "BBBKKKK..............kmmmm........mMPP....."
+      ],
+      [
+        ".......................................Bb..",
+        "...................bBBBBBBBBBBBBBBBBBBBbeb.",
+        "................BBBbbbbsbbbbbsbbbbbbsbbMMMb",
+        ".............BBBbsbbsbbbbbsbbbbsbbbbbbMMPMM",
+        "..........BBBbbsbbbbbbKbbKbsKbsKbbKbbmmMMm.",
+        ".......BBBbsbKKKKmmMsMPPsmMMmsMmMsmPmmm....",
+        "...BBBBKKKKKK.......mk.Mm.........Mmmk.....",
+        "BBBKKKK............kmmmmMPPP....mMPPkmmm..."
+      ],
+      [
+        ".......................................Bb..",
+        "...................bBBBBBBBBBBBBBBBBBBBbeb.",
+        "................BBBbbbbsbbbbbsbbbbbbsbbMMMb",
+        ".............BBBbsbbsbbbbbsbbbbsbbbbbbMMPMM",
+        "..........BBBbbsbbbbbbKbbKbsKbsKbbKbbmmMMm.",
+        ".......BBBbsbKKKKmmMsPPMsmMMmsMmMsmPmmm....",
+        "...BBBBKKKKKK........kMmm.........mMPP.....",
+        "BBBKKKK..............mMPPP........kmmm....."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        "...........................................",
+        "...........................................",
+        ".......................................Bb..",
+        "...................bBBBBBBBBBBBBBBBBBBBbeb.",
+        "................BBBbbbbsbbbbbsbbbbbbsbbMMMb",
+        ".............BBBbsbbsbbbbbsbbbbsbbbbbbMMPMM",
+        ".......BBBBBBbbsbbbbbbKbbKbsKbsKbbKbbmmMMm.",
+        "BBBbbbbKKKKKKKKKKmPPPMmMsmMMmsMmPPPMmmm...."
+      ]
+    ]}
+  }
+}

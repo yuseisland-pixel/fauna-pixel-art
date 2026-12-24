@@ -1,0 +1,324 @@
+{
+    "version": 1,
+    "place": {"lat": 35.7, "lon": 139.7},
+    "moon": {
+        "place": {"lat": 35.7, "lon": 139.7},
+        "horizon": -0.59,
+        "lux": 0.313,
+        "extinction": 0.28,
+        "covered": ["cloudy", "rain", "heavy_rain", "snow", "fog"]
+    },
+    "factors": [
+        {
+            "key": "season",
+            "label": "月",
+            "values": [
+                {"key": "1", "label": "真冬"},
+                {"key": "2", "label": "晩冬"},
+                {"key": "3", "label": "早春"},
+                {"key": "4", "label": "春"},
+                {"key": "5", "label": "晩春"},
+                {"key": "6", "label": "初夏"},
+                {"key": "7", "label": "真夏"},
+                {"key": "8", "label": "晩夏"},
+                {"key": "9", "label": "初秋"},
+                {"key": "10", "label": "秋"},
+                {"key": "11", "label": "晩秋"},
+                {"key": "12", "label": "初冬"}
+            ]
+        },
+        {
+            "key": "time",
+            "label": "時間帯",
+            "values": [
+                {"key": "late_night", "label": "深夜", "half": "am", "sun": [null, -12], "hours": null, "night": true},
+                {"key": "predawn", "label": "夜明け前", "half": "am", "sun": [-12, -6], "hours": null, "night": true},
+                {"key": "dawn", "label": "夜明け", "half": "am", "sun": [-6, 6], "hours": null, "night": false},
+                {"key": "morning", "label": "朝", "half": null, "sun": [6, null], "hours": [null, 9], "night": false},
+                {"key": "midday", "label": "昼", "half": null, "sun": [6, null], "hours": [9, 15], "night": false},
+                {"key": "afternoon", "label": "夕方", "half": null, "sun": [6, null], "hours": [15, null], "night": false},
+                {"key": "sunset", "label": "夕暮れ", "half": "pm", "sun": [-6, 6], "hours": null, "night": false},
+                {"key": "dusk", "label": "宵", "half": "pm", "sun": [-12, -6], "hours": null, "night": true},
+                {"key": "night", "label": "夜", "half": "pm", "sun": [null, -12], "hours": null, "night": true}
+            ]
+        },
+        {
+            "key": "weather",
+            "label": "天気",
+            "values": [
+                {"key": "clear", "label": "晴れ"},
+                {"key": "cloudy", "label": "くもり"},
+                {"key": "rain", "label": "雨"},
+                {"key": "heavy_rain", "label": "やや強い雨"},
+                {"key": "snow", "label": "雪"},
+                {"key": "fog", "label": "霧"},
+                {"key": "wind", "label": "強風"},
+                {"key": "after_rain", "label": "雨上がり"}
+            ]
+        },
+        {
+            "key": "ground",
+            "label": "積雪",
+            "values": [
+                {"key": "bare", "label": "なし"},
+                {"key": "snow", "label": "あり"}
+            ]
+        },
+        {
+            "key": "temp",
+            "label": "気温",
+            "values": [
+                {"key": "freezing", "label": "氷点下", "max": 0},
+                {"key": "cold", "label": "寒い", "max": 10},
+                {"key": "cool", "label": "涼しい", "max": 15},
+                {"key": "mild", "label": "暖かい", "max": 25},
+                {"key": "hot", "label": "暑い", "max": 30},
+                {"key": "very_hot", "label": "真夏日", "max": null}
+            ]
+        },
+        {
+            "key": "moon",
+            "label": "月の満ち欠け",
+            "values": [
+                {"key": "new", "label": "新月"},
+                {"key": "waxing_crescent", "label": "三日月"},
+                {"key": "first_quarter", "label": "上弦"},
+                {"key": "waxing_gibbous", "label": "満ちていく月"},
+                {"key": "full", "label": "満月"},
+                {"key": "waning_gibbous", "label": "欠けていく月"},
+                {"key": "last_quarter", "label": "下弦"},
+                {"key": "waning_crescent", "label": "有明の月"}
+            ]
+        },
+        {
+            "key": "moonlight",
+            "label": "月明かり",
+            "values": [
+                {"key": "none", "label": "なし"},
+                {"key": "dim", "label": "弱い", "lux": 0.001},
+                {"key": "bright", "label": "明るい", "lux": 0.03}
+            ]
+        },
+        {
+            "key": "dryness",
+            "label": "乾燥",
+            "values": [
+                {"key": "normal", "label": "なし"},
+                {"key": "dry", "label": "あり"}
+            ]
+        },
+        {
+            "key": "dev",
+            "label": "平年との差",
+            "values": [
+                {"key": "colder", "label": "平年より低い"},
+                {"key": "normal", "label": "平年並み"},
+                {"key": "warmer", "label": "平年より高い"}
+            ]
+        }
+    ],
+    "defaults": {"season": "4", "time": "midday", "weather": "clear", "ground": "bare", "dryness": "normal", "dev": "normal"},
+    "climate": {
+        "tmax": [9.8, 10.9, 14.2, 19.4, 23.6, 26.1, 29.9, 31.3, 27.5, 22.0, 16.7, 12.0],
+        "tmin": [1.2, 2.1, 5.0, 9.8, 14.6, 18.5, 22.4, 23.5, 20.3, 14.8, 8.8, 3.8],
+        "diurnal": {
+            "late_night": 0.15,
+            "predawn": 0.05,
+            "dawn": 0,
+            "morning": 0.3,
+            "midday": 0.95,
+            "afternoon": 0.8,
+            "sunset": 0.55,
+            "dusk": 0.4,
+            "night": 0.28
+        },
+        "snow_max": 2
+    },
+    "cycle": {
+        "patterns": {
+            "day": {
+                "steps": ["time", "time", "season", "w1", "time", "time", "w2", "time", "time", "time", "time", "time"],
+                "times": ["dawn", "morning", "midday", "afternoon", "sunset", "dusk", "night", "late_night", "predawn"]
+            },
+            "short": {
+                "steps": ["time", "time", "season", "w1", "time", "w2", "time"],
+                "times": ["dawn", "midday", "sunset", "night"],
+                "match": {
+                    "late_night": "night",
+                    "predawn": "night",
+                    "dawn": "dawn",
+                    "morning": "midday",
+                    "midday": "midday",
+                    "afternoon": "sunset",
+                    "sunset": "sunset",
+                    "dusk": "night",
+                    "night": "night"
+                }
+            },
+            "month_night": {
+                "steps": ["time", "season"],
+                "times": ["midday", "night"],
+                "weather": "clear",
+                "match": {
+                    "late_night": "night",
+                    "predawn": "night",
+                    "dawn": "midday",
+                    "morning": "midday",
+                    "midday": "midday",
+                    "afternoon": "midday",
+                    "sunset": "midday",
+                    "dusk": "night",
+                    "night": "night"
+                }
+            }
+        },
+        "first": 4,
+        "days": {
+            "1": ["clear", "cloudy"],
+            "2": ["snow", "clear"],
+            "3": ["wind", "rain"],
+            "4": ["after_rain", "cloudy"],
+            "5": ["fog", "clear"],
+            "6": ["rain", "cloudy"],
+            "7": ["heavy_rain", "after_rain"],
+            "8": ["clear", "cloudy"],
+            "9": ["wind", "rain"],
+            "10": ["fog", "clear"],
+            "11": ["cloudy", "wind"],
+            "12": ["clear", "snow"]
+        },
+        "plausible": {"snow": [12, 1, 2, 3], "heavy_rain": [6, 7, 8, 9, 10]},
+        "after": {"after_rain": ["rain", "heavy_rain"]},
+        "clock": {
+            "year": 2026,
+            "day": 15,
+            "hours": {
+                "late_night": "02:00",
+                "predawn": "04:30",
+                "dawn": "06:00",
+                "morning": "07:30",
+                "midday": "12:00",
+                "afternoon": "16:00",
+                "sunset": "17:30",
+                "dusk": "18:30",
+                "night": "21:00"
+            }
+        }
+    },
+    "precedence": ["season", "temp", "dev", "dryness", "weather", "ground", "time", "moon", "moonlight"],
+    "activity": {
+        "day": {
+            "late_night": 0,
+            "predawn": 0,
+            "dawn": 0.5,
+            "morning": 1,
+            "midday": 1,
+            "afternoon": 1,
+            "sunset": 0.5,
+            "dusk": 0,
+            "night": 0
+        },
+        "night": {
+            "late_night": 1,
+            "predawn": 0.5,
+            "dawn": 0,
+            "morning": 0,
+            "midday": 0,
+            "afternoon": 0,
+            "sunset": 0.5,
+            "dusk": 1,
+            "night": 1
+        },
+        "both": {
+            "late_night": 1,
+            "predawn": 1,
+            "dawn": 1,
+            "morning": 1,
+            "midday": 1,
+            "afternoon": 1,
+            "sunset": 1,
+            "dusk": 1,
+            "night": 1
+        }
+    },
+    "ladder": [0, 0.3, 1, 2],
+    "groups": [
+        {"key": "web_spider", "match": {"scene": ["web"]}, "conditions": {"weather": {"heavy_rain": 0}}},
+        {"key": "bird", "match": {"group": ["bird"]}, "conditions": {"weather": {"heavy_rain": 0.5}}},
+        {
+            "key": "night_flyer",
+            "match": {"motion": ["flutter", "dart", "fly"], "activity": ["night"]},
+            "conditions": {
+                "weather": {"rain": 0.3, "heavy_rain": 0, "snow": 0, "wind": 0.3},
+                "temp": {"cold": 0, "freezing": 0}
+            }
+        },
+        {
+            "key": "flyer",
+            "match": {"motion": ["flutter", "dart", "fly"]},
+            "conditions": {
+                "weather": {"rain": 0.2, "heavy_rain": 0, "snow": 0, "wind": 0.3},
+                "temp": {"cold": 0, "freezing": 0}
+            }
+        },
+        {
+            "key": "land_snail",
+            "match": {"group": ["snail"], "habitats_none": ["sea", "seabed", "shore", "sand"]},
+            "conditions": {
+                "weather": {
+                    "rain": {"w": 2, "mode": "active", "override": "time"},
+                    "after_rain": {"w": 2, "mode": "active", "override": "time"}
+                },
+                "temp": {
+                    "cold": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+                    "freezing": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]}
+                },
+                "dryness": {"dry": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]}},
+                "rules": [{"when": {"weather": ["clear"], "time": ["morning", "midday", "afternoon"]}, "then": {"mode": "rest"}}]
+            }
+        },
+        {
+            "key": "frog",
+            "match": {"group": ["frog"]},
+            "conditions": {
+                "weather": {"rain": 2, "after_rain": 2, "snow": 0},
+                "temp": {
+                    "cold": {"mode": "hidden", "shelter": ["soil", "log", "root", "stone"]},
+                    "freezing": {"mode": "hidden", "shelter": ["soil", "log", "root", "stone"]}
+                }
+            }
+        },
+        {
+            "key": "snake_lizard",
+            "match": {"group": ["snake_lizard"]},
+            "conditions": {
+                "weather": {"rain": 0.5, "heavy_rain": 0.2, "snow": 0},
+                "temp": {
+                    "cold": {"mode": "hidden", "shelter": ["root", "log", "stone"]},
+                    "freezing": {"mode": "hidden", "shelter": ["root", "log", "stone"]}
+                }
+            }
+        },
+        {
+            "key": "day_walker",
+            "match": {"group": ["beetle", "cicada_bug", "grasshopper"], "activity": ["day"]},
+            "conditions": {"weather": {"rain": 0, "heavy_rain": 0, "snow": 0, "after_rain": 0.3, "wind": 0.3, "cloudy": 0.3}}
+        },
+        {
+            "key": "ground_walker",
+            "match": {"group": ["myriapod", "flatworm", "crab"]},
+            "conditions": {
+                "weather": {
+                    "rain": {"w": 2, "mode": "active", "override": "time"},
+                    "after_rain": {"w": 2, "mode": "active", "override": "time"}
+                },
+                "time": {
+                    "morning": {"mode": "hidden", "shelter": ["log", "stone"]},
+                    "midday": {"mode": "hidden", "shelter": ["log", "stone"]},
+                    "afternoon": {"mode": "hidden", "shelter": ["log", "stone"]}
+                }
+            }
+        },
+        {"key": "mushroom", "match": {"group": ["mushroom"]}, "conditions": {"weather": {"rain": 1.5}}}
+    ]
+}

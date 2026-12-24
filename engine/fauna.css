@@ -1,0 +1,104 @@
+/*
+ * fauna.js が描く生き物の見た目。
+ *
+ * ページが上書きしてよい変数は --fauna-z のみ。生き物の層に使用する z-index で、デフォルト値は 1。
+ * fauna.js が書く変数は、ページが読んでもよいが書かない。
+ *   ルート: --fauna-dot は 1 ドットの CSS px。--fauna-world-w・--fauna-world-h は世界のサイズ。
+ *           --fauna-snap-x・--fauna-snap-y はルートの中身を画素の境目に合わせる 1 画素未満のずれ。
+ *   1 匹: --fauna-x・--fauna-y は位置。--fauna-w・--fauna-h はサイズ。--fauna-hx・--fauna-hy は当たりを広げる幅。
+ *         --fauna-depth は重なり順。
+ * 生き物の層 .fauna-layer と、生き物と同じ格子に乗せる地形の canvas などはルートの中に position: absolute で配置する。
+ * ずれを left・top に加える。
+ * ルートの位置が CSS px の端数になるとき、transform でずらすとブラウザは箱を画素に合わせてからずれを加える。
+ * canvas の縁にある 1 行が地の色と混ざり、ずれが 0.5px のときは 1 画素ずれる。
+ */
+
+.fauna-root {
+    position: relative;
+}
+
+.fauna-clip {
+    overflow: hidden;
+}
+
+.fauna-layer {
+    position: absolute;
+    left: var(--fauna-snap-x, 0px);
+    top: var(--fauna-snap-y, 0px);
+    z-index: var(--fauna-z, 1);
+    width: var(--fauna-world-w, 100%);
+    height: var(--fauna-world-h, 100%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+}
+
+.fauna-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: var(--fauna-depth, 1);
+    margin: 0;
+    padding: 0;
+    /* fauna.js は位置をデバイスピクセルの整数倍にする。拡大と回転はしない */
+    transform: translate(var(--fauna-x, 0px), var(--fauna-y, 0px));
+    transition: opacity 0.4s linear;
+}
+
+.fauna-slot.is-out {
+    opacity: 0;
+}
+
+/* 画面の外へ飛んでいった鳥。戻るまでフォーカスも受けない */
+.fauna-slot[hidden] {
+    display: none;
+}
+
+.fauna-actor {
+    position: relative;
+    display: block;
+    width: var(--fauna-w, 0px);
+    height: var(--fauna-h, 0px);
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* 小型の生き物は当たりを広げる。見た目は変えない */
+.fauna-actor::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--fauna-hy, 0px) * -1);
+    right: calc(var(--fauna-hx, 0px) * -1);
+    bottom: calc(var(--fauna-hy, 0px) * -1);
+    left: calc(var(--fauna-hx, 0px) * -1);
+}
+
+.fauna-actor canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+/* フォーカスの表示はページが描くので outline は描かない */
+.fauna-actor:focus {
+    outline: none;
+}
+
+/* Fauna.paint が描く静止した絵 */
+.fauna-glyph {
+    display: block;
+    width: var(--fauna-w, auto);
+    height: var(--fauna-h, auto);
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fauna-slot {
+        transition: none;
+    }
+}

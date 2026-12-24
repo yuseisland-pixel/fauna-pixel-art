@@ -1,0 +1,124 @@
+{
+  "key": "liocheles_australasiae",
+  "w": 33,
+  "h": 12,
+  "anchor": [16, 11],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "A": "rosybrown_1",
+    "a": "rosybrown_2",
+    "b": "rosybrown_3",
+    "K": "ink",
+    "k": "brown_1",
+    "c": "brown_2",
+    "l": "brown_3",
+    "h": "brown_4"
+  },
+  "anims": {
+    "idle": {"fps": 4, "hold": [8, 3], "frames": [
+      [
+        ".b......................hll......",
+        "a.ak...................lcccclllc.",
+        "a....................llccccc....c",
+        ".a..abbbbbbbbbba...lccc.kcccckkk.",
+        "..aabbababababbKbbcc.............",
+        ".aaAaaAaAaAaAaaaaa...............",
+        ".AaAaaAaAaAaAaaaaAc.....hll......",
+        "..AAAAAAAAAAAAAAA.cl.lllcccclllc.",
+        ".....c...hl.lcl.l..ccccccccc....c",
+        "....c...l..h.ch..h.....kcccccck..",
+        ".......l...l...l.l......kkk......",
+        "......c...c....c..c.............."
+      ],
+      [
+        ".b......................hll..lll.",
+        "a.ak...................lccccl...c",
+        "a....................llccccc.....",
+        ".a..abbbbbbbbbba...lccc.kcccckkk.",
+        "..aabbababababbKbbcc.............",
+        ".aaAaaAaAaAaAaaaaa...............",
+        ".AaAaaAaAaAaAaaaaAc.....hll......",
+        "..AAAAAAAAAAAAAAA.cl.lllcccclllc.",
+        ".....c...hl.lcl.l..ccccccccc....c",
+        "....c...l..h.ch..h.....kcccccck..",
+        ".......l...l...l.l......kkk......",
+        "......c...c....c..c.............."
+      ]
+    ]},
+    "move": {"fps": 6, "dx": [1, 1, 1, 1], "frames": [
+      [
+        ".b......................hll......",
+        "a.ak...................lcccclllc.",
+        "a....................llccccc....c",
+        ".a..abbbbbbbbbba...lccc.kcccckkk.",
+        "..aabbababababbKbbcc.............",
+        ".aaAaaAaAaAaAaaaaa...............",
+        ".AaAaaAaAaAaAaaaaAc.....hll......",
+        "..AAAAAAAAAAAAAAA.cl.lllcccclllc.",
+        "......c..hl.l.l.l..ccccccccc....c",
+        ".....c..l..h..h..h.....kcccccck..",
+        "......ll...l..l...l.....kkk......",
+        ".....c.....c..c....c............."
+      ],
+      [
+        ".b......................hll......",
+        "a.ak...................lcccclllc.",
+        "a....................llccccc....c",
+        ".a..abbbbbbbbbba...lccc.kcccckkk.",
+        "..aabbababababbKbbcc.............",
+        ".aaAaaAaAaAaAaaaaa...............",
+        ".AaAaaAaAaAaAaaaaAc.....hll......",
+        "..AAAAAAAAAAAAAAA.cl.lllcccclllc.",
+        ".....c...hl.lcl.l..ccccccccc....c",
+        "....c..ll..h.ch..h.....kcccccck..",
+        "......c....l...c.l......kkk......",
+        "..........c.......c.............."
+      ],
+      [
+        ".b......................hll......",
+        "a.ak...................lcccclllc.",
+        "a....................llccccc....c",
+        ".a..abbbbbbbbbba...lccc.kcccckkk.",
+        "..aabbababababbKbbcc.............",
+        ".aaAaaAaAaAaAaaaaa...............",
+        ".AaAaaAaAaAaAaaaaAc.....hll......",
+        "..AAAAAAAAAAAAAAA.cl.lllcccclllc.",
+        "....c....hl.l.l.l..ccccccccc....c",
+        "...c....l..hc.h..h.....kcccccck..",
+        ".......l..l....l.l......kkk......",
+        ".......c.c......cc..............."
+      ],
+      [
+        ".b......................hll......",
+        "a.ak...................lcccclllc.",
+        "a....................llccccc....c",
+        ".a..abbbbbbbbbba...lccc.kcccckkk.",
+        "..aabbababababbKbbcc.............",
+        ".aaAaaAaAaAaAaaaaa...............",
+        ".AaAaaAaAaAaAaaaaAc.....hll......",
+        "..AAAAAAAAAAAAAAA.cl.lllcccclllc.",
+        "....c....hl.lcl.l..ccccccccc....c",
+        "........l..h..h..h.....kcccccck..",
+        ".......l..c....l..c.....kkk......",
+        "......c........c................."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        ".................................",
+        ".b...............................",
+        "a.ak.............................",
+        "a..................hll...........",
+        ".a..abbbbbbbbbba..lcccclll.......",
+        "..aabbababababbKbb.kcccckkk......",
+        ".aaAaaAaAaAaAaaaaa...............",
+        ".AaAaaAaAaAaAaaaaA.hll...........",
+        "..AAAAAAAAAAAAAAA.lcccclll.......",
+        ".....c...hl.lcl.l.cccccccck......",
+        "....c...l..h..h.h..kkkkk.........",
+        ".......c..c...c..c..............."
+      ]
+    ]}
+  }
+}

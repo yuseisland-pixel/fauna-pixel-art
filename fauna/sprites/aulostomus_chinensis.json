@@ -1,0 +1,99 @@
+{
+  "key": "aulostomus_chinensis",
+  "w": 56,
+  "h": 8,
+  "anchor": [28, 3],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "m": "red_4",
+    "l": "red_5",
+    "r": "red_3",
+    "o": "orange_4",
+    "i": "orange_3",
+    "k": "eye_black",
+    "x": "ink",
+    "Q": "red_2",
+    "f": "rosybrown_4",
+    "w": "cream_1",
+    "g": "rosybrown_3"
+  },
+  "anims": {
+    "idle": {"fps": 3, "hold": [4, 2], "frames": [
+      [
+        "........ggg.............................................",
+        "......ggfffg............................................",
+        "ff....ffQQQQmmmmmmmmmmmmmmmmmmmmmmmmmmmmmikm............",
+        "fxgmmmmmmmmmlllllllllllllllllllllllllmlllkklmmmm........",
+        "fgglllllllllllllllllllxllllllllllloomlllllllllllmmmmmmx.",
+        "ff....ffQQQQrrrrrrrrrrrrrrrrrrrrrrrrrmmmmmmmmmmmllllllll",
+        "......ggfffg...........................................w",
+        "........ggg............................................."
+      ],
+      [
+        ".........gg.............................................",
+        "......gggffg............................................",
+        "ff....ffQQQQmmmmmmmmmmmmmmmmmmmmmmmmmmmmmikm............",
+        "fxgmmmmmmmmmlllllllllllllllllllllllllmlllkklmmmm........",
+        "fgglllllllllllllllllllxllllllllllloomlllllllllllmmmmmmx.",
+        "ff....ffQQQQrrrrrrrrrrrrrrrrrrrrrrorrmmmmmmmmmmmllllllll",
+        "......gggffg...........................................w",
+        ".........gg............................................."
+      ]
+    ]},
+    "move": {"fps": 6, "dx": [1, 1, 1, 1], "frames": [
+      [
+        "........ggg.............................................",
+        "......ggfffg............................................",
+        "ff....ffQQQQmmmmmmmmmmmmmmmmmmmmmmmmmmmmmikm............",
+        "fxgmmmmmmmmmlllllllllllllllllllllllllmlllkklmmmm........",
+        "fgglllllllllllllllllllxllllllllllloomlllllllllllmmmmmmx.",
+        "ff....ffQQQQrrrrrrrrrrrrrrrrrrrrrrrrrmmmmmmmmmmmllllllll",
+        "......ggfffg...........................................w",
+        "........ggg............................................."
+      ],
+      [
+        ".......ggg..............................................",
+        "......gfffgg............................................",
+        "ff....ffQQQQmmmmmmmmmmmmmmmmmmmmmmmmmmmmmikm............",
+        "fxgmmmmmmmmmlllllllllllllllllllllllllmlllkklmmmm........",
+        "fgglllllllllllllllllllxllllllllllloomlllllllllllmmmmmmx.",
+        ".f....ffQQQQrrrrrrrrrrrrrrrrrrrrrrrrrmmmmmmmmmmmllllllll",
+        "......gfffgg...........................................w",
+        ".......ggg.............................................."
+      ],
+      [
+        "......ggg...............................................",
+        "......fffggg............................................",
+        "ff....ffQQQQmmmmmmmmmmmmmmmmmmmmmmmmmmmmmikm............",
+        "fxgmmmmmmmmmlllllllllllllllllllllllllmlllkklmmmm........",
+        "fgglllllllllllllllllllxllllllllllloomlllllllllllmmmmmmx.",
+        "ff....ffQQQQrrrrrrrrrrrrrrrrrrrrrrrrrmmmmmmmmmmmllllllll",
+        "......fffggg...........................................w",
+        "......ggg..............................................."
+      ],
+      [
+        ".........gg.............................................",
+        "......gggffg............................................",
+        ".f....ffQQQQmmmmmmmmmmmmmmmmmmmmmmmmmmmmmikm............",
+        "fxgmmmmmmmmmlllllllllllllllllllllllllmlllkklmmmm........",
+        "fgglllllllllllllllllllxllllllllllloomlllllllllllmmmmmmx.",
+        "ff....ffQQQQrrrrrrrrrrrrrrrrrrrrrrrrrmmmmmmmmmmmllllllll",
+        "......gggffg...........................................w",
+        ".........gg............................................."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        "........................................................",
+        ".......gggg.............................................",
+        "......ffQQQQmmmmmmmmmmmmmmmmmmmmmmmmmmmmmikm............",
+        "fxgmmmmmmmmmlllllllllllllllllllllllllmlllkklmmmm........",
+        "fgglllllllllllllllllllxllllllllllllomlllllllllllmmmmmmx.",
+        "......ffQQQQrrrrrrrrrrrrrrrrrrrrrrrrrmmmmmmmmmmmllllllll",
+        ".......gggg............................................w",
+        "........................................................"
+      ]
+    ]}
+  }
+}

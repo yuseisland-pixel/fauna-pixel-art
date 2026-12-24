@@ -1,0 +1,208 @@
+{
+  "key": "formosana_formosensis",
+  "w": 37,
+  "h": 10,
+  "anchor": [18, 9],
+  "facing": "left",
+  "mirror": false,
+  "legend": {
+    ".": null,
+    "A": "warmgray_3",
+    "B": "warmgray_4",
+    "C": "warmgray_5",
+    "D": "cream_1",
+    "E": "cream_2",
+    "Q": "silver_5",
+    "q": "silver_4",
+    "p": "silver_3",
+    "y": "brown_4",
+    "x": "brown_5",
+    "Z": "ochre_5",
+    "w": "brown_3",
+    "k": "brown_1"
+  },
+  "anims": {
+    "idle": {"fps": 2, "hold": [6, 2], "frames": [
+      [
+        ".....................................",
+        "....k................................",
+        "....w......BCCCCBBBBCBB..............",
+        ".....w..BEBDDDDDDDCBDDDBBBB..........",
+        ".kyy.w.BEBDDxDDDDCADDxDDCACBB........",
+        "....yyyBEBDDDxCCCCADDDxCACCCCpq......",
+        "....yZZBEBCCCCCCBACCCCCBACCBpQQpq....",
+        "....yZxAEBCCCCCBBACCCCBACCBBpqpQqpqpq",
+        "....yxxxAEEEEEDBABBBBBBABBBpqqpqpQppp",
+        "...wwwwwwABBBBBAAAAAAAAAAAApppppppp.."
+      ],
+      [
+        ".....................................",
+        "....k................................",
+        "....w......BCCCCBBBBCBB..............",
+        ".....w..BEBDDDDDDDCBDDDBBBB..........",
+        "..ky.w.BEBDDxDDDDCADDxDDCACBB........",
+        "....yyyBEBDDDxCCCCADDDxCACCCCpq......",
+        "....yZZBEBCCCCCCBACCCCCBACCBpQQpq....",
+        "....yZxAEBCCCCCBBACCCCBACCBBpqpQqpqpq",
+        "....yxxxAEEEEEDBABBBBBBABBBpqqpqpQppp",
+        "...wwwwwwABBBBBAAAAAAAAAAAApppppppp.."
+      ]
+    ]},
+    "move": {"fps": 4, "dx": [0, 0, 1, 0], "frames": [
+      [
+        ".....................................",
+        "....k................................",
+        "....w......BCCCCBBBBCBB..............",
+        ".....w..BEBDDDDDDDCBDDDBBBB..........",
+        ".kyy.w.BEBDDxDDDDCADDxDDCACBB........",
+        "....yyyBEBDDDxCCCCADDDxCACCCCpq......",
+        "....yZZBEBCCCCCCBACCCCCBACCBpQQpq....",
+        "....yZxAEBCCCCCBBACCCCBACCBBpqpQqpqpq",
+        "....yxxxAEEEEEDBABBBBBBABBBpqqpqpQppp",
+        "...wwwwwwABBBBBAAAAAAAAAAAApppppppp.."
+      ],
+      [
+        ".....................................",
+        "...k.................................",
+        "...w.......BCCCCBBBBCBB..............",
+        "....w...BEBDDDDDDDCBDDDBBBB..........",
+        "kyy.w..BEBDDxDDDDCADDxDDCACBB........",
+        "...yyyyBEBDDDxCCCCADDDxCACCCCpq......",
+        "...yZZZBEBCCCCCCBACCCCCBACCBpQQpq....",
+        "...yZxxAEBCCCCCBBACCCCBACCBBpqpQqpqpq",
+        "...yxxxxAEEEEEDBABBBBBBABBBpqqpqpQppp",
+        "..wwwwwwwABBBBBAAAAAAAAAAAApppppppp.."
+      ],
+      [
+        ".....................................",
+        "....k................................",
+        "....w......BCCCCBBBBCBB..............",
+        ".....w..BEBDDDDDDDCBDDDBBBB..........",
+        ".kyy.w.BEBDDxDDDDCADDxDDCACBB........",
+        "....yyyBEBDDDxCCCCADDDxCACCCCpq......",
+        "....yZZBEBCCCCCCBACCCCCBACCBpQQpq....",
+        "....yZxAEBCCCCCBBACCCCBACCBBpqpQqpqpq",
+        "....yxxxAEEEEEDBABBBBBBABBBpqqpqpQppp",
+        "...wwwwwwABBBBBAAAAAAAAAAAApppppppp.."
+      ],
+      [
+        ".....................................",
+        ".....k...............................",
+        ".....w.....BCCCCBBBBCBB..............",
+        ".....w..BEBDDDDDDDCBDDDBBBB..........",
+        ".kyy.w.BEBDDxDDDDCADDxDDCACBB........",
+        "....yyyBEBDDDxCCCCADDDxCACCCCpq......",
+        "....yZZBEBCCCCCCBACCCCCBACCBpQQpq....",
+        "....yZxAEBCCCCCBBACCCCBACCBBpqpQqpqpq",
+        "....yxxxAEEEEEDBABBBBBBABBBpqqpqpQppp",
+        "...wwwwwwABBBBBAAAAAAAAAAAApppppppp.."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        ".....................................",
+        ".....................................",
+        "...........BCCCCBBBBCBB..............",
+        "........BEBDDDDDDDCBDDDBBBB..........",
+        ".......BEBDDxDDDDCADDxDDCACBB........",
+        ".......BEBDDDxCCCCADDDxCACCCCpq......",
+        ".......BEBCCCCCCBACCCCCBACCBpQQpq....",
+        ".......AEBCCCCCBBACCCCBACCBBpqpQqpqpq",
+        "........AEEEEEDBABBBBBBABBBpqqpqpQppp",
+        ".........ABBBBBAAAAAAAAAAAApppppppp.."
+      ]
+    ]}
+  },
+  "anims_other": {
+    "idle": {"fps": 2, "hold": [6, 2], "frames": [
+      [
+        ".....................................",
+        "................................k....",
+        "..............BBBBBBBBBBBB......w....",
+        "..........BBBBDDDDDDBDDDDDBBB..w.....",
+        "........qpCCCADDDDDADDDDDDDDEB.w.yyk.",
+        "......qpQpCCCADDDDDADDDDDDDDEByyy....",
+        "....qppQpCCBACCCCBACCCCCCCCCEBZZy....",
+        "qqpqpQpqpCCBACCCCBACCCCCCCCCEAxZy....",
+        "ppqpqpqpBBBABBBBBABBBBBBBDEEAxxxy....",
+        "..ppppppAAAAAAAAAAAAAAAABBBAwwwwww..."
+      ],
+      [
+        ".....................................",
+        "................................k....",
+        "..............BBBBBBBBBBBB......w....",
+        "..........BBBBDDDDDDBDDDDDBBB..w.....",
+        "........qpCCCADDDDDADDDDDDDDEB.w.yk..",
+        "......qpQpCCCADDDDDADDDDDDDDEByyy....",
+        "....qppQpCCBACCCCBACCCCCCCCCEBZZy....",
+        "qqpqpQpqpCCBACCCCBACCCCCCCCCEAxZy....",
+        "ppqpqpqpBBBABBBBBABBBBBBBDEEAxxxy....",
+        "..ppppppAAAAAAAAAAAAAAAABBBAwwwwww..."
+      ]
+    ]},
+    "move": {"fps": 4, "dx": [0, 0, 1, 0], "frames": [
+      [
+        ".....................................",
+        "................................k....",
+        "..............BBBBBBBBBBBB......w....",
+        "..........BBBBDDDDDDBDDDDDBBB..w.....",
+        "........qpCCCADDDDDADDDDDDDDEB.w.yyk.",
+        "......qpQpCCCADDDDDADDDDDDDDEByyy....",
+        "....qppQpCCBACCCCBACCCCCCCCCEBZZy....",
+        "qqpqpQpqpCCBACCCCBACCCCCCCCCEAxZy....",
+        "ppqpqpqpBBBABBBBBABBBBBBBDEEAxxxy....",
+        "..ppppppAAAAAAAAAAAAAAAABBBAwwwwww..."
+      ],
+      [
+        ".....................................",
+        ".................................k...",
+        "..............BBBBBBBBBBBB.......w...",
+        "..........BBBBDDDDDDBDDDDDBBB...w....",
+        "........qpCCCADDDDDADDDDDDDDEB..w.yyk",
+        "......qpQpCCCADDDDDADDDDDDDDEByyyy...",
+        "....qppQpCCBACCCCBACCCCCCCCCEBZZZy...",
+        "qqpqpQpqpCCBACCCCBACCCCCCCCCEAxxZy...",
+        "ppqpqpqpBBBABBBBBABBBBBBBDEEAxxxxy...",
+        "..ppppppAAAAAAAAAAAAAAAABBBAwwwwwww.."
+      ],
+      [
+        ".....................................",
+        "................................k....",
+        "..............BBBBBBBBBBBB......w....",
+        "..........BBBBDDDDDDBDDDDDBBB..w.....",
+        "........qpCCCADDDDDADDDDDDDDEB.w.yyk.",
+        "......qpQpCCCADDDDDADDDDDDDDEByyy....",
+        "....qppQpCCBACCCCBACCCCCCCCCEBZZy....",
+        "qqpqpQpqpCCBACCCCBACCCCCCCCCEAxZy....",
+        "ppqpqpqpBBBABBBBBABBBBBBBDEEAxxxy....",
+        "..ppppppAAAAAAAAAAAAAAAABBBAwwwwww..."
+      ],
+      [
+        ".....................................",
+        "...............................k.....",
+        "..............BBBBBBBBBBBB.....w.....",
+        "..........BBBBDDDDDDBDDDDDBBB..w.....",
+        "........qpCCCADDDDDADDDDDDDDEB.w.yyk.",
+        "......qpQpCCCADDDDDADDDDDDDDEByyy....",
+        "....qppQpCCBACCCCBACCCCCCCCCEBZZy....",
+        "qqpqpQpqpCCBACCCCBACCCCCCCCCEAxZy....",
+        "ppqpqpqpBBBABBBBBABBBBBBBDEEAxxxy....",
+        "..ppppppAAAAAAAAAAAAAAAABBBAwwwwww..."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        ".....................................",
+        ".....................................",
+        "..............BBBBBBBBBBBB...........",
+        "..........BBBBDDDDDDBDDDDDBBB........",
+        "........qpCCCADDDDDADDDDDDDDEB.......",
+        "......qpQpCCCADDDDDADDDDDDDDEB.......",
+        "....qppQpCCBACCCCBACCCCCCCCCEB.......",
+        "qqpqpQpqpCCBACCCCBACCCCCCCCCEA.......",
+        "ppqpqpqpBBBABBBBBABBBBBBBDEEA........",
+        "..ppppppAAAAAAAAAAAAAAAABBBA........."
+      ]
+    ]}
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "key": "bothrogonia_ferruginea",
+  "w": 28,
+  "h": 10,
+  "anchor": [11, 9],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "a": "yellow_1",
+    "b": "yellow_2",
+    "c": "yellow_3",
+    "d": "yellow_4",
+    "m": "moss_2",
+    "o": "moss_4",
+    "p": "moss_5",
+    "k": "ink",
+    "u": "blue_1",
+    "e": "gray_1",
+    "t": "silver_4",
+    "n": "olive_4"
+  },
+  "anims": {
+    "idle": {"fps": 4, "hold": [8, 3], "frames": [
+      [
+        "................ddd.........",
+        "..uooooooooooooccckdd.....nn",
+        ".uuppppppppppppkcccckd..nn..",
+        "kkkoooooopppppppckccccdn....",
+        ".kkkmmmmmooooooooobceeb.....",
+        ".........mmmmmmmmkkaaa......",
+        "............uu.u..u.........",
+        "..........tt...u...u........",
+        "........tt...tt.....tt......",
+        "......ut...ut.........tu...."
+      ],
+      [
+        "................ddd........n",
+        "..uooooooooooooccckdd.....n.",
+        ".uuppppppppppppkcccckd..nn..",
+        "kkkoooooopppppppckccccdn....",
+        ".kkkmmmmmooooooooobceeb.....",
+        ".........mmmmmmmmkkaaa......",
+        "............uu.u..u.........",
+        "..........tt...u...u........",
+        "........tt...tt.....tt......",
+        "......ut...ut.........tu...."
+      ]
+    ]},
+    "move": {"fps": 8, "dx": [1, 1, 1, 1], "frames": [
+      [
+        "................ddd.........",
+        "..uooooooooooooccckdd.....nn",
+        ".uuppppppppppppkcccckd..nn..",
+        "kkkoooooopppppppckccccdn....",
+        ".kkkmmmmmooooooooobceeb.....",
+        ".........mmmmmmmmkkaaa......",
+        "............uu.u..u.........",
+        "..........tt...u...u........",
+        "........tt...ut.....tt......",
+        "......ut..............u....."
+      ],
+      [
+        "................ddd.........",
+        "..uooooooooooooccckdd.....nn",
+        ".uuppppppppppppkcccckd..nn..",
+        "kkkoooooopppppppckccccdn....",
+        ".kkkmmmmmooooooooobceeb.....",
+        ".........mmmmmmmmkkaaa......",
+        "............uu.u..u.........",
+        "..........tt...u..u.........",
+        "........tt....t....tt.......",
+        ".....utt.....u.......u......"
+      ],
+      [
+        "................ddd.........",
+        "..uooooooooooooccckdd.....nn",
+        ".uuppppppppppppkcccckd..nn..",
+        "kkkoooooopppppppckccccdn....",
+        ".kkkmmmmmooooooooobceeb.....",
+        ".........mmmmmmmmkkaaa......",
+        "............uu.u..uu........",
+        "..........tt...u....tt......",
+        "........ut...tt.......u.....",
+        "............u..............."
+      ],
+      [
+        "................ddd.........",
+        "..uooooooooooooccckdd.....nn",
+        ".uuppppppppppppkcccckd..nn..",
+        "kkkoooooopppppppckccccdn....",
+        ".kkkmmmmmooooooooobceeb.....",
+        ".........mmmmmmmmkkaaa......",
+        "............uu.u..u.........",
+        "..........tt...u...u........",
+        "........tt...tt.....tt......",
+        ".......u...ut.........tu...."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        "............................",
+        "............................",
+        "............................",
+        "................ddd.........",
+        "..uooooooooooooccckdd.......",
+        ".uuppppppppppppkcccckd......",
+        "kkkoooooopppppppckccccdn....",
+        ".kkkmmmmmooooooooobceeb.nn..",
+        ".........mmmmmmmmkkaaa....nn",
+        "........utttu.tu..ut........"
+      ]
+    ]}
+  }
+}

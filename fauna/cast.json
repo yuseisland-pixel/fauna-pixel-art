@@ -1,0 +1,2656 @@
+{
+  "version": 1,
+  "species": [
+    {
+      "key": "aegista_vulgivaga",
+      "sci_name": "Aegista vulgivaga",
+      "name": "オオケマイマイ",
+      "group": "snail",
+      "habitats": ["forest_floor", "rock"],
+      "motion": "crawl",
+      "activity": "both",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "size": [30, 21],
+      "features": "特徴: 殻の周縁に長い淡色の殻皮毛が並ぶ。殻表には短い毛がある。殻は低い円錐形で、周縁に角がある。地はばら色がかった褐色。5〜6 階の右巻き。殻頂は橙褐色で艶がある。 / 一般: 体は灰褐色（この仲間に一般的な色）。 / 決め手: 周縁に並ぶ長い淡色の殻皮毛と、角のある低い殻。",
+      "conditions": {
+        "season": {
+          "1": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "2": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "3": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "4": 0.3,
+          "6": 2,
+          "8": 0.3,
+          "11": 0.3,
+          "12": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]}
+        },
+        "time": {
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": {"mode": "rest"},
+          "afternoon": {"mode": "rest"},
+          "night": 2
+        },
+        "weather": {
+          "heavy_rain": {"habitats": ["rock", "log"], "override": "time"},
+          "snow": {"mode": "hidden", "shelter": ["log", "stone", "root"]},
+          "fog": {"override": "time"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {
+          "freezing": {"mode": "hidden", "shelter": ["log", "stone", "root"]},
+          "cold": {"mode": "hidden", "shelter": ["log", "stone", "root"]}
+        },
+        "dryness": {"dry": {"mode": "hidden", "shelter": ["log", "stone", "root"]}},
+        "rules": []
+      }
+    },
+    {
+      "key": "odorrana_swinhoana",
+      "sci_name": "Odorrana swinhoana",
+      "name": "スウィンホーハナサキガエル",
+      "group": "frog",
+      "habitats": ["stream", "rock"],
+      "motion": "hop",
+      "activity": "night",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [38, 20],
+      "features": "特徴: 背は鮮やかな緑で、頭の先まで緑が続く。背に暗褐色の丸い斑が少数ある。緑と淡色の境にも暗褐色の斑が並ぶ。脇腹は淡い黄白。鼻先は長くとがる。目は大きく黒く、縁は細い金色。目の後ろから鼓膜の上へ暗い帯。鼓膜は褐色。上唇は白い。四肢は黄緑で、太い暗色の横縞がある。 / 決め手: 少数の暗い斑がある緑の背、長くとがった鼻先、白い上唇。",
+      "conditions": {
+        "season": {"1": 1, "2": 2, "3": 2, "4": 2, "6": 0.3, "7": 0.3, "8": 0.3, "12": 1},
+        "time": {
+          "late_night": {"anim": "idle"},
+          "predawn": {"w": 0.3, "anim": "idle"},
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "afternoon": {"w": 0.3, "anim": "idle"},
+          "sunset": 1,
+          "night": 2
+        },
+        "weather": {"rain": 1, "heavy_rain": {"w": 0.5, "mode": "rest"}, "after_rain": 1},
+        "temp": {"freezing": 1, "cold": 1},
+        "dev": {"warmer": 0.5},
+        "rules": [
+          {"when": {"season": ["2", "3", "4"], "time": ["night"]}, "then": {"mode": "active"}},
+          {
+            "when": {"season": ["10", "11", "12", "1"], "time": ["night"]},
+            "then": {"habitats": ["rock", "forest_floor"]}
+          },
+          {
+            "when": {"season": ["6", "7", "8"], "time": ["night"]},
+            "then": {"w": 0.3, "set": true, "anim": "idle"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "euhadra_quaesita_montium",
+      "sci_name": "Euhadra quaesita montium",
+      "name": "チャイロヒダリマキマイマイ",
+      "group": "snail",
+      "habitats": ["forest_floor", "rock"],
+      "motion": "crawl",
+      "activity": "both",
+      "months": [5, 6, 7, 8, 9, 10],
+      "size": [42, 20],
+      "features": "特徴: 殻は艶のある栗色（赤みの褐色）の低い球形で 5〜6 階。色帯はない。成長線は細く淡い。殻口の縁は白く、薄く反る。体は黄褐色で、細かい網目のしわがある。尾は長く、先が細い。大触角は暗い灰色で細長い。体長は殻径の約 2 倍。 / 決め手: 左巻き（左向きで螺塔の側が見える。縫合は殻頂から外へ反時計回り）と、色帯のない栗色の殻。 / 描く向き: 左向き（facing: left、mirror: false）。",
+      "conditions": {
+        "season": {
+          "1": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "2": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "3": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "4": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "6": 2,
+          "10": 0.3,
+          "11": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "12": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]}
+        },
+        "time": {
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": {"mode": "rest"},
+          "afternoon": {"mode": "rest"},
+          "night": 2
+        },
+        "weather": {
+          "rain": 2,
+          "snow": {"mode": "hidden", "shelter": ["log", "stone", "root"]},
+          "wind": {"w": 0.3, "anim": "idle"},
+          "after_rain": 2
+        },
+        "temp": {
+          "freezing": {"mode": "hidden", "shelter": ["log", "stone", "root"]},
+          "cold": {"mode": "hidden", "shelter": ["log", "stone", "root"]}
+        },
+        "dryness": {"dry": {"mode": "hidden", "shelter": ["log", "stone", "root"]}},
+        "rules": []
+      }
+    },
+    {
+      "key": "satsuma_caliginosa_caliginosa",
+      "sci_name": "Satsuma caliginosa caliginosa",
+      "name": "イッシキマイマイ",
+      "group": "snail",
+      "habitats": ["forest_floor", "rock"],
+      "motion": "crawl",
+      "activity": "night",
+      "months": [1, 2, 3, 4, 5, 6, 11, 12],
+      "size": [35, 21],
+      "features": "特徴: 殻は低く、細い階が 6〜7 回巻く（オオケマイマイより階が多く細い）。地は黄褐色で、褐色の細い色帯が螺旋に何本も重なる。成長線は細かい。殻頂は暗い褐色。体は淡い黄褐色で、細かい粒がある。尾は細い。大触角は淡い灰色で長く、先の目は暗い。 / 一般: 冬も雨の夜に現れる。 / 決め手: 低く平たい殻に細い色帯が何本も巻く縞（色帯が 1 本の陸貝や無地の陸貝と違う）。右巻き（右向きで螺塔の側が見える）。",
+      "conditions": {
+        "season": {"5": 2},
+        "time": {
+          "predawn": 1,
+          "dawn": 1,
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": {"mode": "rest"},
+          "afternoon": {"mode": "rest"},
+          "sunset": 1,
+          "night": 2
+        },
+        "weather": {
+          "heavy_rain": {"habitats": ["rock", "log"], "override": "time"},
+          "snow": {"mode": "hidden", "shelter": ["log", "stone", "root"]},
+          "fog": {"override": "time"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dryness": {"dry": {"mode": "hidden", "shelter": ["log", "stone", "root"]}},
+        "rules": []
+      }
+    },
+    {
+      "key": "satsuma_tokunoshimana",
+      "sci_name": "Satsuma tokunoshimana",
+      "name": "トクノシマヤマタカマイマイ",
+      "group": "snail",
+      "habitats": ["trunk", "forest_floor"],
+      "motion": "crawl",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [40, 21],
+      "features": "特徴: 殻は艶のあるクリーム白〜淡い黄白。焦げ茶の太い色帯 1 本が周縁を回り、上の階では縫合のすぐ下に続いて殻頂まで巻き上がる。殻頂は淡い褐色。体は半透明の淡いクリーム色。尾は細くとがる。大触角は青みのある灰色で、とても長い。 / 一般: 殻は螺塔の高い円錐形（ヤマタカ）。この仲間に一般的な高さで描く。幹の上では頭を上にする。 / 決め手: 白い殻に焦げ茶の色帯 1 本と、高い螺塔。右巻き。",
+      "conditions": {
+        "season": {"6": 2, "11": 0.3},
+        "time": {
+          "predawn": 1,
+          "dawn": 1,
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": {"mode": "rest"},
+          "afternoon": {"mode": "rest"},
+          "sunset": 1,
+          "night": 2
+        },
+        "weather": {
+          "heavy_rain": {"override": "time"},
+          "snow": {"mode": "hidden", "shelter": ["log", "root"]},
+          "fog": {"override": "time"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dryness": {"dry": {"mode": "hidden", "shelter": ["log", "root"]}},
+        "rules": []
+      }
+    },
+    {
+      "key": "formosana_formosensis",
+      "sci_name": "Formosana formosensis",
+      "name": "タイワンギセル",
+      "group": "snail",
+      "habitats": ["rock", "trunk"],
+      "motion": "crawl",
+      "activity": "both",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [36, 13],
+      "features": "特徴: 殻は細長い紡錘形で 9〜10 階。横に寝かせて背負い、殻頂は後ろを向く。地はクリーム白で、褐色で細い成長線の筋がある。殻頂側の 4〜5 階は青みのある灰白。殻口は白く厚く、外へ反り返る。体は淡い橙黄色。大触角は短めの橙褐色で、先が暗い。殻長は殻から出た体の約 3 倍。 / 決め手: 左巻きの細長い殻（キセルガイ）。殻頂を上にして見ると、縫合は左上がり。 / 描く向き: 左向き（facing: left、mirror: false）。",
+      "conditions": {
+        "season": {
+          "1": {"mode": "hidden", "shelter": ["stone", "log"]},
+          "2": {"mode": "hidden", "shelter": ["stone", "log"]},
+          "3": {"mode": "hidden", "shelter": ["stone", "log"]},
+          "11": 0.3,
+          "12": {"mode": "hidden", "shelter": ["stone", "log"]}
+        },
+        "time": {
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": {"mode": "rest"},
+          "afternoon": {"mode": "rest"}
+        },
+        "weather": {
+          "heavy_rain": {"override": "time"},
+          "snow": {"mode": "hidden", "shelter": ["stone"]},
+          "fog": {"override": "time"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dryness": {"dry": {"mode": "hidden", "shelter": ["stone"]}},
+        "rules": []
+      }
+    },
+    {
+      "key": "leptopoma_nitidum",
+      "sci_name": "Leptopoma nitidum",
+      "name": "アオミオカタニシ",
+      "group": "snail",
+      "habitats": ["shrub", "canopy"],
+      "motion": "crawl",
+      "activity": "both",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [36, 18],
+      "features": "特徴: 殻は艶のある明るい黄緑で、丸い円錐形。5 階ほど。殻頂と上の階は黄色寄り、体層の周縁はやや濃い緑。体は半透明の灰色で、平たい足が殻の前後に広がる。触角は 1 対で黒く細長い。目は触角の根元にある黒い点で、外側に付く（マイマイの目は大触角の先）。 / 一般: 蓋のある陸貝（ヤマタニシ科）で、木の葉の上にすむ。這うとき、蓋は足の後部に載る。 / 決め手: 黄緑の殻と、1 対の黒い触角。右巻き。",
+      "conditions": {
+        "season": {"5": 2, "6": 2, "11": 0.3},
+        "time": {
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": {"mode": "rest"},
+          "afternoon": {"mode": "rest"},
+          "night": 2
+        },
+        "weather": {
+          "heavy_rain": {"override": "time"},
+          "snow": 0,
+          "fog": {"override": "time"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dryness": {"dry": {"mode": "rest"}},
+        "rules": []
+      }
+    },
+    {
+      "key": "boninosuccinea_ogasawarae",
+      "sci_name": "Boninosuccinea ogasawarae",
+      "name": "オガサワラオカモノアラガイ",
+      "group": "snail",
+      "habitats": ["shrub"],
+      "motion": "crawl",
+      "activity": "both",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [30, 17],
+      "features": "特徴: 殻は薄く半透明の琥珀色で、卵形。体層が殻の大半を占め、螺塔は小さい。殻越しに外套膜が透け、焦げ茶〜黒の斑と、その間の白い不規則な帯が見える。体は半透明の灰褐色で、殻より長い。後ろの足は淡い灰白。大触角は短い。 / 一般: オカモノアラガイ科は殻が薄く、殻口が広く、体が大きい。 / 決め手: 薄い琥珀色で卵形の殻と、殻越しに透ける黒と白の斑。右巻き（右向きで螺塔の側を描く）。",
+      "conditions": {
+        "season": {"11": 0.3},
+        "time": {
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": {"mode": "rest"},
+          "afternoon": {"mode": "rest"},
+          "night": 2
+        },
+        "weather": {
+          "heavy_rain": {"override": "time"},
+          "snow": 0,
+          "fog": {"w": 2, "override": "time"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dryness": {"dry": 0},
+        "rules": []
+      }
+    },
+    {
+      "key": "pupinella_rufa",
+      "sci_name": "Pupinella rufa",
+      "name": "アズキガイ",
+      "group": "snail",
+      "habitats": ["forest_floor", "rock"],
+      "motion": "crawl",
+      "activity": "both",
+      "months": [5, 6, 7, 8, 9, 10],
+      "size": [26, 16],
+      "features": "特徴: 殻は俵形（太い蛹形）で 5〜6 階。殻頂は後ろ上へ向く。上の階は橙褐色、体層は艶のある暗い赤褐色（小豆色）。成長線は細い。殻口の縁は太く、外へ反り返り、淡い橙桃色。体は青みのある暗い灰色。触角は 1 対で黒く細長い。 / 一般: 蓋のある陸貝（アズキガイ科）。 / 決め手: 赤褐色で俵形の殻、反り返った淡い殻口、殻と体の対照的な色（赤褐色と青灰色）。右巻き。",
+      "conditions": {
+        "season": {
+          "1": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "2": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "3": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]},
+          "4": 0.3,
+          "6": 2,
+          "8": 0.3,
+          "11": 0.3,
+          "12": {"mode": "hidden", "shelter": ["litter", "log", "stone", "root"]}
+        },
+        "time": {
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": {"mode": "rest"},
+          "afternoon": {"mode": "rest"},
+          "night": 2
+        },
+        "weather": {
+          "heavy_rain": {"override": "time"},
+          "snow": {"mode": "hidden", "shelter": ["log", "stone", "root"]},
+          "fog": {"override": "time"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {
+          "freezing": {"mode": "hidden", "shelter": ["log", "stone", "root"]},
+          "cold": {"mode": "hidden", "shelter": ["log", "stone", "root"]}
+        },
+        "dryness": {"dry": {"mode": "hidden", "shelter": ["log", "stone", "root"]}},
+        "rules": []
+      }
+    },
+    {
+      "key": "nipponoluciola_cruciata",
+      "sci_name": "Nipponoluciola cruciata",
+      "name": "ゲンジボタル",
+      "group": "beetle",
+      "habitats": ["shrub", "stream"],
+      "motion": "flutter",
+      "activity": "night",
+      "months": [5, 6, 7],
+      "size": [33, 11],
+      "features": "特徴: 前胸背板は桃色（ばら色）。上翅は艶消しの黒。脚と触角は黒。腹端の脇に淡い白の発光節が少し見える。 / 一般: 前胸の中央に黒い十字の斑がある（学名 cruciata）。発光節は、雄では腹端の 2 節。夜は発光節を glow_firefly で塗る。飛ぶときは上翅を開いて後翅で飛び、光りながら川の上をゆっくり漂う。 / 決め手: 桃色の前胸にある黒い十字の斑（ヘイケボタルは十字ではなく、太い縦の黒帯）。",
+      "conditions": {
+        "season": {"5": 0.3, "6": 2, "7": 0.3},
+        "time": {"late_night": 0.3, "predawn": 0, "sunset": 0, "night": 2},
+        "weather": {
+          "cloudy": 2,
+          "rain": {"w": 0.3, "anim": "idle"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {
+          "freezing": {"w": 0.3, "anim": "idle"},
+          "cold": {"w": 0.3, "anim": "idle"},
+          "hot": 2,
+          "very_hot": 2
+        },
+        "rules": [
+          {"when": {"moonlight": ["bright"]}, "then": {"w": 0.3, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "chalcophora_japonica_oshimana",
+      "sci_name": "Chalcophora japonica oshimana",
+      "name": "アオウバタマムシ",
+      "group": "beetle",
+      "habitats": ["log", "trunk"],
+      "motion": "walk",
+      "activity": "day",
+      "months": [5, 6, 7, 8, 9],
+      "size": [42, 15],
+      "features": "特徴: 上翅は縦じまで、金属光沢がある青緑〜黒の隆起線と、淡い黄色の粉をふいた溝が交互に並ぶ。上翅の後ろ半分は青みが強い。前胸は緑の金属光沢で、細かい点刻と淡黄色の不規則な溝がある。頭は銅色。複眼は大きく、暗い銅褐色。脚は銅〜赤褐色で細い。体は細長く、後ろへすぼまる。 / 一般: 別の亜種ウバタマムシ（銅褐色）より青緑が強い。 / 決め手: 縦じま（光る隆起線と黄色い溝）と、細長く後ろがすぼまる体形。",
+      "field_habitats": ["log"],
+      "conditions": {
+        "season": {"4": 0.3, "9": 0.3},
+        "time": {"dawn": 0.3, "morning": 0.3, "sunset": {"w": 0.3, "anim": "idle"}},
+        "weather": {
+          "clear": 2,
+          "cloudy": {"w": 0.3, "anim": "idle"},
+          "fog": {"w": 0.3, "anim": "idle"},
+          "wind": {"w": 0.3, "anim": "idle"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        }
+      }
+    },
+    {
+      "key": "trigonophorus_rothschildi_varians",
+      "sci_name": "Trigonophorus rothschildi varians",
+      "name": "タイワンツノカナブン",
+      "group": "beetle",
+      "habitats": ["canopy", "shrub"],
+      "motion": "walk",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "size": [32, 15],
+      "features": "特徴: 体は金属光沢の緑で、幅の広い楕円形（カナブン形）。前胸と上翅は中央が赤銅色〜橙色に光り、縁は緑。雄は頭の先から角が前へ突き出し、角の先は黒く平たく広がる。小楯板は大きな三角形で艶がある。触角の先は黒い片状。脚は緑で、跗節と、前脚の脛にある歯は黒。 / 決め手: 頭の角と、緑の縁に囲まれた赤銅色の背。",
+      "conditions": {
+        "season": {"4": 0.3, "5": 0.3, "10": 0.3},
+        "time": {"dawn": 0.3, "morning": 0.3, "sunset": {"w": 0.3, "anim": "idle"}},
+        "weather": {
+          "cloudy": {"w": 0.3, "anim": "idle"},
+          "fog": {"w": 0.3, "anim": "idle"},
+          "wind": {"w": 0.3, "anim": "idle"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        }
+      }
+    },
+    {
+      "key": "poecilocoris_druraei",
+      "sci_name": "Poecilocoris druraei",
+      "name": "アオボシキンカメムシ",
+      "group": "cicada_bug",
+      "habitats": ["shrub"],
+      "motion": "walk",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [32, 17],
+      "features": "特徴: 体は明るい橙色の盾形で、小楯板が背の大半を覆う。斑は淡い青緑。前胸に縦長の斑が 1 対、小楯板に縦長と丸の斑が左右対称に 4 対ほど並び、後ろの 1 対がいちばん大きい。小楯板の付け根は、中央に濃い青の点 1 つ、両脇に小点。頭・脚・触角は金属光沢の青緑。 / 決め手: 橙の地に青緑の星が左右対称に並ぶこと（斑の数と並び方を守る）。",
+      "conditions": {
+        "season": {"4": 0.3, "11": 0.3},
+        "time": {"dawn": 0.3, "morning": 0.3, "sunset": {"w": 0.3, "anim": "idle"}},
+        "weather": {
+          "cloudy": {"w": 0.3, "anim": "idle"},
+          "fog": {"w": 0.3, "anim": "idle"},
+          "wind": {"w": 0.3, "anim": "idle"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        }
+      }
+    },
+    {
+      "key": "truljalia_hibinonis",
+      "sci_name": "Truljalia hibinonis",
+      "name": "アオマツムシ",
+      "group": "grasshopper",
+      "habitats": ["canopy"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [8, 9, 10, 11],
+      "size": [38, 16],
+      "features": "特徴: 雄: 体は平たく明るい緑。前翅は幅広く、背で重なる。背の中央に褐色の発音部（翅脈が網目に浮く鏡膜）がある。前翅の縁は淡い黄緑。前胸の側縁から頭の横へ黄色の線。目は淡い灰色。触角は淡褐色で、体長の 2 倍以上（枠に収まらない分は上へ曲げて描く）。脚は細く緑。 / 一般: 雌は背が緑一色。街路樹の上で秋の夜に鳴く（待機の姿は前翅を少し立てる）。 / 決め手: 平たい緑の体と、雄の背にある褐色の網目。",
+      "conditions": {
+        "season": {"9": 2, "11": 0.3},
+        "time": {
+          "late_night": {"w": 0.3, "anim": "idle"},
+          "predawn": 0,
+          "afternoon": {"w": 0.3, "anim": "idle"},
+          "sunset": 2,
+          "dusk": 2
+        },
+        "weather": {
+          "rain": {"w": 0.3, "anim": "idle"},
+          "heavy_rain": 0,
+          "snow": 0,
+          "fog": {"anim": "idle"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {
+          "freezing": {"w": 0.3, "anim": "idle"},
+          "cold": {"w": 0.3, "anim": "idle"},
+          "hot": 2,
+          "very_hot": 2
+        }
+      }
+    },
+    {
+      "key": "argiope_minuta",
+      "sci_name": "Argiope minuta",
+      "name": "コガタコガネグモ",
+      "group": "spider",
+      "habitats": ["shrub"],
+      "motion": "perch",
+      "activity": "both",
+      "months": [6, 7, 8, 9],
+      "size": [30, 30],
+      "features": "特徴: 腹は細い横縞。淡い黄と白の帯を黒い細線が区切り、中ほどに橙赤の斑が列になる。腹の前端は橙褐色。頭胸部は灰褐色で、銀白の毛がある。目は黒い点。脚は灰褐色で、暗い斑の環がある。第 1・2 脚、第 3・4 脚を 2 本ずつそろえ、X 字に伸ばす。 / 決め手: 腹の黄・白・黒・橙赤の細い横縞（コガネグモは太い黄と黒の縞）と、X 字の脚。 / 描く向き: 背面・頭が下（facing: down）。網の上にいる姿で、網は絵に含めない。",
+      "scene": "web",
+      "conditions": {
+        "season": {"6": 0.3, "9": 0.3},
+        "weather": {"snow": 0, "wind": 0.3, "after_rain": 0.3},
+        "temp": {"freezing": 0, "cold": 0}
+      }
+    },
+    {
+      "key": "luehdorfia_japonica",
+      "sci_name": "Luehdorfia japonica",
+      "name": "ギフチョウ",
+      "group": "butterfly",
+      "habitats": ["forest_floor", "sky"],
+      "motion": "flutter",
+      "activity": "day",
+      "months": [3, 4, 5],
+      "size": [38, 26],
+      "features": "特徴: 翅は淡い黄色の地に、黒い太い帯が前縁から後ろへ縦に何本も並ぶ（虎斑）。前翅の外縁は黒く、淡黄の小斑が列になる。後翅の外縁に青い斑の列、その内側に赤（朱）の斑。胴は黒く毛深い。 / 一般: 後翅に短い尾状突起がある。早春の林床で翅を開いて日光浴をする。待機の姿は翅を開いた背面。 / 決め手: 黄と黒の虎斑と、後翅にある青と赤の斑の列。",
+      "field_habitats": ["meadow", "sky", "forest_edge"],
+      "conditions": {
+        "season": {"3": 0.3, "4": 2, "5": 0.3},
+        "time": {
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": 2,
+          "afternoon": 2,
+          "sunset": {"w": 0.3, "mode": "rest"}
+        },
+        "weather": {
+          "clear": 2,
+          "cloudy": {"w": 0.3, "mode": "rest"},
+          "rain": 0,
+          "fog": {"w": 0.3, "mode": "rest"},
+          "wind": {"w": 0.3, "mode": "rest"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": {"w": 0.3, "anim": "idle"}, "cold": {"w": 0.3, "anim": "idle"}},
+        "dryness": {"dry": 2}
+      }
+    },
+    {
+      "key": "hebomoia_glaucippe",
+      "sci_name": "Hebomoia glaucippe",
+      "name": "ツマベニチョウ",
+      "group": "butterfly",
+      "habitats": ["sky", "shrub"],
+      "motion": "flutter",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [34, 30],
+      "features": "特徴: 雄: 翅は白い。前翅は先の約 3 分の 1 が鮮やかな橙色で、外側を焦げ茶の太い縁取りが囲む。橙の中に、焦げ茶で矢じり形の斑が 1 列。後翅の外縁に、焦げ茶で三角の小さな斑。翅の付け根と胸に淡い青灰色の毛。触角は黒く細長い。 / 一般: 翅の裏は枯れ葉に似た淡い褐色で、細かい網目がある。翅を閉じて止まると、表の橙は見えない。国内最大のシロチョウで、速く力強く飛ぶ。 / 決め手: 白地に橙の翅先。飛ぶ姿は背面で、橙を必ず見せる。size は翅を閉じた待機の姿に合わせる。",
+      "conditions": {
+        "season": {"4": 0.3, "11": 0.3},
+        "time": {
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": 2,
+          "afternoon": 2,
+          "sunset": {"w": 0.3, "mode": "rest"}
+        },
+        "weather": {
+          "clear": 2,
+          "cloudy": {"w": 0.3, "mode": "rest"},
+          "rain": 0,
+          "fog": {"w": 0.3, "mode": "rest"},
+          "wind": {"w": 0.3, "mode": "rest"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dryness": {"dry": 2}
+      }
+    },
+    {
+      "key": "pseudozizeeria_maha",
+      "sci_name": "Pseudozizeeria maha",
+      "name": "ヤマトシジミ",
+      "group": "butterfly",
+      "habitats": ["meadow"],
+      "motion": "flutter",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [22, 20],
+      "features": "特徴: 翅の裏は淡い灰白（わずかに青み）。白く縁取られた黒い小さな丸い斑が列になって並び、外縁寄りにも斑の列がある。触角は白黒の縞で、先の棍棒は黒。目は褐色で、縁が白い。脚も白黒の縞。 / 一般: 翅の表は、雄が淡い青紫に黒い縁取り、雌が黒褐色。飛ぶ姿は雄で描く。草地を低く飛ぶ。 / 決め手: 灰白の裏面に並ぶ黒い点。待機の姿は翅を閉じた真横。",
+      "conditions": {
+        "season": {"11": 0.3},
+        "time": {
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": 2,
+          "afternoon": 2,
+          "sunset": {"w": 0.3, "mode": "rest"}
+        },
+        "weather": {
+          "clear": 2,
+          "cloudy": {"w": 0.3, "mode": "rest"},
+          "rain": 0,
+          "fog": {"w": 0.3, "mode": "rest"},
+          "wind": {"w": 0.3, "mode": "rest"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": {"w": 0.3, "anim": "idle"}, "cold": {"w": 0.3, "anim": "idle"}},
+        "dryness": {"dry": 2}
+      }
+    },
+    {
+      "key": "antheraea_yamamai",
+      "sci_name": "Antheraea yamamai",
+      "name": "ヤママユ",
+      "group": "butterfly",
+      "habitats": ["canopy", "trunk"],
+      "motion": "flutter",
+      "activity": "night",
+      "months": [8, 9, 10],
+      "size": [42, 26],
+      "features": "特徴: 翅は淡い赤褐色〜サーモン色。4 枚の翅の中央に丸い眼状紋があり、小さく透明な中心を淡い黄・桃・焦げ茶の輪が囲む。翅を横切る焦げ茶の細い線と、その外側に淡い黄色の線。前翅の前縁は灰白色の帯。前翅の先はとがり、外へ反る。雄の触角は褐色の太い羽毛状。胸に淡い褐色の毛。 / 一般: 地色は黄〜褐色まで個体差がある。描くのは赤褐色。 / 決め手: 4 つの眼状紋と、翅を横切る線。 / 描く向き: 待機の姿は幹や壁に止まった背面（facing: up）。",
+      "tempo": "moth",
+      "scene": "light_trap",
+      "conditions": {
+        "season": {"9": 2, "10": 0.3},
+        "time": {
+          "predawn": {"w": 0.3, "anim": "idle"},
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "sunset": 0,
+          "dusk": 0.3
+        },
+        "weather": {
+          "cloudy": 2,
+          "rain": {"w": 0.3, "anim": "idle"},
+          "fog": {"anim": "idle"},
+          "wind": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": {"w": 0.3, "anim": "idle"}, "cold": {"w": 0.3, "anim": "idle"}}
+      }
+    },
+    {
+      "key": "sinictinogomphus_clavatus",
+      "sci_name": "Sinictinogomphus clavatus",
+      "name": "ウチワヤンマ",
+      "group": "dragonfly",
+      "habitats": ["pond"],
+      "motion": "dart",
+      "activity": "day",
+      "months": [6, 7, 8, 9],
+      "size": [40, 20],
+      "features": "特徴: 腹は黒く、各節の背に黄色の斑がある。第 8 節は両脇に黒い団扇形の広がりがあり、その中に黄色の斑。腹の先に尾部付属器。複眼は緑で、左右が離れる（サナエトンボ科）。胸は黒地に黄緑の太い縞。翅は透明で、縁紋は黒く細長い。止まると腹を斜め上へ上げる。 / 一般: 池の杭や枯れ枝の先に止まり、すっと移ってまた止まる。 / 決め手: 腹の先にある団扇形の広がり（第 8 節）。",
+      "tempo": "percher",
+      "conditions": {
+        "season": {"7": 2, "8": 2, "9": 0.3},
+        "time": {
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": 2,
+          "afternoon": 2,
+          "sunset": {"w": 0.3, "anim": "idle"}
+        },
+        "weather": {
+          "clear": 2,
+          "cloudy": {"w": 0.3, "anim": "idle"},
+          "rain": 0,
+          "fog": 0,
+          "wind": {"w": 0.3, "anim": "idle"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        },
+        "dryness": {"dry": 2}
+      }
+    },
+    {
+      "key": "larus_crassirostris",
+      "sci_name": "Larus crassirostris",
+      "name": "ウミネコ",
+      "group": "bird",
+      "habitats": ["sea", "sky", "shore", "sand"],
+      "motion": "fly",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8],
+      "size": [53, 27],
+      "features": "特徴: 成鳥: 頭・首・腹は白。背と翼は濃い灰色（スレート）。初列風切の先は黒く、白い小斑がある。くちばしは黄色で、先に赤と黒の斑。脚は黄色。眼瞼輪は赤い。 / 一般: 尾は白に太い黒帯（飛ぶ姿で見える）。磯や砂浜では歩き、海の上を飛ぶ。 / 決め手: 尾の黒帯（国内のカモメ類でほかにない）、くちばしの先の赤と黒、濃い灰色の背。",
+      "tempo": "none",
+      "cross": true,
+      "conditions": {
+        "season": {"2": 1, "3": 1},
+        "time": {"dawn": 1, "sunset": 1, "dusk": {"w": 0.3, "mode": "rest"}},
+        "weather": {
+          "heavy_rain": {"w": 0.5, "mode": "rest"},
+          "fog": {"w": 0.5, "anim": "idle"},
+          "wind": {"anim": "glide"}
+        },
+        "rules": [
+          {"when": {"time": ["morning", "midday", "afternoon"]}, "then": {"mode": "active"}},
+          {"when": {"weather": ["wind"]}, "then": {"anim": "glide"}},
+          {"when": {"weather": ["heavy_rain", "fog"]}, "then": {"mode": "rest"}},
+          {"when": {"time": ["late_night", "predawn", "night"]}, "then": {"w": 0, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "alcedo_atthis",
+      "sci_name": "Alcedo atthis",
+      "name": "カワセミ",
+      "group": "bird",
+      "habitats": ["stream", "pond"],
+      "motion": "fly",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [45, 23],
+      "features": "特徴: 背の中央に明るい空色の帯。翼と頭は青緑。くちばしは長くまっすぐで黒い。雌は下くちばしが赤っぽい。首の横に白い斑。腹は橙色。足は赤い。 / 一般: 頭と翼に淡い青の細かい点。目の前後に橙の斑と白い斑。喉は白い。尾は短い。水辺の枝や杭に止まり、水へ飛び込む。 / 決め手: 長いくちばしと短い尾のずんぐりした形、背の空色、腹の橙。",
+      "tempo": "perch",
+      "conditions": {
+        "season": {"4": 2, "5": 2, "6": 2, "7": 2},
+        "time": {"dawn": 1, "sunset": 0.3},
+        "weather": {
+          "rain": {"anim": "idle"},
+          "heavy_rain": {"w": 0.5, "mode": "rest"},
+          "wind": {"w": 0.5, "mode": "rest"},
+          "after_rain": {"anim": "idle"}
+        },
+        "rules": [
+          {
+            "when": {"time": ["morning", "midday"], "weather": ["clear", "cloudy", "rain"]},
+            "then": {"mode": "active"}
+          },
+          {
+            "when": {"time": ["late_night", "predawn", "dusk", "night"]},
+            "then": {"w": 0, "set": true}
+          },
+          {"when": {"weather": ["heavy_rain", "wind"]}, "then": {"mode": "rest"}}
+        ]
+      }
+    },
+    {
+      "key": "babina_subaspera",
+      "sci_name": "Babina subaspera",
+      "name": "オットンガエル",
+      "group": "frog",
+      "habitats": ["forest_floor", "stream"],
+      "motion": "hop",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "size": [44, 26],
+      "features": "特徴: 体は大きくずんぐりし、頭は幅が広い。地は淡い黄土〜灰褐色で、焦げ茶の小さな斑と丸いいぼが密に散る。吻の横に暗い斑の列。虹彩は銅〜橙褐色で、瞳は横長。腹と喉は淡い灰白。前肢は太く短く、指が太い。 / 一般: 前肢の第 1 指は、内側に鋭い棘がある。 / 決め手: 幅の広い頭とずんぐりした体、いぼと小斑が散る黄土色の背。ハナサキガエル（細身で鼻先がとがる）とは体形がまったく違う。",
+      "conditions": {
+        "season": {"4": 0.3, "7": 2, "8": 2, "10": 0.3},
+        "time": {
+          "predawn": {"w": 0.3, "anim": "idle"},
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "afternoon": {"w": 0.3, "anim": "idle"},
+          "sunset": 1,
+          "night": 2
+        },
+        "weather": {
+          "heavy_rain": {"w": 0.5, "mode": "rest"},
+          "snow": {"w": 0.5, "mode": "hidden", "shelter": ["stone"]}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dev": {"colder": 0.5, "warmer": 0.5},
+        "rules": [
+          {
+            "when": {"season": ["7", "8"], "time": ["late_night", "night"]},
+            "then": {"mode": "active", "habitats": ["forest_floor", "rock"]}
+          },
+          {
+            "when": {"season": ["4", "5", "6", "9", "10"], "time": ["dusk", "night"]},
+            "then": {"mode": "active"}
+          },
+          {"when": {"season": ["11", "12", "1", "2", "3"]}, "then": {"w": 0, "set": true}},
+          {
+            "when": {"time": ["morning", "midday", "afternoon"]},
+            "then": {"mode": "hidden", "shelter": ["stone"]}
+          }
+        ]
+      }
+    },
+    {
+      "key": "odorrana_splendida",
+      "sci_name": "Odorrana splendida",
+      "name": "アマミイシカワガエル",
+      "group": "frog",
+      "habitats": ["stream", "rock"],
+      "motion": "hop",
+      "activity": "night",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [42, 24],
+      "features": "特徴: 鮮やかな黄緑の地に、黒褐色の丸い斑が網目状にぎっしり並ぶ。斑は縁が不規則で、中に金色の小点が 1〜2 個ある。黄緑の地は細かい粒状。目は大きく黒く、虹彩は暗い。鼓膜は暗褐色。上唇は淡い黄緑で、暗い斑がある。四肢は黄緑に黒褐色の横縞。指先に吸盤がある。 / 一般: 渓流沿いで一年中見られる。繁殖期は冬〜春。 / 決め手: 黄緑と黒褐色の網目模様と、斑の中にある金色の点。スウィンホーハナサキガエル（緑の背に少数の暗い斑）とは模様の密度で見分ける。",
+      "conditions": {
+        "season": {
+          "2": 2,
+          "3": 2,
+          "6": 0.3,
+          "7": 0.3,
+          "8": 0.3,
+          "9": 0.3,
+          "10": 0.3,
+          "11": 0.3,
+          "12": 0.3
+        },
+        "time": {
+          "late_night": {"anim": "idle"},
+          "predawn": {"w": 0.3, "anim": "idle"},
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "afternoon": {"w": 0.3, "anim": "idle"},
+          "sunset": 1,
+          "night": 2
+        },
+        "weather": {
+          "rain": {"anim": "idle"},
+          "heavy_rain": {"w": 0.5, "mode": "rest"},
+          "after_rain": {"anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dev": {"warmer": 0.5},
+        "rules": [
+          {
+            "when": {"season": ["1", "2", "3", "4", "5"], "time": ["dusk", "night"]},
+            "then": {"mode": "active", "habitats": ["rock", "forest_floor"]}
+          },
+          {
+            "when": {"season": ["6", "7", "8", "9", "10", "11", "12"], "time": ["night"]},
+            "then": {"w": 0.3, "set": true, "habitats": ["rock", "forest_floor"], "anim": "idle"}
+          },
+          {"when": {"time": ["morning", "midday", "afternoon"]}, "then": {"w": 0, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "dryophytes_japonicus",
+      "sci_name": "Dryophytes japonicus",
+      "name": "ニホンアマガエル",
+      "group": "frog",
+      "habitats": ["shrub", "meadow"],
+      "motion": "hop",
+      "activity": "both",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "size": [30, 16],
+      "features": "特徴: 背は明るい緑で滑らか。鼻孔から目を通り、鼓膜の後ろまで焦げ茶の線（過眼線）が続く。虹彩は金色で、瞳は黒く横長。吻は短く丸い。四肢の内側と指は淡い肌色〜黄褐色。指先に小さな丸い吸盤。 / 一般: 腹は白い。 / 決め手: 過眼線（目の前後に続く焦げ茶の線）、丸い吻、指先の吸盤。",
+      "conditions": {
+        "season": {
+          "1": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "log", "root"]},
+          "2": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "log", "root"]},
+          "3": 0.3,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "11": 0.3,
+          "12": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "log", "root"]}
+        },
+        "time": {
+          "late_night": {"anim": "idle"},
+          "predawn": {"w": 0.3, "anim": "idle"},
+          "dawn": {"mode": "rest", "habitats": ["shrub", "meadow", "canopy"]},
+          "morning": {"mode": "rest", "habitats": ["shrub", "meadow", "canopy"]},
+          "midday": {"mode": "rest", "habitats": ["shrub", "meadow", "canopy"]},
+          "afternoon": {"mode": "rest", "habitats": ["shrub", "meadow", "canopy"]},
+          "sunset": 2,
+          "dusk": 2,
+          "night": 2
+        },
+        "weather": {
+          "cloudy": {"anim": "idle"},
+          "heavy_rain": {"w": 0.5, "mode": "rest", "anim": "idle"},
+          "snow": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "log", "root"]},
+          "fog": {"anim": "idle"},
+          "wind": {"w": 0.5, "mode": "rest"}
+        },
+        "temp": {
+          "freezing": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "log", "root"]},
+          "cold": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "log", "root"]}
+        },
+        "rules": [
+          {
+            "when": {"temp": ["hot", "very_hot"], "time": ["morning", "midday", "afternoon"]},
+            "then": {"w": 0.5, "set": true, "mode": "rest"}
+          },
+          {
+            "when": {"season": ["4", "5", "6", "7"], "time": ["late_night", "dusk", "night"]},
+            "then": {"mode": "active", "habitats": ["pond"]}
+          },
+          {
+            "when": {
+              "season": ["4", "5", "6", "7"],
+              "time": ["late_night", "dusk", "night"],
+              "weather": ["cloudy"]
+            },
+            "then": {"up": 1}
+          },
+          {
+            "when": {
+              "season": ["4", "5", "6", "7", "8", "9", "10"],
+              "time": ["morning", "midday"],
+              "weather": ["clear", "cloudy"]
+            },
+            "then": {"mode": "rest"}
+          },
+          {"when": {"time": ["midday"], "weather": ["rain"]}, "then": {"mode": "active"}},
+          {"when": {"weather": ["heavy_rain"]}, "then": {"mode": "rest", "anim": "idle"}},
+          {
+            "when": {"season": ["12", "1", "2"]},
+            "then": {"mode": "hidden", "shelter": ["soil", "log", "root"]}
+          },
+          {
+            "when": {"weather": ["snow"]},
+            "then": {"mode": "hidden", "shelter": ["soil", "log", "root"]}
+          },
+          {
+            "when": {"temp": ["cold", "freezing"]},
+            "then": {"mode": "hidden", "shelter": ["soil", "log", "root"]}
+          }
+        ]
+      }
+    },
+    {
+      "key": "pelophylax_porosus_porosus",
+      "sci_name": "Pelophylax porosus porosus",
+      "name": "トウキョウダルマガエル",
+      "group": "frog",
+      "habitats": ["pond", "meadow"],
+      "motion": "hop",
+      "activity": "both",
+      "months": [4, 5, 6, 7, 8, 9],
+      "size": [36, 20],
+      "features": "特徴: 地は灰褐色〜オリーブ褐色で、頭はわずかに緑みがかる。黒い丸い斑が離れて並び、斑の縁は淡い。背の両縁に淡い銅色の背側線（隆起）。目は大きく盛り上がり、虹彩は金色、瞳は黒く横長。鼓膜は褐色で大きく、縁が淡い。上唇は淡い黄白で、目の下に暗い帯。四肢に暗い斑の横縞。 / 一般: 後肢は短めで、体は太い。 / 決め手: 離れて並ぶ黒い丸い斑（トノサマガエルは斑がつながる）と、背側線。",
+      "conditions": {
+        "season": {
+          "1": {"w": 0.5, "mode": "hidden", "shelter": ["soil"]},
+          "2": {"w": 0.5, "mode": "hidden", "shelter": ["soil"]},
+          "3": {"w": 0.5, "mode": "hidden", "shelter": ["soil"]},
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "10": 0.3,
+          "11": {"w": 0.5, "mode": "hidden", "shelter": ["soil"]},
+          "12": {"w": 0.5, "mode": "hidden", "shelter": ["soil"]}
+        },
+        "time": {
+          "late_night": {"w": 0.3, "anim": "idle"},
+          "predawn": {"w": 0.3, "anim": "idle"},
+          "sunset": {"anim": "idle"},
+          "dusk": {"anim": "idle"}
+        },
+        "weather": {
+          "clear": {"anim": "idle"},
+          "rain": 1,
+          "heavy_rain": {"w": 0.5, "mode": "rest", "anim": "idle"},
+          "snow": {"w": 0.5, "mode": "hidden", "shelter": ["soil"]},
+          "wind": {"w": 0.5, "mode": "rest"},
+          "after_rain": 1
+        },
+        "temp": {
+          "freezing": {"w": 0.5, "mode": "hidden", "shelter": ["soil"]},
+          "cold": {"w": 0.5, "mode": "hidden", "shelter": ["soil"]}
+        },
+        "rules": [
+          {
+            "when": {"temp": ["hot", "very_hot"], "time": ["morning", "midday", "afternoon"]},
+            "then": {"w": 0.5, "set": true, "mode": "rest", "anim": "idle"}
+          },
+          {
+            "when": {"season": ["4", "5", "6", "7"], "time": ["dusk", "night"]},
+            "then": {"mode": "active", "anim": "idle"}
+          },
+          {
+            "when": {"season": ["4", "5", "6", "7", "8", "9", "10"], "time": ["morning", "midday"]},
+            "then": {"mode": "active"}
+          },
+          {
+            "when": {"season": ["11", "12", "1", "2", "3"]},
+            "then": {"mode": "hidden", "shelter": ["soil"]}
+          },
+          {"when": {"weather": ["snow"]}, "then": {"mode": "hidden", "shelter": ["soil"]}},
+          {"when": {"temp": ["cold", "freezing"]}, "then": {"mode": "hidden", "shelter": ["soil"]}}
+        ]
+      }
+    },
+    {
+      "key": "diploderma_swinhonis",
+      "sci_name": "Diploderma swinhonis",
+      "name": "スウィンホーキノボリトカゲ",
+      "group": "snake_lizard",
+      "habitats": ["trunk", "canopy"],
+      "motion": "dash",
+      "activity": "day",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [49, 10],
+      "features": "特徴: 地は暗いオリーブ褐色〜黒褐色のまだら。首の後ろから腰まで、背の両縁に淡い黄色（レモン色）の太い縦条が続く。背の中央に低い鱗のとさか。頭は三角形でまだらがあり、目の周りに暗い放射状の線。四肢と指は細長い。尾は胴の 2 倍ほどで、暗い横帯がある。 / 一般: 昼行性で、幹を走っては止まる。夜は幹で眠る。 / 決め手: 背の両縁にある黄色い縦条と、とさかと長い尾があるキノボリトカゲの体形。",
+      "conditions": {
+        "season": {"3": 0.3, "5": 2, "6": 2, "7": 2, "8": 2, "11": 0.3},
+        "time": {
+          "late_night": {"mode": "rest"},
+          "predawn": {"mode": "rest"},
+          "dawn": {"mode": "rest"},
+          "midday": 2,
+          "afternoon": 2,
+          "sunset": {"anim": "idle"},
+          "dusk": {"mode": "rest"},
+          "night": {"mode": "rest"}
+        },
+        "weather": {
+          "clear": 2,
+          "rain": {"w": 0.5, "mode": "rest"},
+          "heavy_rain": 0,
+          "fog": {"w": 0.5, "anim": "idle"},
+          "wind": {"w": 0.5, "mode": "rest"},
+          "after_rain": {"anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dev": {"colder": {"w": 0.5, "mode": "rest"}, "warmer": {"w": 0.5, "anim": "idle"}},
+        "rules": [
+          {
+            "when": {
+              "season": ["4", "5", "6", "7", "8"],
+              "time": ["morning", "midday"],
+              "weather": ["clear"]
+            },
+            "then": {"mode": "active"}
+          },
+          {"when": {"time": ["late_night", "predawn", "dusk", "night"]}, "then": {"mode": "rest"}},
+          {"when": {"weather": ["rain", "wind", "fog"]}, "then": {"mode": "rest"}},
+          {"when": {"weather": ["heavy_rain"]}, "then": {"w": 0, "set": true}},
+          {"when": {"season": ["12", "1", "2"]}, "then": {"w": 0, "set": true}},
+          {"when": {"weather": ["snow"]}, "then": {"w": 0, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "goniurosaurus_splendens",
+      "sci_name": "Goniurosaurus splendens",
+      "name": "オビトカゲモドキ",
+      "group": "snake_lizard",
+      "habitats": ["forest_floor"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [46, 15],
+      "features": "特徴: 胴は紫がかった黒褐色で、細かい粒がある。淡い桃白色の横帯が首（後頭）・胴の中ほど・腰に 1 本ずつあり、帯の縁は細かく波打つ。尾は黒褐色と桃白色の帯が交互に並ぶ。頭は淡い桃灰色に暗いまだら。虹彩は橙〜琥珀色で、瞳は縦長。瞼がある。四肢は細長く淡色で、胴を地面から持ち上げる。 / 一般: ゆっくり歩き、止まると尾をゆっくり振る。 / 決め手: 黒褐色の地に桃白色の帯（帯の数と位置を守る）、橙の目と瞼。",
+      "conditions": {
+        "season": {"4": 0.3, "6": 2, "7": 2, "10": 0.3, "11": 0.3},
+        "time": {"predawn": 0.3, "dawn": 0.3, "sunset": 0, "night": 2},
+        "weather": {
+          "rain": 1,
+          "heavy_rain": 0.5,
+          "snow": {"w": 0.5, "mode": "hidden", "shelter": ["stone"]},
+          "after_rain": 2
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dev": {"colder": 0.5, "warmer": 0.5},
+        "rules": [
+          {
+            "when": {"season": ["5", "6", "7", "8", "9"], "time": ["late_night", "dusk", "night"]},
+            "then": {"mode": "active"}
+          },
+          {
+            "when": {"season": ["4", "10", "11"], "time": ["night"]},
+            "then": {"w": 0.3, "set": true}
+          },
+          {
+            "when": {"time": ["morning", "midday", "afternoon"]},
+            "then": {"mode": "hidden", "shelter": ["stone"]}
+          },
+          {"when": {"season": ["12", "1", "2", "3"]}, "then": {"w": 0, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "pentalagus_furnessi",
+      "sci_name": "Pentalagus furnessi",
+      "name": "アマミノクロウサギ",
+      "group": "mammal",
+      "habitats": ["forest_floor", "meadow"],
+      "motion": "hop",
+      "activity": "night",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [44, 26],
+      "features": "特徴: 体は丸く低い。耳は短く、内側は赤褐色。四肢は短い。毛は暗い焦げ茶。目は小さく黒い。 / 一般: ノウサギより耳と後肢が短く、爪が長い。尾はとても短く、見えない。ゆっくり跳ね、跳ぶ距離と高さはカエルより小さい。 / 決め手: 短い耳と短い脚の、丸い焦げ茶の体（ノウサギの長い耳にしない）。",
+      "conditions": {
+        "season": {"1": 2, "2": 2, "12": 2},
+        "time": {"predawn": 1, "dawn": 1, "sunset": 0, "night": 2},
+        "weather": {"heavy_rain": 0.5, "snow": 0},
+        "rules": [
+          {
+            "when": {
+              "season": ["12", "1", "2"],
+              "time": ["late_night", "predawn", "dusk", "night"]
+            },
+            "then": {"mode": "active"}
+          },
+          {
+            "when": {
+              "season": ["3", "4", "5", "6", "7", "8", "9", "10", "11"],
+              "time": ["late_night", "predawn", "dusk", "night"]
+            },
+            "then": {"mode": "active"}
+          },
+          {"when": {"time": ["morning", "midday", "afternoon"]}, "then": {"w": 0, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "lutjanus_kasmira",
+      "sci_name": "Lutjanus kasmira",
+      "name": "ヨスジフエダイ",
+      "group": "fish",
+      "habitats": ["sea"],
+      "motion": "swim",
+      "activity": "both",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [48, 18],
+      "features": "特徴: 体は黄色。体側に、白く縁取られた水色の細い縦じまが 4 本ある。腹は白〜淡い桃色。ひれはすべて黄色。尾びれは浅く二叉する。目は大きく黒い。吻はとがり、背は頭の後ろで盛り上がる。 / 一般: 岩礁を群れで泳ぐ。 / 決め手: 黄色の地に青い縦じま 4 本（本数を守る）。",
+      "conditions": {
+        "time": {
+          "morning": {"anim": "idle", "pace": "still"},
+          "midday": {"anim": "idle", "pace": "still"},
+          "afternoon": {"anim": "idle", "pace": "still"},
+          "sunset": {"w": 2, "pace": "active"},
+          "dusk": {"w": 2, "pace": "active"},
+          "night": {"w": 2, "pace": "active"}
+        },
+        "rules": [
+          {
+            "when": {"time": ["late_night", "dusk", "night"]},
+            "then": {"mode": "active", "habitats": ["seabed"], "pace": "active"}
+          },
+          {
+            "when": {"time": ["morning", "midday", "afternoon"]},
+            "then": {"mode": "active", "anim": "idle", "pace": "still"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "omobranchus_elegans",
+      "sci_name": "Omobranchus elegans",
+      "name": "ナベカ",
+      "group": "fish",
+      "habitats": ["shore"],
+      "motion": "swim",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [38, 11],
+      "features": "特徴: 体は黄色で、細長いギンポ形。頭は丸い。頭から胴の中ほどまで焦げ茶の太い横帯が 5〜6 本あり、前のほうは 2 本ずつ寄る。後ろ半分は黄褐色の地に細かい暗色の点。ひれは黄色。背びれは頭の後ろから尾の手前まで長く続く。尾びれは丸い。目の周りに暗い放射状の線。 / 一般: 潮だまりの岩穴にすみ、穴から顔を出す。 / 決め手: 前半の焦げ茶の横帯と、黄色の体。",
+      "conditions": {
+        "time": {
+          "dawn": {"anim": "idle", "pace": "still"},
+          "morning": {"anim": "idle", "pace": "still"},
+          "midday": {"anim": "idle", "pace": "still"},
+          "afternoon": {"anim": "idle", "pace": "still"},
+          "sunset": {"anim": "idle", "pace": "still"},
+          "dusk": {"w": 0.3, "anim": "idle", "pace": "still"}
+        },
+        "rules": [
+          {
+            "when": {"time": ["morning", "midday", "afternoon"]},
+            "then": {"mode": "active", "anim": "idle", "pace": "still"}
+          },
+          {"when": {"time": ["late_night", "predawn", "night"]}, "then": {"w": 0, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "sebastiscus_marmoratus",
+      "sci_name": "Sebastiscus marmoratus",
+      "name": "カサゴ",
+      "group": "fish",
+      "habitats": ["seabed", "shore"],
+      "motion": "swim",
+      "activity": "both",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [44, 18],
+      "features": "特徴: 体は焦げ茶〜黒褐色と赤褐色のまだら。体とひれに白い小さな点が散る。頭と口は大きい。目は大きく、上寄りにある。背びれは赤褐色で、棘が立つ。尾びれは斑があり、縁が白い。胸びれは大きな扇形で、斑がある。 / 一般: 岩の上やすき間で胸びれを突き、じっとしている時間が長い。描くのは小型の若い姿。 / 決め手: 大きな頭ととげ、白い小点の散るまだら。",
+      "conditions": {
+        "time": {
+          "morning": {"anim": "idle", "pace": "still"},
+          "midday": {"anim": "idle", "pace": "still"},
+          "afternoon": {"w": 2, "pace": "active"},
+          "sunset": {"w": 2, "pace": "active"},
+          "dusk": {"w": 2, "pace": "active"},
+          "night": {"w": 2, "pace": "active"}
+        },
+        "weather": {"heavy_rain": {"anim": "idle", "pace": "still"}},
+        "rules": [
+          {
+            "when": {"time": ["morning", "midday"]},
+            "then": {"mode": "active", "anim": "idle", "pace": "still"}
+          },
+          {
+            "when": {"time": ["sunset", "dusk", "night"]},
+            "then": {"w": 2, "set": true, "mode": "active", "pace": "active"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "opsariichthys_platypus",
+      "sci_name": "Opsariichthys platypus",
+      "name": "オイカワ",
+      "group": "fish",
+      "habitats": ["stream"],
+      "motion": "swim",
+      "activity": "day",
+      "months": [5, 6, 7, 8],
+      "size": [44, 15],
+      "features": "特徴: 婚姻色の雄: 体側は金属光沢がある青緑の地に、淡い朱〜桃色の横帯が 8〜10 本。腹は銀白。臀びれはとても大きく、後ろへ長く伸び、縁が朱色。腹びれと胸びれも朱色。背びれは暗色。頭は青灰色で、吻と頬に白い粒（追星）がある。目は大きく、虹彩は黄色。 / 一般: 婚姻色は初夏〜夏に現れる。雌と婚姻色でない雄は銀白。 / 決め手: 青緑と朱の横帯、大きな臀びれ。",
+      "conditions": {
+        "season": {"6": {"w": 2, "pace": "active"}, "7": {"w": 2, "pace": "active"}},
+        "time": {
+          "dawn": 1,
+          "midday": {"w": 2, "pace": "active"},
+          "afternoon": {"w": 2, "pace": "active"},
+          "sunset": 1,
+          "dusk": {"w": 0.3, "anim": "idle", "pace": "still"}
+        },
+        "weather": {"heavy_rain": {"pace": "hold"}, "snow": 0, "after_rain": {"pace": "hold"}},
+        "temp": {"freezing": 0, "cold": 0},
+        "rules": [
+          {"when": {"season": ["5", "6", "7", "8"]}, "then": {"w": 1, "set": true}},
+          {
+            "when": {"season": ["6", "7"], "time": ["midday"]},
+            "then": {"w": 2, "set": true, "pace": "active"}
+          },
+          {"when": {"time": ["late_night", "predawn", "night"]}, "then": {"w": 0, "set": true}},
+          {"when": {"weather": ["heavy_rain"]}, "then": {"mode": "active", "pace": "hold"}}
+        ]
+      }
+    },
+    {
+      "key": "oncorhynchus_keta",
+      "sci_name": "Oncorhynchus keta",
+      "name": "サケ",
+      "group": "fish",
+      "habitats": ["stream"],
+      "motion": "swim",
+      "activity": "both",
+      "months": [9, 10, 11, 12],
+      "size": [58, 18],
+      "features": "特徴: 婚姻色: オリーブ〜暗い緑褐色の地に、黒っぽい不規則な縦の帯（ぶち）が体を横切る。雄は吻が伸びて下へ曲がり（鼻曲がり）、歯が見える。尾びれは大きい。脂びれがある。 / 一般: 婚姻色の帯には赤紫が混じる。秋〜初冬に川を上り、川底の砂利で産卵する。 / 決め手: 鼻曲がりの頭と、体を横切るぶちの帯（雄で描く）。",
+      "conditions": {
+        "season": {"10": 2},
+        "weather": {"heavy_rain": {"pace": "active"}, "after_rain": {"w": 2, "pace": "active"}},
+        "rules": [
+          {"when": {"season": ["10"]}, "then": {"w": 2, "set": true}},
+          {"when": {"season": ["9", "11", "12"]}, "then": {"w": 1, "set": true}},
+          {
+            "when": {"weather": ["after_rain"]},
+            "then": {"w": 2, "set": true, "mode": "active", "pace": "active"}
+          },
+          {"when": {"weather": ["heavy_rain"]}, "then": {"mode": "active", "pace": "active"}}
+        ]
+      }
+    },
+    {
+      "key": "chiromantes_haematocheir",
+      "sci_name": "Chiromantes haematocheir",
+      "name": "アカテガニ",
+      "group": "crab",
+      "habitats": ["forest_floor", "shore", "stream"],
+      "motion": "sidestep",
+      "activity": "both",
+      "months": [5, 6, 7, 8, 9, 10],
+      "size": [34, 15],
+      "features": "特徴: 甲は四角く、暗いオリーブ灰色で、前縁と額の側は橙赤。はさみは鮮やかな橙赤で、指先は淡い。目は眼柄の先にあり、甲の前側で両角に離れて付く。歩脚は暗い灰褐色で、毛がある。 / 一般: 陸で暮らし、夜によく動く。夏の夜に雌が水辺で幼生を放つ。 / 決め手: 赤いはさみと四角い甲。 / 描く向き: 前のやや上から見て、甲の上面を見せる。",
+      "habitat_months": {"shore": [7, 8, 9]},
+      "conditions": {
+        "season": {
+          "3": {"w": 0.3, "anim": "idle", "pace": "still"},
+          "4": 0.3,
+          "7": 2,
+          "8": 2,
+          "10": 0.3,
+          "11": {"w": 0.3, "anim": "idle", "pace": "still"}
+        },
+        "time": {
+          "morning": {
+            "w": 0.3,
+            "mode": "rest",
+            "habitats": ["rock", "log", "forest_floor"],
+            "pace": "still"
+          },
+          "midday": {
+            "w": 0.3,
+            "mode": "rest",
+            "habitats": ["rock", "log", "forest_floor"],
+            "pace": "still"
+          },
+          "afternoon": {"anim": "idle"},
+          "sunset": {"w": 2, "pace": "active"},
+          "dusk": {"w": 2, "pace": "active"},
+          "night": {"w": 2, "pace": "active"}
+        },
+        "weather": {
+          "rain": {"w": 2, "pace": "active"},
+          "snow": 0,
+          "after_rain": {"w": 2, "pace": "active"}
+        },
+        "temp": {"freezing": 0, "cold": 0},
+        "rules": [
+          {"when": {"season": ["12", "1", "2"]}, "then": {"w": 0, "set": true}},
+          {
+            "when": {"season": ["3", "4", "10", "11"]},
+            "then": {"w": 0.3, "set": true, "mode": "active", "anim": "idle", "pace": "still"}
+          },
+          {
+            "when": {"time": ["morning", "midday"], "weather": ["clear", "cloudy"]},
+            "then": {"mode": "rest", "habitats": ["rock", "log"], "pace": "still"}
+          },
+          {
+            "when": {"time": ["morning", "midday"], "temp": ["hot", "very_hot"]},
+            "then": {"mode": "rest", "habitats": ["rock", "log"], "pace": "still"}
+          },
+          {
+            "when": {"time": ["dusk", "night"]},
+            "then": {"w": 2, "set": true, "mode": "active", "pace": "active"}
+          },
+          {"when": {"weather": ["rain", "after_rain"]}, "then": {"up": 1, "mode": "active"}},
+          {
+            "when": {
+              "season": ["7", "8", "9"],
+              "time": ["dusk"],
+              "moon": ["waning_crescent", "new", "waxing_crescent", "waxing_gibbous", "full", "waning_gibbous"]
+            },
+            "then": {"mode": "active", "pace": "active", "habitats": ["shore", "stream"]}
+          },
+          {
+            "when": {
+              "season": ["7", "8", "9"],
+              "time": ["night"],
+              "moon": ["new", "waxing_crescent", "full", "waning_gibbous"]
+            },
+            "then": {"mode": "active", "pace": "active", "habitats": ["shore", "stream"]}
+          },
+          {"when": {"temp": ["cold", "freezing"]}, "then": {"w": 0, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "glossaulax_didyma",
+      "sci_name": "Glossaulax didyma",
+      "name": "ツメタガイ",
+      "group": "snail",
+      "habitats": ["sand"],
+      "motion": "crawl",
+      "activity": "both",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [37, 15],
+      "features": "特徴: 殻は丸く艶があり、螺塔は低い。地は紫がかった灰褐色で、縫合の下と周縁に淡い帯がある。足は半透明の淡い灰褐色で、殻の下半分を包むほど大きく広がる。前足は砂が付くと、より暗い灰褐色に見える。 / 一般: 殻の底に大きな臍孔と臍盤がある。砂に半分潜って進み、二枚貝に穴をあけて食べる。 / 決め手: 艶のある丸い殻と、殻を包む大きな足。右巻き（陸貝と同じく mirror: false）。",
+      "tempo": "burrow",
+      "field_habitats": ["sand", "sea_sand"],
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "3": 0.3, "4": 0.3, "12": 0.3},
+        "time": {
+          "late_night": {"w": 2, "pace": "active"},
+          "morning": {"w": 0.3, "mode": "rest", "pace": "still"},
+          "midday": {"w": 0.3, "mode": "rest", "pace": "still"},
+          "afternoon": {"w": 0.3, "mode": "rest", "pace": "still"},
+          "sunset": {"w": 2, "pace": "active"},
+          "dusk": {"w": 2, "pace": "active"},
+          "night": {"w": 2, "pace": "active"}
+        },
+        "weather": {"snow": 0.3},
+        "temp": {"freezing": 0.3, "cold": 0.3},
+        "rules": [
+          {
+            "when": {"time": ["late_night", "dusk", "night"]},
+            "then": {"w": 2, "set": true, "mode": "active", "pace": "active"}
+          },
+          {
+            "when": {"time": ["morning", "midday", "afternoon"]},
+            "then": {"w": 0.3, "set": true, "mode": "rest", "pace": "still"}
+          },
+          {"when": {"season": ["12", "1", "2", "3", "4"]}, "then": {"w": 0.3, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "trimeresurus_stejnegeri",
+      "sci_name": "Trimeresurus stejnegeri",
+      "name": "タイワンアオハブ",
+      "group": "snake_lizard",
+      "habitats": ["shrub", "canopy"],
+      "motion": "slither",
+      "activity": "night",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [56, 14],
+      "features": "特徴: 体は明るい黄緑〜若草色。体側の下寄りに白い細線（腹との境）。尾は先の 1/8 ほどが赤褐色〜橙褐色。頭は三角形で、首が細い。虹彩は赤橙、瞳は縦長。 / 一般: 体側の線は、雄が白と赤の 2 色、雌が白。枝や草の上で待ち伏せる。 / 決め手: 緑の体、赤い目、赤褐色の尾の先、三角形の頭。",
+      "tempo": "ambush",
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "5": 2, "6": 2, "7": 2, "8": 2, "12": 0.3},
+        "time": {
+          "late_night": {"w": 2, "anim": "idle"},
+          "predawn": {"anim": "idle"},
+          "dawn": {"anim": "idle"},
+          "morning": {"w": 0.3, "mode": "rest"},
+          "midday": {"w": 0.3, "mode": "rest"},
+          "afternoon": 1,
+          "sunset": 2,
+          "dusk": 2,
+          "night": 2
+        },
+        "weather": {
+          "rain": 2,
+          "heavy_rain": {"anim": "idle"},
+          "wind": {"w": 0.5, "mode": "rest"},
+          "after_rain": 2
+        },
+        "temp": {"freezing": 1, "cold": 1},
+        "dev": {"colder": {"w": 0.5, "mode": "rest"}},
+        "rules": [
+          {"when": {"time": ["late_night", "night"]}, "then": {"mode": "active"}},
+          {
+            "when": {"time": ["morning", "midday"]},
+            "then": {"w": 0.3, "set": true, "mode": "rest"}
+          },
+          {"when": {"season": ["12", "1", "2"]}, "then": {"w": 0.3, "set": true, "anim": "idle"}}
+        ]
+      }
+    },
+    {
+      "key": "lycodon_orientalis",
+      "sci_name": "Lycodon orientalis",
+      "name": "シロマダラ",
+      "group": "snake_lizard",
+      "habitats": ["forest_floor", "rock", "under_stone"],
+      "motion": "slither",
+      "activity": "night",
+      "months": [5, 6, 7, 8, 9, 10],
+      "size": [52, 12],
+      "features": "特徴: 頭は艶のある黒。上唇と下顎は灰白。首に淡い桃白色の襟。胴は淡い桃白〜クリーム色の地に黒い太い横帯が並び、前のほうは黒い帯の幅が淡色の間より広い。帯の縁に淡い褐色がにじむ。目は黒く大きめ。腹は白い。 / 一般: 細いヘビで、帯は尾まで続く。夜にトカゲを探して動き回る。 / 決め手: 黒い頭と淡い襟、白地に黒い帯。",
+      "conditions": {
+        "season": {
+          "1": {"w": 0.5, "mode": "hidden", "shelter": ["root", "stone"]},
+          "2": {"w": 0.5, "mode": "hidden", "shelter": ["root", "stone"]},
+          "3": {"w": 0.5, "mode": "hidden", "shelter": ["root", "stone"]},
+          "4": 0.3,
+          "10": 0.3,
+          "11": {"w": 0.5, "mode": "hidden", "shelter": ["root", "stone"]},
+          "12": {"w": 0.5, "mode": "hidden", "shelter": ["root", "stone"]}
+        },
+        "time": {
+          "late_night": 0.3,
+          "predawn": 0.3,
+          "dawn": 0.3,
+          "morning": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "root"]},
+          "midday": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "root"]},
+          "afternoon": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "root"]},
+          "sunset": 1
+        },
+        "weather": {
+          "heavy_rain": 0,
+          "snow": {"w": 0.5, "mode": "hidden", "shelter": ["stone", "root"]}
+        },
+        "temp": {
+          "freezing": {"w": 0.5, "mode": "hidden", "shelter": ["stone", "root"]},
+          "cold": {"w": 0.5, "mode": "hidden", "shelter": ["stone", "root"]},
+          "hot": 0.5,
+          "very_hot": 0.5
+        },
+        "rules": [
+          {
+            "when": {"season": ["5", "6", "7", "8", "9"], "time": ["dusk", "night"]},
+            "then": {"mode": "active"}
+          },
+          {
+            "when": {"time": ["morning", "midday"]},
+            "then": {"w": 0.3, "set": true, "mode": "hidden", "shelter": ["stone", "root"]}
+          },
+          {
+            "when": {"time": ["afternoon", "sunset"]},
+            "then": {"mode": "hidden", "shelter": ["stone"]}
+          },
+          {
+            "when": {"season": ["11", "12", "1", "2", "3"]},
+            "then": {"mode": "hidden", "shelter": ["root", "stone"]}
+          }
+        ]
+      }
+    },
+    {
+      "key": "helicorthomorpha_holstii",
+      "sci_name": "Helicorthomorpha holstii",
+      "name": "ホルストネジアシヤスデ",
+      "group": "myriapod",
+      "habitats": ["forest_floor", "under_stone", "log"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [32, 8],
+      "features": "特徴: 体節は艶のある焦げ茶〜黒褐色で、後縁は黒い。各体節の両脇に張り出す側庇は淡い桃白で、中央に橙色の点がある。体の両脇に淡い楕円と橙の点が数珠のように並ぶ。体は平たい帯状で、ゆるく曲がる。脚は淡い橙褐色で、多数あり細い。頭は焦げ茶で、触角は短い。 / 一般: 体節は 20 前後で、1 体節に脚 2 対。脚は尾から頭へ波のように動く。 / 決め手: 焦げ茶の体に並ぶ、淡い桃白と橙の側庇。",
+      "conditions": {
+        "time": {
+          "predawn": 1,
+          "dawn": 1,
+          "morning": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "log"]},
+          "midday": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "log"]},
+          "afternoon": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "log"]},
+          "sunset": {"w": 2, "pace": "active"},
+          "dusk": {"w": 2, "pace": "active"},
+          "night": {"w": 2, "pace": "active"}
+        },
+        "weather": {
+          "rain": {"w": 2, "pace": "active"},
+          "heavy_rain": {"w": 2, "pace": "active"},
+          "snow": 0,
+          "after_rain": {"w": 2, "pace": "active"}
+        },
+        "rules": [
+          {
+            "when": {"time": ["morning", "midday", "afternoon"], "weather": ["clear", "cloudy"]},
+            "then": {"mode": "hidden", "shelter": ["stone", "log"]}
+          },
+          {
+            "when": {"time": ["morning", "midday", "afternoon"], "dev": ["warmer"]},
+            "then": {"mode": "hidden", "shelter": ["stone", "log"]}
+          },
+          {
+            "when": {"time": ["dusk", "night"]},
+            "then": {"w": 2, "set": true, "mode": "active", "pace": "active"}
+          },
+          {
+            "when": {"weather": ["heavy_rain", "after_rain", "rain"]},
+            "then": {"w": 2, "set": true, "mode": "active"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "bipalium_fuscatum",
+      "sci_name": "Bipalium fuscatum",
+      "name": "クロイロコウガイビル",
+      "group": "flatworm",
+      "habitats": ["forest_floor", "under_stone"],
+      "motion": "crawl",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [48, 7],
+      "features": "特徴: 頭は左右に張り出した半月形（イチョウの葉・T 字形）で、淡い橙肌色。首から体の前 1/4 も淡い肌色。そこから後ろは艶のある暗い紫褐色で、尾へ向かって細くとがる。体は平たく滑らかで、模様はない。 / 一般: 雨の夜に地表を這う。這うときは頭を左右に振る。 / 決め手: 半月形の頭と、淡い前部と暗い後部の 2 色。",
+      "conditions": {
+        "season": {
+          "1": {"w": 0.3, "mode": "hidden", "shelter": ["log", "stone"]},
+          "2": {"w": 0.3, "mode": "hidden", "shelter": ["log", "stone"]},
+          "3": {"w": 0.3, "mode": "hidden", "shelter": ["log", "stone"]},
+          "5": 2,
+          "6": 2,
+          "11": 0.3,
+          "12": {"w": 0.3, "mode": "hidden", "shelter": ["log", "stone"]}
+        },
+        "time": {
+          "late_night": {"w": 2, "pace": "active"},
+          "predawn": 1,
+          "dawn": 1,
+          "morning": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "log"]},
+          "midday": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "log"]},
+          "afternoon": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "log"]},
+          "sunset": {"w": 2, "pace": "active"},
+          "dusk": {"w": 2, "pace": "active"},
+          "night": {"w": 2, "pace": "active"}
+        },
+        "weather": {
+          "rain": 2,
+          "snow": {"w": 0.3, "mode": "hidden", "shelter": ["log", "stone"]},
+          "fog": 2,
+          "after_rain": {"w": 2, "pace": "active"}
+        },
+        "temp": {
+          "freezing": {"w": 0.3, "mode": "hidden", "shelter": ["log", "stone"]},
+          "cold": {"w": 0.3, "mode": "hidden", "shelter": ["log", "stone"]}
+        },
+        "rules": [
+          {
+            "when": {"time": ["late_night", "dusk", "night"]},
+            "then": {"w": 2, "set": true, "mode": "active"}
+          },
+          {
+            "when": {
+              "time": ["morning", "midday", "afternoon"],
+              "weather": ["clear", "cloudy", "wind"]
+            },
+            "then": {"mode": "hidden", "shelter": ["stone", "log"]}
+          },
+          {
+            "when": {"time": ["morning", "midday", "afternoon"], "temp": ["hot", "very_hot"]},
+            "then": {"mode": "hidden", "shelter": ["stone", "log"]}
+          },
+          {
+            "when": {
+              "time": ["morning", "midday", "afternoon"],
+              "weather": ["rain", "after_rain", "fog"]
+            },
+            "then": {"w": 1, "set": true, "mode": "active"}
+          },
+          {"when": {"season": ["5", "6"]}, "then": {"w": 2, "set": true}},
+          {
+            "when": {"season": ["12", "1", "2", "3"]},
+            "then": {"w": 0.3, "set": true, "mode": "hidden", "shelter": ["log", "stone"]}
+          }
+        ]
+      }
+    },
+    {
+      "key": "lilium_auratum",
+      "sci_name": "Lilium auratum",
+      "name": "ヤマユリ",
+      "group": "flower",
+      "habitats": ["meadow", "forest_floor"],
+      "motion": "sway",
+      "activity": "both",
+      "months": [7, 8],
+      "size": [30, 48],
+      "features": "特徴: 花被片は白く 6 枚。それぞれの中央に黄色の太い筋があり、付け根は緑がかる。花被片の全面に赤褐色の小さな斑点。花被片の先は外へ反る。葯は大きく赤褐色。花糸と雌しべは淡い緑。 / 一般: 茎は 1〜1.5 m で、披針形の葉が互生する。大きな花が横向き〜やや下向きに咲く。林縁や草地の斜面に多い。茎の上部と花 1〜2 輪を描く。 / 決め手: 白い花被片にある黄色の筋と赤褐色の斑点。",
+      "conditions": {
+        "season": {"7": 2},
+        "weather": {"snow": 0, "wind": {"anim": "move"}},
+        "temp": {"freezing": 0, "cold": 0},
+        "rules": [
+          {"when": {"season": ["7"]}, "then": {"w": 2, "set": true}},
+          {"when": {"season": ["8"]}, "then": {"w": 1, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "marasmius_pulcherripes",
+      "sci_name": "Marasmius pulcherripes",
+      "name": "ハナオチバタケ",
+      "group": "mushroom",
+      "habitats": ["forest_floor"],
+      "motion": "sway",
+      "activity": "both",
+      "months": [6, 7, 8, 9, 10],
+      "size": [16, 30],
+      "features": "特徴: 傘は釣鐘形〜唐傘形で、くすんだ桃赤色。表面に放射状の浅い溝としわがある。縁は波打ち、少し反る。傘の裏のひだは淡い桃色でまばら。柄は髪の毛のように細く長く（傘の径の 2 倍以上）、上は赤褐色で下ほど暗い。 / 一般: 落ち葉の上に何本か並んで生える（2〜3 本の群れで描いてよい）。傘の径は 1 cm ほど。淡い黄土色の傘もあるが、描くのは桃赤色。 / 決め手: 桃赤色で唐傘形の小さな傘と、針金のような細い柄。",
+      "conditions": {
+        "season": {"6": 0.3},
+        "weather": {"clear": 0.3, "rain": 2, "snow": 0, "after_rain": 2},
+        "temp": {"freezing": 0, "cold": 0, "hot": 0.3, "very_hot": 0.3},
+        "rules": [
+          {"when": {"season": ["7", "8", "9", "10"]}, "then": {"w": 1, "set": true}},
+          {"when": {"weather": ["rain", "after_rain"]}, "then": {"w": 2, "set": true}},
+          {"when": {"dryness": ["dry"], "weather": ["clear"]}, "then": {"w": 0.3, "set": true}},
+          {
+            "when": {"dryness": ["dry"], "temp": ["hot", "very_hot"]},
+            "then": {"w": 0.3, "set": true}
+          }
+        ]
+      }
+    },
+    {
+      "key": "ganoderma_lucidum",
+      "sci_name": "Ganoderma lucidum",
+      "name": "マンネンタケ",
+      "group": "mushroom",
+      "habitats": ["log"],
+      "motion": "sway",
+      "activity": "both",
+      "months": [6, 7, 8, 9, 10],
+      "size": [38, 22],
+      "features": "特徴: 傘は腎臓形〜扇形で平たい。中央は漆を塗ったような艶の赤褐色〜紫褐色。外へ向かって橙〜黄土色で同心円の環紋と、浅い溝がある。縁は厚く白い（伸びている縁）。 / 一般: 傘の横に艶のある赤褐色の柄が付く。夏〜秋に発生し、何か月も残って冬も見られる。硬いので揺らさない（待機と動作は光沢の点を 1 ドット動かす程度）。 / 決め手: 漆のような艶、同心円の環紋、白い縁。",
+      "field_habitats": ["tree_root"],
+      "conditions": {
+        "season": {"6": 0.3},
+        "weather": {"rain": 1, "snow": 0},
+        "temp": {"freezing": 0, "cold": 0},
+        "rules": [
+          {"when": {"season": ["7", "8", "9", "10"]}, "then": {"w": 1, "set": true}}
+        ]
+      }
+    },
+    {
+      "key": "figulus_binodulus",
+      "sci_name": "Figulus binodulus",
+      "name": "チビクワガタ",
+      "group": "beetle",
+      "habitats": ["log"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [5, 6, 7, 8, 9, 10],
+      "size": [25, 13],
+      "features": "特徴: 成虫: 体は小さく、艶の強い黒。細長く、両側がほぼ平行。上翅に深い縦の条線が 8〜9 本あり、間室が白く光る。前胸背板は大きく滑らかで、中央に点刻を伴う縦の溝がある。前胸と上翅の間がくびれる。頭は凹凸が強い。大顎は短く、内側に歯がある。触角は肘状で、先の片状部は赤褐色。前脚の脛は幅が広く、外側に細かい歯がある。 / 一般: 体の断面は円筒形に近い。成虫で越冬する。 / 決め手: 平行な円筒形の体、深い条線、前胸の後ろにあるくびれ。コクワガタ（扁平で前胸が横に広く、雄の大顎が長い）、マメクワガタ（より小さい）、クロツヤムシ（触角が肘状でない）と見分ける。",
+      "conditions": {
+        "season": {
+          "1": {"mode": "hidden", "shelter": ["log"]},
+          "2": {"mode": "hidden", "shelter": ["log"]},
+          "3": {"mode": "hidden", "shelter": ["log"]},
+          "4": {"mode": "hidden", "shelter": ["log"]},
+          "11": {"mode": "hidden", "shelter": ["log"]},
+          "12": {"mode": "hidden", "shelter": ["log"]}
+        },
+        "time": {
+          "late_night": 0.3,
+          "predawn": {"mode": "hidden", "shelter": ["log"]},
+          "dawn": {"mode": "hidden", "shelter": ["log"]},
+          "morning": {"mode": "hidden", "shelter": ["log"]},
+          "midday": {"mode": "hidden", "shelter": ["log"]},
+          "afternoon": {"mode": "hidden", "shelter": ["log"]},
+          "sunset": 0.3,
+          "dusk": 0.3,
+          "night": 0.3
+        },
+        "weather": {"snow": {"mode": "hidden", "shelter": ["log"]}},
+        "temp": {
+          "freezing": {"mode": "hidden", "shelter": ["log"]},
+          "cold": {"mode": "hidden", "shelter": ["log"]}
+        },
+        "rules": [
+          {
+            "when": {"season": ["5", "6", "7"], "time": ["late_night", "dusk", "night"]},
+            "then": {"w": 1, "set": true, "mode": "active"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "dolichoctis_rotundata",
+      "sci_name": "Dolichoctis rotundata",
+      "name": "コヨツボシアトキリゴミムシ",
+      "group": "beetle",
+      "habitats": ["trunk", "canopy"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "size": [16, 10],
+      "features": "特徴: 成虫: 体は艶の強い黒。上翅に橙の丸い斑が 4 つあり、肩と後ろ寄りに 1 対ずつ並ぶ。肩の斑は外の縁に、後ろの斑は内側に寄る。上翅は幅が広く、側縁が丸い。前胸は細く、幅は上翅の約 6 割。頭は大きな目が張り出す。触角は褐色の糸状で、長さは体長の約 4 割。脚は細く、暗い赤褐色。 / 一般: 上翅の後端は切り落としたように平ら。体長は約 5 mm。 / 決め手: 丸い上翅と丸い斑 4 つ、細い前胸と目の張り出した頭、先まで細い触角。ヨツボシケシキスイ（前胸が広く、触角の先が太く、斑がぎざぎざ）、テントウムシの四紋型（頭が前胸に隠れる）と見分ける。 / 描く向き: 4 つの斑が見えるよう、横から約 60° 見下ろす。",
+      "conditions": {
+        "season": {
+          "1": {"mode": "hidden", "shelter": ["log", "root"]},
+          "2": {"mode": "hidden", "shelter": ["log", "root"]},
+          "3": {"mode": "hidden", "shelter": ["log", "root"]},
+          "4": 0.3,
+          "11": {"mode": "hidden", "shelter": ["log", "root"]},
+          "12": {"mode": "hidden", "shelter": ["log", "root"]}
+        },
+        "time": {"sunset": 0},
+        "weather": {"snow": {"mode": "hidden", "shelter": ["log", "root"]}},
+        "temp": {
+          "freezing": {"mode": "hidden", "shelter": ["log", "root"]},
+          "cold": {"mode": "hidden", "shelter": ["log", "root"]}
+        }
+      }
+    },
+    {
+      "key": "copris_acutidens",
+      "sci_name": "Copris acutidens",
+      "name": "ゴホンダイコクコガネ",
+      "group": "beetle",
+      "habitats": ["meadow", "forest_floor"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "size": [29, 13],
+      "features": "特徴: 雄: 体は艶のある黒で、背は高く盛り上がる。頭から長い角が 1 本前へ伸び、先が上へ反る。前胸は大きく、前面が急に凹み、縁に尖った突起がある。真横からは、中央で上に立つ突起と、その下で前へ向く横の突起が見える。前胸は細かい点刻、上翅は細い縦の条線。脚は黒く、足先に赤褐色の毛。前脚の脛は太く、外側に歯がある。触角の先は淡い褐色の鰓角状。 / 一般: 前胸の突起は左右に 2 本ずつで、頭の角と合わせて 5 本。夜に活動し、牛や馬などの糞を地中の巣穴へ運ぶ。 / 決め手: 影絵で見える頭の長い角、前胸の凹んだ前面、尖った突起。ダイコクコガネ（2〜3 cm と大きく、前胸の突起も大きい）、センチコガネ（金属光沢で角がない）と見分ける。",
+      "conditions": {
+        "season": {"4": 0.3},
+        "time": {"sunset": 0, "dusk": 2},
+        "weather": {"snow": 0, "wind": 0.3},
+        "temp": {"freezing": 0, "cold": 0}
+      }
+    },
+    {
+      "key": "formica_sanguinea",
+      "sci_name": "Formica sanguinea",
+      "name": "アカヤマアリ",
+      "group": "bee",
+      "habitats": ["log", "meadow", "forest_floor"],
+      "motion": "walk",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "size": [23, 14],
+      "features": "特徴: 働きアリ: 頭と胸は一様に赤褐色で、頭の上にも前胸にも暗い斑はない。腹（ガスター）は黒褐色で丸く大きく、艶が鈍く、細かい毛で灰色に照る。複眼は黒く、頭の側面で中ほどにある。触角は肘のように曲がり、根元から肘までは頭とほぼ同じ長さ。脚は長く赤褐色。 / 一般: 働きアリの体長は 6〜7 mm。頭の長さは胸の約 7 割。胸の背は前中胸が丸く盛り上がり、後ろに後胸溝のくびれがある。腹柄は 1 つで、立った鱗片。 / 決め手: 赤褐色の頭と胸、黒褐色の大きい腹。ムネアカオオアリ（頭が黒く大きく、胸の背は一続きの弧）、エゾアカヤマアリ（頭の上と前胸に黒い斑）、ケズネアカヤマアリ（頭と胸は黄みの強い赤で、体と脚に立った毛が多い）と見分ける。",
+      "field_habitats": ["log", "meadow", "forest_edge"],
+      "conditions": {
+        "weather": {"rain": 0, "heavy_rain": 0, "snow": 0},
+        "temp": {
+          "freezing": {"w": 0.3, "anim": "idle"},
+          "cold": {"w": 0.3, "anim": "idle"},
+          "very_hot": {"w": 0.3, "anim": "idle"}
+        }
+      }
+    },
+    {
+      "key": "vespa_dybowskii",
+      "sci_name": "Vespa dybowskii",
+      "name": "チャイロスズメバチ",
+      "group": "bee",
+      "habitats": ["canopy", "sky", "forest_floor"],
+      "motion": "dart",
+      "activity": "day",
+      "months": [5, 6, 7, 8, 9, 10],
+      "size": [36, 14],
+      "features": "特徴: 雄: 腹は黒褐色で黄色い縞がなく、第 1 背板の後縁に金褐色の毛が並ぶ。頭頂は黒く、頬と頭楯は赤褐色。前胸の横は赤褐色で、中胸の背は黒く艶がある。胸に赤褐色の毛。複眼は暗い赤褐色。触角は長く、下側に突起があり、先が鉤形に曲がる。翅は暗褐色。脚は赤褐色。 / 一般: 雌（女王と働き蜂）も頭と前胸が赤褐色で、腹に黄色い縞がない。描くのは雌の形で、触角は雄より短く肘状、腹の先はとがる。横から見た体形と腹の後ろ半分は、スズメバチ属に共通。翅は縦にたたんで背に沿わせる（スズメバチ科）。 / 決め手: 黄色い縞がない黒褐色の腹と、赤褐色の頭と前胸。キイロスズメバチ・オオスズメバチ・コガタスズメバチ・モンスズメバチ・ヒメスズメバチ（腹に黄色か橙の縞）、ツマアカスズメバチ（腹の先が橙）と見分ける。",
+      "conditions": {"season": {"5": 0.3, "6": 0.3}}
+    },
+    {
+      "key": "catocala_nivea",
+      "sci_name": "Catocala nivea",
+      "name": "シロシタバ",
+      "group": "butterfly",
+      "habitats": ["trunk", "forest_floor"],
+      "motion": "flutter",
+      "activity": "night",
+      "months": [7, 8, 9, 10],
+      "size": [37, 24],
+      "features": "特徴: 後翅は白く、黒い縞が 2 本ある。前翅は灰白色で細かい黒い鱗が散り、地衣に似た淡い緑白の斑と鋸歯状の暗い横線がある。腎状紋は淡い緑白。翅頂の内側に前縁から外縁まで下りる黒い線があり、下半分は太い条になる。頭の後ろに焦げ茶の襟。胸は白っぽい灰色。触角は長い糸状。 / 一般: 幹に止まるときは前翅で後翅を覆い、三角形になる。飛ぶと後翅が見える。外側の縞は外縁に沿って太く、内側の縞は中ほどにある短い弧で、内縁に届かない。 / 決め手: 白い後翅に黒い縞 2 本。国内のシタバガ属で後翅が白地なのは本種のみ（キシタバ類は黄、ベニシタバは赤、ムラサキシタバは青、オオシロシタバ・コシロシタバなどは黒地に白い縞や斑）。 / 描く向き: 待機・飛ぶ姿・休む姿とも背面で頭が上。",
+      "tempo": "moth",
+      "conditions": {
+        "season": {"7": 0.3, "8": 0.3, "10": 0.3},
+        "time": {
+          "late_night": 0.3,
+          "predawn": 0.3,
+          "dawn": 0.3,
+          "morning": {"w": 0.3, "mode": "rest"},
+          "midday": {"w": 0.3, "mode": "rest"},
+          "afternoon": {"w": 0.3, "mode": "rest"},
+          "sunset": 2,
+          "dusk": 2
+        }
+      }
+    },
+    {
+      "key": "auzata_superba",
+      "sci_name": "Auzata superba",
+      "name": "ヒトツメカギバ",
+      "group": "butterfly",
+      "habitats": ["trunk", "forest_floor"],
+      "motion": "flutter",
+      "activity": "night",
+      "months": [5, 6, 7, 8, 9, 10],
+      "size": [35, 23],
+      "features": "特徴: 翅は純白で、平らに開いて止まる。前翅に黄土色の斑が 1 つずつあり、後角から翅頂に向かって斜めに伸びる。斑の外の端は膨らみ、後角の側は細く淡い。斑の中に黒い点 3 つと銀白の短い線 3 本。前縁は付け根が暗く、付け根から約 3 分の 1 に灰褐色の斑。外縁より内側に淡い灰色の点。後翅に灰色の横線 2 本と黒い点。胸は白く毛深い。腹は白に灰色の横縞。触角は淡い褐色で、左右へ倒して前縁の付け根に沿う。前脚は黒褐色に白い輪があり、前へ伸ばす。 / 一般: 前翅の先はとがる。 / 決め手: 前翅のみにある黄土色の斑 1 つ。モンウスギヌカギバ（褐色の斑にハエに似た暗い模様）、オオシロヒメシャク類（前後の翅に丸い眼状紋）と見分ける。",
+      "tempo": "moth",
+      "conditions": {"season": {"5": 0.3, "8": 0.3, "10": 0.3}}
+    },
+    {
+      "key": "neptis_hylas_luculenta",
+      "sci_name": "Neptis hylas luculenta",
+      "name": "リュウキュウミスジ",
+      "group": "butterfly",
+      "habitats": ["canopy", "stream"],
+      "motion": "flutter",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [26, 25],
+      "features": "特徴: 翅の表は黒褐色に白い筋が 3 本（前翅の中室にある白条とその先の斑、前翅に並ぶ白斑から後翅へ続く筋、後翅の外寄りに白斑が連なる筋）。後翅の外縁は波形で、縁毛が白い。翅の裏は橙褐色の地に白い筋が走り、筋の縁を黒い線が囲む。触角は黒く、先が橙。胸の背は青緑の毛、下は白い毛。脚は淡い黄褐色。 / 一般: 数回羽ばたき、翅を水平に広げて滑空する。前脚は小さく、4 本の脚で立つ。 / 決め手: 裏の橙褐色と、黒く縁取られた白い筋（コミスジの裏は茶褐色）。",
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "12": 0.3},
+        "time": {
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": 2,
+          "afternoon": 2,
+          "sunset": {"w": 0.3, "mode": "rest"}
+        },
+        "weather": {
+          "clear": 2,
+          "cloudy": {"w": 0.3, "mode": "rest"},
+          "rain": 0,
+          "fog": {"w": 0.3, "mode": "rest"},
+          "wind": {"w": 0.3, "mode": "rest"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1}
+      }
+    },
+    {
+      "key": "tagiades_tethys_niitakana",
+      "sci_name": "Tagiades tethys niitakana",
+      "name": "ダイミョウセセリ台湾亜種",
+      "group": "butterfly",
+      "habitats": ["shrub", "forest_floor"],
+      "motion": "dart",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [35, 19],
+      "features": "特徴: 翅は焦げ茶で、日なたでは銅色の光沢がある。後翅は幅の広い白斑が中ほどを横切り、外の端は前翅の内縁近くにある白斑に続く。後翅の縁毛は白と焦げ茶のまだら。前翅は、翅頂寄りに半透明の小さな白斑が 4〜5 個、中ほどに半透明の白斑が上下に 2 個と不透明の白斑が 1 個。腹は焦げ茶に白い環があり、雌は先に黄褐色の毛束がある。触角の先は鉤形。 / 一般: 休むときも翅を開いたまま、葉の裏などに止まる。 / 決め手: 翅を水平に開いて止まる焦げ茶のセセリで、後翅の中ほどを白斑が横切る（この白斑がない型もある）。前翅の白は散った斑で、後翅へ続く線にならない。",
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "11": 0.3},
+        "time": {
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": 2,
+          "afternoon": 2,
+          "sunset": {"w": 0.3, "mode": "rest"}
+        },
+        "weather": {
+          "clear": 2,
+          "cloudy": {"w": 0.3, "mode": "rest"},
+          "rain": 0,
+          "fog": {"w": 0.3, "mode": "rest"},
+          "wind": {"w": 0.3, "mode": "rest"},
+          "after_rain": {"w": 0.3, "anim": "idle"}
+        },
+        "temp": {"freezing": 1, "cold": 1}
+      }
+    },
+    {
+      "key": "episyrphus_balteatus",
+      "sci_name": "Episyrphus balteatus",
+      "name": "ホソヒラタアブ",
+      "group": "fly",
+      "habitats": ["meadow", "shrub"],
+      "motion": "dart",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [28, 11],
+      "features": "特徴: 雌: 腹は細長く平たい橙色で、黒い縞は太い縞と細い縞が組になり、間に淡い筋がある。胸は暗い青銅色に灰色の縦筋。小楯板は黄褐色。目は赤褐色で頭の横をほぼ占め、左右が額で離れる。顔は淡い黄。触角は短く橙色。翅は透明で 1 対。 / 一般: 雄は左右の目が接する。成虫で越冬し、冬も暖かい日に花へ来る。花の前で空中に止まる。 / 決め手: 2 本ずつ組になる腹の黒い縞。フタホシヒラタアブ類（黒い腹に黄色の斑）、ヒメヒラタアブ類（体長が短く、黄色と黒）と見分ける。ハチと違い、腰がくびれず、翅は 1 対、触角は短い。",
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "12": 0.3},
+        "time": {
+          "dawn": {"w": 0.3, "anim": "idle"},
+          "morning": {"w": 0.3, "anim": "idle"},
+          "midday": 2,
+          "afternoon": 2,
+          "sunset": {"w": 0.3, "anim": "idle"}
+        },
+        "weather": {
+          "clear": 2,
+          "cloudy": {"w": 0.3, "anim": "idle"},
+          "fog": {"w": 0.3, "anim": "idle"}
+        }
+      }
+    },
+    {
+      "key": "coeliccia_ryukyuensis_amamii",
+      "sci_name": "Coeliccia ryukyuensis amamii",
+      "name": "アマミルリモントンボ",
+      "group": "dragonfly",
+      "habitats": ["stream", "forest_floor"],
+      "motion": "flutter",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [37, 13],
+      "features": "特徴: 雄: 複眼は鮮やかな水色で上側が黒く、左右に離れる。胸は黒く、肩前に水色の細いすじ、側面に水色の太いすじがある。腹は細長く黒く、先端のみが淡い水色。翅は透明で、縁紋は小さく暗褐色。脚は長く黒い。翅を背の上で閉じて止まる。 / 一般: 後翅長は腹長の約 7 割で、閉じた翅は腹端まで届かない。別の亜種とは産地で区別する。 / 決め手: 黒い体に水色のすじと、大きな水色の目。腹は先端のほかは黒く、モノサシトンボのような白い環はない。",
+      "tempo": "percher",
+      "conditions": {"weather": {"rain": 0}, "temp": {"freezing": 1, "cold": 1}},
+      "perch": ["ground"]
+    },
+    {
+      "key": "ischnura_senegalensis",
+      "sci_name": "Ischnura senegalensis",
+      "name": "アオモンイトトンボ",
+      "group": "dragonfly",
+      "habitats": ["pond", "meadow"],
+      "motion": "flutter",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [32, 15],
+      "features": "特徴: 雄: 腹は細長く、背が黒く、側面が淡い褐色。腹端に近い 1 節は鮮やかな水色。付け根の 2 節は側面が黄緑。胸は黄緑で、背と肩に黒い太い条、その間に細い淡い黄緑の条がある。複眼は上が黒く、下が黄緑。翅は透明で、先の前縁に暗い縁紋がある。止まると 4 枚の翅を背の上で合わせ、後ろ上へ上げる。 / 一般: 雄の水色は第 8 節全体と第 9 節の側面にあり、第 9・10 節は背が黒い。翅の長さは腹の約 6 割。 / 決め手: 第 8 節の水色と、背が黒い第 9・10 節。アジアイトトンボ（第 9 節の背が青）、クロイトトンボ（胸が黒く、第 8・9 節が青）と見分ける。",
+      "conditions": {
+        "season": {"4": 0.3, "11": 0.3},
+        "time": {"dawn": {"w": 0.5, "mode": "rest"}, "sunset": {"w": 0.5, "mode": "rest"}},
+        "weather": {"rain": {"w": 0.2, "mode": "rest"}, "wind": {"w": 0.3, "mode": "rest"}},
+        "rules": [
+          {"when": {"time": ["morning"]}, "then": {"mode": "active", "anim": "idle"}}
+        ]
+      }
+    },
+    {
+      "key": "atrocalopteryx_atrata",
+      "sci_name": "Atrocalopteryx atrata",
+      "name": "ハグロトンボ",
+      "group": "dragonfly",
+      "habitats": ["stream"],
+      "motion": "flutter",
+      "activity": "day",
+      "months": [5, 6, 7, 8, 9, 10],
+      "size": [38, 17],
+      "features": "特徴: 翅は黒く、翅脈が細かい。複眼は暗褐色で、左右が離れる。額は光沢のある緑。脚は黒く長く、長い棘が並ぶ。雌の胸は黒褐色で銅色の光沢があり、緑の金属光沢はない。 / 一般: 翅は雌雄とも黒く、縁紋も斑紋もない。雄は胸と細長い腹が金属光沢の緑、雌は黒褐色。描くのは腹が緑に光る雄。止まると翅 4 枚を背の上に立てて閉じ、ゆっくり開いてすばやく閉じる動作をくり返す。チョウのようにひらひら飛ぶ。 / 決め手: 縁紋のない真っ黒な翅と、緑に光る雄の細い腹。アオハダトンボ（雄は翅に金属光沢、雌は白い偽縁紋）、ウチワヤンマ（透明な翅を開いて止まる）と見分ける。",
+      "tempo": "percher",
+      "conditions": {
+        "season": {
+          "5": {"w": 0.3, "habitats": ["forest_floor"]},
+          "6": {"habitats": ["forest_floor", "stream"]},
+          "7": 2,
+          "8": 2
+        }
+      }
+    },
+    {
+      "key": "kamimuria_quadrata",
+      "sci_name": "Kamimuria quadrata",
+      "name": "クロヒゲカワゲラ",
+      "group": "insect",
+      "habitats": ["stream", "forest_floor"],
+      "motion": "flutter",
+      "activity": "night",
+      "months": [7, 8, 9, 10],
+      "size": [48, 19],
+      "features": "特徴: 体と脚は黄色。触角は黒く長い（和名の由来）。複眼は黒い。頭の上面に、3 つの単眼をつなぐ暗褐色の斑がある。前胸はほぼ四角く、側面下部に暗褐色の筋。中胸に暗褐色の丸い斑が 2 つあり、前翅の基部に挟まれる。膝は暗く、跗節は褐色。翅は淡い褐色の半透明で、脈が暗く、前縁は黄み。翅は体の上に平らに重ね、腹の先より長い。 / 一般: 腹の先に尾毛が 2 本ある。 / 決め手: 黄色い体、黒く長い触角、頭の上面にある暗い斑。翅を平らにたたむ（カゲロウは翅を立て、トビケラは屋根形にたたむ）。 / 描く向き: 横から 20° ほど見下ろし、頭と前胸の上面を見せる。",
+      "tempo": "moth",
+      "conditions": {"season": {"7": 0.3, "10": 0.3}}
+    },
+    {
+      "key": "statilia_maculata_maculata",
+      "sci_name": "Statilia maculata maculata",
+      "name": "コカマキリ",
+      "group": "mantis",
+      "habitats": ["meadow", "forest_floor"],
+      "motion": "walk",
+      "activity": "day",
+      "months": [8, 9, 10, 11],
+      "size": [44, 22],
+      "features": "特徴: 前脚は、基節の内側が黒く白い点が 1 列、腿節の内側は先寄りが紫がかった赤褐色。前胸は灰褐色で細長く、体長の約 3 割。複眼は丸く突出し、暗い赤褐色。前翅は褐色で、暗い網目の翅脈と濃淡の小斑がある。脚は灰褐色で細い。 / 一般: 体長は雄 36〜55 mm、雌 46〜63 mm。多くは褐色。草地や林縁の地表近くで待ち伏せる。前脚の腿節は、脛節先端の爪が収まる下面の溝が白く、手前に広い黒斑、先に細い黒線。 / 決め手: 前脚の内側にある黒と白の斑。オオカマキリ・チョウセンカマキリ（体長 65 mm 以上で斑がない）、ハラビロカマキリ（前胸が短く腹が幅広い）、ウスバカマキリ（基節の内側に黒い紋が 1 つ）と見分ける。 / 描く向き: 真横・右向き。待機は鎌を持ち上げ、前脚の内側を見せる。",
+      "tempo": "ambush",
+      "conditions": {
+        "season": {"8": 0.3},
+        "time": {"late_night": 0.3, "predawn": 0.3, "dusk": 0.3, "night": 0.3},
+        "weather": {
+          "cloudy": 0.3,
+          "rain": 0,
+          "heavy_rain": 0,
+          "snow": 0,
+          "wind": 0.3,
+          "after_rain": 0.3
+        },
+        "temp": {"freezing": 0, "cold": 0.3}
+      }
+    },
+    {
+      "key": "eumantispa_harmandi",
+      "sci_name": "Eumantispa harmandi",
+      "name": "キカマキリモドキ",
+      "group": "mantis",
+      "habitats": ["canopy", "shrub", "forest_floor"],
+      "motion": "flutter",
+      "activity": "night",
+      "months": [6, 7, 8, 9],
+      "size": [36, 19],
+      "features": "特徴: 前胸は細長い黄色の筒形で、太い前端の上に赤褐色の斑。頭は黄色。複眼は暗い青で、頭の側面をほぼ覆う。前脚は鎌形の捕獲脚で、頭の下で前へ構える。前脚の基節は黄色、腿節は赤褐色で幅広い。翅は透明で褐色の脈が網目に走り、前縁と縁紋は赤褐色。翅は屋根形にたたみ、腹の先より長い。胸は赤褐色で、背の中央に黄色の斑。腹は淡い黄色。歩く脚は細長く黄褐色。触角は黒褐色の数珠状で、前胸より短い。 / 一般: 飛ぶときは 4 枚の翅で羽ばたき、脚を垂らす。 / 決め手: 黄色の長い前胸、鎌形で赤褐色の前脚、前縁と縁紋が赤褐色の透明な翅。カマキリと違い、翅は透明。ヒメカマキリモドキ（小型で、前胸は褐色で前端に黄色の斑、縁紋は褐色）と見分ける。",
+      "tempo": "moth",
+      "conditions": {"season": {"6": 0.3, "8": 2}}
+    },
+    {
+      "key": "bothrogonia_ferruginea",
+      "sci_name": "Bothrogonia ferruginea",
+      "name": "ツマグロオオヨコバイ",
+      "group": "cicada_bug",
+      "habitats": ["shrub", "canopy"],
+      "motion": "walk",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [28, 10],
+      "features": "特徴: 頭と前胸は黄色。頭に光沢のある黒い楕円形の斑が 1 個、前胸と小楯板に黒い丸い斑がある。前翅は黄緑で、先は青黒い。 / 一般: 体長 13 mm ほど。前胸背の黒い斑は正三角形に並ぶ 3 個、小楯板の斑は中央に 1 個。腿は青黒く、脛は白い。後脚の脛は長い。胸と腹の下面は黒い。成虫で越冬する。 / 決め手: 黄色の頭と前胸に散る黒い斑と、青黒い翅の先。オオヨコバイ（前胸背に黒い斑がない）、シロズオオヨコバイ（頭が白く、翅に褐色の模様）、オサヨコバイ（翅が褐色）、ツマグロヨコバイ（体長 4〜6 mm で緑色、前胸に黒い斑がない）と見分ける。 / 描く向き: 背の斑を見せるため、横から 45° 見下ろす。奥の脚と、前胸背で奥にある後方の斑は描かない。",
+      "habitat_months": {"shrub": [3, 4, 5, 6, 7, 8, 9, 10, 11]},
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "3": 0.3, "7": 0.3, "12": 0.3},
+        "time": {
+          "late_night": {"mode": "rest"},
+          "predawn": {"mode": "rest"},
+          "dusk": {"mode": "rest"},
+          "night": {"mode": "rest"}
+        },
+        "temp": {"freezing": {"mode": "hidden", "shelter": ["litter"]}, "cold": {"mode": "rest"}}
+      }
+    },
+    {
+      "key": "mecopoda_minor",
+      "sci_name": "Mecopoda minor",
+      "name": "タイワンクツワムシ",
+      "group": "grasshopper",
+      "habitats": ["canopy"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [6, 7, 8, 9, 10, 11],
+      "size": [51, 27],
+      "features": "特徴: 前翅は幅広く、枯れ葉色で、先が丸い。前翅の上縁は先へ向かって低くなる。翅脈は付け根から先の下へ走り、そこから後ろ上へ別の脈が伸びる。前胸は背が赤褐色で、側片の上に黒い斑がある。後腿は細長く、前翅の下縁に沿う。触角は 1 本を後ろ上へ立て、1 本を前へ伸ばす。 / 一般: クツワムシ属の前翅は幅広く、葉に似る。触角は体長の 2 倍を超える。描くのは産卵器のない雄。 / 決め手: 枯れ葉色の幅広い前翅と、前胸側片の黒い斑。アオマツムシ（緑で平たい）と見分ける。",
+      "conditions": {
+        "season": {"5": 0.3, "6": 0.3, "7": 0.3, "12": 0.3},
+        "time": {"sunset": 0},
+        "weather": {
+          "rain": {"w": 0.3, "anim": "idle"},
+          "heavy_rain": 0,
+          "snow": 0,
+          "wind": {"w": 0.3, "anim": "idle"}
+        }
+      }
+    },
+    {
+      "key": "liocheles_australasiae",
+      "sci_name": "Liocheles australasiae",
+      "name": "ヤエヤマサソリ",
+      "group": "spider",
+      "habitats": ["log", "forest_floor", "under_stone"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [33, 12],
+      "features": "特徴: 体は平たく、暗い紫褐色。背板に横の溝と細い筋がある。背甲の中ほどに黒い中眼。はさみ（触肢）は暗褐色で、手の幅が広く、指は短い。はさみの長さは胴の 6 割ほど。腕（腿節と膝節）は、はさみとほぼ同じ長さ。尾は細く、長さは胴の 4 割ほど。毒針は短い。歩脚は胴より淡い赤褐色。 / 一般: 昼は石の下か、朽ち木の樹皮下に隠れる。夜に歩く。 / 決め手: 暗い体に、手の幅が広い太いはさみと、細く短い尾。国内にすむもう 1 種のマダラサソリ（淡い黄褐色に暗い斑があり、尾とはさみが細長い）と見分ける。 / 描く向き: 斜め上から見た右向き。尾を背の上へ曲げ、はさみを前に構える。",
+      "tempo": "ambush",
+      "field_habitats": ["forest_floor", "log", "forest_edge"],
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "12": 0.3},
+        "time": {
+          "predawn": {"mode": "hidden", "shelter": ["log", "stone", "root", "litter"]},
+          "dawn": {"mode": "hidden", "shelter": ["log", "stone", "root", "litter"]},
+          "morning": {"mode": "hidden", "shelter": ["log", "stone", "root", "litter"]},
+          "midday": {"mode": "hidden", "shelter": ["log", "stone", "root", "litter"]},
+          "afternoon": {"mode": "hidden", "shelter": ["log", "stone", "root", "litter"]},
+          "sunset": {"mode": "hidden", "shelter": ["log", "stone", "root", "litter"]},
+          "dusk": {"mode": "hidden", "shelter": ["log", "stone", "root", "litter"]}
+        },
+        "weather": {"snow": {"mode": "hidden", "shelter": ["log", "stone", "root", "litter"]}}
+      }
+    },
+    {
+      "key": "diaea_subdola",
+      "sci_name": "Diaea subdola",
+      "name": "コハナグモ",
+      "group": "spider",
+      "habitats": ["trunk"],
+      "motion": "walk",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [26, 26],
+      "features": "特徴: 頭胸部と脚は半透明の明るい緑。頭胸部は丸く、前縁に白い眼丘と黒い眼がある。第 1・2 脚は体長の約 1.3 倍で、腿を横へ開き、膝から先を前へ立てる。第 3・4 脚は短い。腹は淡い黄白の卵形で、中ほどから後ろに淡い橙がにじむ。腹に赤褐色の点が 3 対と、淡い横の筋がある。 / 一般: 第 1・2 脚を広げて獲物を待ち伏せる。横や後ろへも歩く。 / 決め手: 緑の頭胸部と脚に、赤褐色の点がある淡い卵形の腹。ハナグモ（腹に褐色の太い模様があるものが多い）、ワカバグモ（細長く、腹も緑）と見分ける。 / 描く向き: 背面・頭が上。幹の正面に止まる。",
+      "tempo": "ambush",
+      "conditions": {
+        "season": {"3": 0.3, "6": 2, "7": 2, "10": 0.3, "11": 0.3},
+        "time": {"dawn": 1, "sunset": 1},
+        "weather": {"rain": 0.3, "heavy_rain": 0, "snow": 0}
+      }
+    },
+    {
+      "key": "buteo_japonicus_japonicus",
+      "sci_name": "Buteo japonicus japonicus",
+      "name": "ノスリ",
+      "group": "bird",
+      "habitats": ["sky", "canopy"],
+      "motion": "fly",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 10, 11, 12],
+      "size": [44, 31],
+      "features": "特徴: 成鳥: 胸は淡いクリーム色に褐色の細い縦斑。腹の両脇に暗褐色の広い斑（腹巻き）。下腹と脛は淡い。背と翼は暗褐色。頭は淡い黄褐色に細い縦斑。目の後ろは褐色、目の前は灰白。ろう膜と足は黄色。くちばしは鉤形で、基部が青灰色、先が黒い。虹彩は暗褐色。尾の下面は淡い灰褐色に細い横斑。 / 一般: 翼の下面は淡く、翼角に黒褐色の斑。初列風切の先と後縁は黒い。尾は先が丸く、先の手前にやや太い横斑。浅い V 字で帆翔する。 / 決め手: 腹巻きと翼角にある黒褐色の斑、黄色いろう膜と足、丸い頭と短い鉤形のくちばし。トビ（尾の先が凹み、全体が暗褐色）、サシバ（灰色の顔、喉の黒い縦線、胸の横斑）、ケアシノスリ（白い尾に黒い太い横斑）と見分ける。",
+      "conditions": {
+        "season": {"3": 0.3, "4": 0.3, "10": 0.3},
+        "time": {"dawn": 1, "sunset": 1},
+        "weather": {"heavy_rain": {"w": 0.5, "mode": "rest"}, "snow": {"mode": "rest"}},
+        "ground": {"snow": {"anim": "idle"}},
+        "rules": [
+          {
+            "when": {"season": ["11", "12", "1", "2"], "time": ["morning", "midday", "afternoon"]},
+            "then": {"anim": "idle"}
+          },
+          {"when": {"weather": ["heavy_rain", "snow"]}, "then": {"anim": "rest"}}
+        ]
+      }
+    },
+    {
+      "key": "recurvirostra_avosetta",
+      "sci_name": "Recurvirostra avosetta",
+      "name": "ソリハシセイタカシギ",
+      "group": "bird",
+      "habitats": ["sand", "sea"],
+      "motion": "fly",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 11, 12],
+      "size": [49, 36],
+      "features": "特徴: 成鳥: 体は白い。額から目を含んで後頭まで黒く、後頸を細い黒線が下る。くちばしは黒く細く、先が上へ反る。肩羽に黒い線（背の上縁と前の棒）、雨覆に太い黒い線がある。初列風切の先は黒い。脚は長く青灰色。歩くときは首を縮め、頭を下げる。 / 一般: 飛ぶ姿は白い翼に黒い先と雨覆の黒い線があり、脚が尾より後ろへ長く伸びる。休むときは片脚で立ち、首を縮める。 / 決め手: 上へ反った黒いくちばしと、黒い頭頂。セイタカシギ（まっすぐなくちばし、赤い脚、黒い背）と見分ける。",
+      "conditions": {
+        "season": {"3": 0.3, "4": 0.3, "5": 0.3, "11": 0.3},
+        "time": {"late_night": 1, "predawn": 1, "dawn": 1, "sunset": 1, "dusk": 1, "night": 1}
+      }
+    },
+    {
+      "key": "nyctereutes_viverrinus",
+      "sci_name": "Nyctereutes viverrinus",
+      "name": "ホンドタヌキ",
+      "group": "mammal",
+      "habitats": ["meadow", "forest_floor"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [52, 30],
+      "features": "特徴: 幼獣: 目を囲む黒褐色の隈が、頬とあごへ広がる。額・目の上・吻は淡い。耳は小さく丸く、縁が暗く、内側は赤褐色。胸と四肢は黒褐色。背は灰色と淡い褐色が混じる。 / 一般: 成獣: 背の毛先は黒い。肩から前肢へ黒褐色の毛が続く。頬の毛は淡く長い。尾は太く短く（頭胴の約 3 割）、腰から下へ垂れ、先と背の側が黒い。夜に頭を下げ、地面のにおいをかぎながら歩く。 / 決め手: 目を囲む黒い隈、黒い四肢、輪のない太い尾。アライグマ（尾の輪、白い眉、淡い四肢）、アナグマ（鼻から目を通って耳へ続く黒い筋）、アマミノクロウサギ（一様な焦げ茶で、跳ぶ）と見分ける。",
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "9": 2, "10": 2, "11": 2, "12": 0.3},
+        "time": {
+          "predawn": 1,
+          "dawn": 1,
+          "morning": 0.3,
+          "midday": 0.3,
+          "afternoon": 0.3,
+          "sunset": 0
+        },
+        "rules": [
+          {
+            "when": {
+              "season": ["12", "1", "2", "3", "4", "5", "6", "7", "8"],
+              "time": ["morning", "midday"]
+            },
+            "then": {"w": 0, "set": true}
+          },
+          {
+            "when": {"season": ["12", "1", "2", "3", "4", "5"], "time": ["afternoon"]},
+            "then": {"w": 0, "set": true}
+          },
+          {"when": {"season": ["6", "7", "8"], "time": ["sunset"]}, "then": {"w": 1, "set": "when"}}
+        ]
+      }
+    },
+    {
+      "key": "rana_sauteri",
+      "sci_name": "Rana sauteri",
+      "name": "ザウターガエル",
+      "group": "frog",
+      "habitats": ["stream", "forest_floor"],
+      "motion": "hop",
+      "activity": "night",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [37, 20],
+      "features": "特徴: 背はさび色の橙褐色で、ほぼ無地。焦げ茶の斑（仮面）が目の後ろから鼓膜を覆い、肩の上へ下る。目の下から肩へ淡い上唇の線が続く。吻端から目へ暗い線。目の後ろから腰へ細い背側線。吻は尖る。目は暗く、虹彩は上縁が金色。四肢は細長く、輪郭のはっきりしない暗いオリーブ褐色の横縞がある。 / 一般: 渓流沿いの林床で夜に活動する。低い山地では秋〜冬、標高の高い所では春〜夏に渓流で繁殖する。 / 決め手: さび色の背、焦げ茶の仮面、淡い上唇の線、尖った吻。ほかのカエル（緑・黄土色・灰褐色）にこの配色はない。オットンガエル（黄土色でずんぐりした体といぼ）とは細身の体と仮面で見分ける。",
+      "conditions": {
+        "season": {
+          "1": 0.3,
+          "2": 0.3,
+          "3": 0.3,
+          "4": 0.3,
+          "5": 0.3,
+          "6": 0.3,
+          "7": 0.3,
+          "8": 0.3,
+          "10": 2,
+          "11": 2
+        },
+        "time": {"predawn": 0.3, "dawn": 0.3, "sunset": 0},
+        "temp": {"freezing": 1, "cold": 1},
+        "rules": [
+          {
+            "when": {"season": ["9", "10", "11", "12"], "time": ["late_night", "dusk", "night"]},
+            "then": {"mode": "active", "anim": "idle"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "hynobius_tokyoensis",
+      "sci_name": "Hynobius tokyoensis",
+      "name": "トウキョウサンショウウオ",
+      "group": "salamander",
+      "habitats": ["forest_floor", "pond"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [43, 8],
+      "features": "特徴: 体は暗い紫褐色で、青白い細かい点が散る。点は頭と体側の下部で密。体側の下部・喉・頭の下半分は淡い灰紫色。頭は平たく、吻は丸い。目は小さく黒く、頭の上に盛り上がる。肢は淡い灰紫色で短い。尾は太い。 / 一般: 肋条は 12 本ほど。尾は頭胴長より短く、先は側扁する。2〜4 月に湧水の溜まりへ産卵に集まる。ほかの季節は、昼は落ち葉や石の下に潜み、雨の夜に林床で餌を探す。 / 決め手: 暗い紫褐色の地に青白い細点、肋条、丸い頭と小さな目、太く短い尾。イモリの赤い腹と粒状の肌、トカゲの鱗と細長い尾にしない。",
+      "field_habitats": ["forest_floor", "forest_edge"],
+      "conditions": {
+        "season": {
+          "1": {"w": 0.5, "mode": "hidden", "shelter": ["litter", "root", "log"]},
+          "5": 0.3,
+          "6": 0.3,
+          "7": 0.3,
+          "8": 0.3,
+          "9": 0.3,
+          "10": 0.3,
+          "11": 0.3,
+          "12": {"w": 0.5, "mode": "hidden", "shelter": ["litter", "root", "log"]}
+        },
+        "time": {
+          "predawn": 0.3,
+          "dawn": {"mode": "hidden", "shelter": ["litter", "root", "log"]},
+          "morning": {"mode": "hidden", "shelter": ["litter", "root", "log"]},
+          "midday": {"mode": "hidden", "shelter": ["litter", "root", "log"]},
+          "afternoon": {"mode": "hidden", "shelter": ["litter", "root", "log"]},
+          "sunset": 0
+        },
+        "weather": {
+          "rain": 2,
+          "heavy_rain": 2,
+          "snow": {"w": 0.5, "mode": "hidden", "shelter": ["litter", "root", "log"]},
+          "after_rain": 2
+        },
+        "rules": [
+          {
+            "when": {
+              "season": ["5", "6", "7", "8", "9", "10", "11"],
+              "time": ["late_night", "dusk", "night"],
+              "weather": ["rain", "heavy_rain", "after_rain"]
+            },
+            "then": {"up": 1}
+          },
+          {
+            "when": {"time": ["morning", "midday", "afternoon"], "weather": ["rain"]},
+            "then": {"w": 0.3, "set": true, "mode": "active"}
+          },
+          {
+            "when": {"season": ["2", "3", "4"], "dev": ["colder"]},
+            "then": {"mode": "hidden", "shelter": ["litter", "root", "log"]}
+          }
+        ]
+      }
+    },
+    {
+      "key": "takydromus_dorsalis",
+      "sci_name": "Takydromus dorsalis",
+      "name": "サキシマカナヘビ",
+      "group": "snake_lizard",
+      "habitats": ["meadow", "canopy"],
+      "motion": "dash",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [49, 7],
+      "features": "特徴: 全身が鮮やかな緑。尾は頭胴長の約 2.8 倍。上唇から喉は淡い黄緑。体側に白い縦条はない。頭は細長く尖る。虹彩は淡い橙で、瞳は丸い。四肢は細く、指が長い。 / 一般: 昼に草地や林縁の低木・樹上で活動し、走っては止まる。夜は葉の上で眠る。 / 決め手: 全身の緑と極端に長い尾。アオカナヘビ（体側に白い縦条があり、全長が短い）、スウィンホーキノボリトカゲ（褐色に黄色の縦条、背のとさか、太い体）と見分ける。",
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "12": 0.3},
+        "weather": {"clear": 2},
+        "temp": {"freezing": 1, "cold": 1},
+        "dev": {"colder": 0.5}
+      }
+    },
+    {
+      "key": "euprepiophis_conspicillatus",
+      "sci_name": "Euprepiophis conspicillatus",
+      "name": "ジムグリ",
+      "group": "snake_lizard",
+      "habitats": ["forest_floor", "meadow"],
+      "motion": "slither",
+      "activity": "day",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [51, 8],
+      "features": "特徴: 体は赤褐色で、背と体側の上に小さな黒い点と短い線が散る。頭は小さく首とほぼ同じ太さで、吻がとがる。頭は体より淡い黄褐色。目の前で頭の上を横切る黒い縞と、目の後ろから口角へ下がる黒い線がある。首にも黒い斑がある。目は黒く丸い。描くのは幼体の模様が残る若い姿。 / 一般: 成体は黒い点の少ない赤褐色。腹は黒と黄白の市松模様。昼に落ち葉の下や土の穴でネズミを探す。 / 決め手: 赤褐色の体に散る黒い点と、小さくとがった頭の黒い縞。シロマダラ（白地に黒い横縞）、タイワンアオハブ（緑の体と三角形の頭）、アオダイショウ（オリーブ灰色に暗い縦条）と見分ける。",
+      "conditions": {
+        "season": {
+          "1": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "root"]},
+          "2": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "root"]},
+          "3": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "root"]},
+          "4": 2,
+          "5": 2,
+          "7": 0.3,
+          "8": 0.3,
+          "9": 0.3,
+          "10": 2,
+          "12": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "root"]}
+        },
+        "weather": {"snow": {"w": 0.5, "mode": "hidden", "shelter": ["soil", "root"]}},
+        "rules": [
+          {
+            "when": {"temp": ["hot", "very_hot"], "time": ["morning", "midday", "afternoon"]},
+            "then": {"w": 0.5, "set": true, "mode": "hidden", "shelter": ["soil", "root"]}
+          },
+          {
+            "when": {"season": ["12", "1", "2", "3"]},
+            "then": {"mode": "hidden", "shelter": ["soil", "root"]}
+          }
+        ]
+      }
+    },
+    {
+      "key": "protobothrops_flavoviridis",
+      "sci_name": "Protobothrops flavoviridis",
+      "name": "ハブ",
+      "group": "snake_lizard",
+      "habitats": ["meadow", "forest_floor", "canopy"],
+      "motion": "slither",
+      "activity": "night",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [56, 10],
+      "features": "特徴: 地は灰褐色（金と銀の中間）。背に黒褐色で波形の斑が連なり、斑の縁は淡い黄白色。頭は細長いくさび形で、首より幅が広い。頭頂は暗い灰褐色。目の後ろから口角へ黒い筋。上唇とのどは白い。虹彩は淡い金色で、瞳は縦長。 / 一般: 全長 1〜2 m の細長いクサリヘビ。地色は黄褐色から灰色まで個体差がある。夜に地上や樹上で獲物を待ち伏せる。 / 決め手: 淡い縁がある黒い斑と灰褐色の地、細長いくさび形の頭、目から口角へ下がる黒い筋。タイワンアオハブ（緑）とは色で、シロマダラ（黒い横縞）とは斑の形と頭で見分ける。",
+      "tempo": "ambush",
+      "conditions": {
+        "season": {
+          "1": 0.3,
+          "2": 0.3,
+          "3": 0.3,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "9": 2,
+          "10": 2,
+          "12": 0.3
+        },
+        "time": {
+          "predawn": 2,
+          "dawn": 2,
+          "morning": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone"]},
+          "midday": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone"]},
+          "afternoon": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone"]},
+          "sunset": 2,
+          "dusk": 2,
+          "night": 2
+        },
+        "weather": {"rain": 2, "after_rain": 2},
+        "temp": {"freezing": 1, "cold": 1},
+        "dev": {"colder": 0.5},
+        "rules": [
+          {
+            "when": {
+              "season": ["10", "11", "12", "1", "2", "3"],
+              "time": ["late_night", "predawn", "dusk", "night"],
+              "dev": ["warmer"]
+            },
+            "then": {"up": 1}
+          }
+        ]
+      }
+    },
+    {
+      "key": "oncorhynchus_masou",
+      "sci_name": "Oncorhynchus masou",
+      "name": "ヤマメ",
+      "group": "fish",
+      "habitats": ["stream"],
+      "motion": "swim",
+      "activity": "both",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [48, 14],
+      "features": "特徴: 側線に沿って青灰色で縦長の楕円（パーマーク）が 6 個並び、前半は大きく、尾に近いほど小さい。朱点はない。背はオリーブ褐色で、小さな黒点がある。頭の後ろと腹寄りに小さな斑。体側の下は淡い黄みの銀、腹は銀白。胸びれは黄みのオリーブ。 / 一般: 背びれにも黒点がある。脂びれがある。尾びれは浅く切れ込み、ニジマスと違って黒点がない。体長 15〜25 cm。 / 決め手: パーマークがあり、朱点がない（アマゴは体側に朱点）。サケ（婚姻色の斑と鼻曲がり）にはパーマークがない。",
+      "conditions": {
+        "season": {"1": {"mode": "rest"}, "2": {"mode": "rest"}, "12": {"mode": "rest"}},
+        "weather": {"heavy_rain": {"w": 0.3, "anim": "idle", "pace": "still"}},
+        "rules": [
+          {
+            "when": {
+              "season": ["5", "6", "7", "8"],
+              "time": ["morning", "midday", "afternoon"],
+              "weather": ["clear", "cloudy", "rain", "after_rain", "wind", "fog"]
+            },
+            "then": {"mode": "active", "pace": "hold"}
+          },
+          {
+            "when": {
+              "season": ["10", "11"],
+              "time": ["morning", "midday", "afternoon"],
+              "weather": ["clear", "cloudy", "rain", "after_rain", "wind", "fog"]
+            },
+            "then": {"pace": "active"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "silurus_asotus",
+      "sci_name": "Silurus asotus",
+      "name": "ナマズ",
+      "group": "fish",
+      "habitats": ["stream"],
+      "motion": "swim",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [58, 11],
+      "features": "特徴: 頭は幅が広く平たい。体は暗いオリーブ褐色で、体側に不規則なまだらがある。臀びれは長く、尾びれは小さい。胸びれに棘がある。 / 一般: 横から見ると頭は低いくさび形で、下あごが上あごより前にある。目はとても小さく、頭の上に寄る。成魚の口ひげは上あごに長い 1 対、下あごに短い 1 対（幼魚は 3 対）。背びれはとても小さく、脂びれはない。臀びれは尾びれにつながる。腹は淡い。夜に底近くを泳いで小魚やエビを食べ、昼は物陰に潜む。 / 決め手: 平たい頭と長い口ひげ、とても小さい背びれと長い臀びれ。イワトコナマズ（黄褐色の地に目立つまだら、側方に寄った目）、ビワコオオナマズ（大型で灰色、下あごが大きく突出する）と見分ける。",
+      "tempo": "none",
+      "conditions": {
+        "season": {"11": 0.3},
+        "time": {"predawn": 0.3, "dawn": 0.3, "sunset": 0},
+        "temp": {
+          "freezing": {"w": 0.3, "anim": "idle", "pace": "still"},
+          "cold": {"w": 0.3, "anim": "idle", "pace": "still"}
+        },
+        "rules": [
+          {
+            "when": {
+              "season": ["5", "6", "7"],
+              "time": ["late_night", "dusk", "night"],
+              "weather": ["rain", "heavy_rain", "after_rain"]
+            },
+            "then": {"w": 2, "set": true, "mode": "active", "pace": "active"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "anguilla_japonica",
+      "sci_name": "Anguilla japonica",
+      "name": "ウナギ",
+      "group": "fish",
+      "habitats": ["stream"],
+      "motion": "swim",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [55, 9],
+      "features": "特徴: 体は細長い円筒形で、斑がない。背は暗いオリーブ褐色、腹は淡い黄色。目は小さく、吻に近い。下あごは上あごより少し長い。頭のすぐ後ろに小さな胸びれ。背びれは吻端から全長の約 33% で始まり、尾びれ・臀びれと一続き。尾は後ろの約 2 割で細まり、丸くとがって終わる。 / 一般: 描くのは川で育った成魚（黄ウナギ）。成魚は全長 40〜100 cm。臀びれは肛門（吻端から全長の約 4 割）から始まる。夜に活動し、昼は石の間や泥に潜む。 / 決め手: 斑のない体（オオウナギはまだら）、胸びれ（ウツボ類にはない）、胸びれよりずっと後ろから始まる背びれ（アナゴ類は胸びれの近くから）。",
+      "conditions": {
+        "season": {"11": 0.3},
+        "time": {"predawn": 0.3, "dawn": 0.3, "sunset": 0},
+        "temp": {
+          "freezing": {"w": 0.3, "anim": "idle", "pace": "still"},
+          "cold": {"w": 0.3, "anim": "idle", "pace": "still"}
+        }
+      }
+    },
+    {
+      "key": "pseudoblennius_percoides",
+      "sci_name": "Pseudoblennius percoides",
+      "name": "アナハゼ",
+      "group": "fish",
+      "habitats": ["shore"],
+      "motion": "swim",
+      "activity": "both",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [43, 12],
+      "features": "特徴: 吻は長くとがり、目は頭の上寄り。頭は緑がかったオリーブ色で、淡い網目がある。体は暗い褐色で、第 1 背びれの下が最も暗い。淡い鞍形の斑が 2 つ（背びれの境目と尾柄の上）。側線に沿って白い小点が一列に並ぶ。第 1 背びれは棘の先が淡い。第 2 背びれは長く、透ける膜から条の先が伸びる。胸びれは広い扇形で淡い条が開き、下の条と臀びれは黄褐色。尾びれは丸く、淡いしまと縁がある。 / 一般: 最大で体長 18 cm。岩礁や藻場の底にすむ。側線に皮弁がない。 / 決め手: 長くとがった吻と、体の下側に白斑がないこと（アサヒアナハゼは腹と臀びれの側に楕円の白斑、側線に小皮弁がある）。ナベカ（黄色い体、丸い頭、背びれ 1 基）とも違う。",
+      "conditions": {
+        "time": {
+          "late_night": {"anim": "idle", "pace": "still"},
+          "predawn": {"anim": "idle", "pace": "still"},
+          "dawn": {"anim": "idle", "pace": "still"},
+          "morning": {"anim": "idle", "pace": "still"},
+          "midday": {"anim": "idle", "pace": "still"},
+          "afternoon": {"anim": "idle", "pace": "still"},
+          "sunset": {"anim": "idle", "pace": "still"},
+          "dusk": {"anim": "idle", "pace": "still"},
+          "night": {"anim": "idle", "pace": "still"}
+        }
+      }
+    },
+    {
+      "key": "takifugu_alboplumbeus",
+      "sci_name": "Takifugu alboplumbeus",
+      "name": "クサフグ",
+      "group": "fish",
+      "habitats": ["shore"],
+      "motion": "swim",
+      "activity": "day",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [43, 9],
+      "features": "特徴: 背は暗いオリーブ色で、黄白色の丸い点が密に散る。点は頭に近いほど細かい。胸びれの後ろ上に、目とほぼ同じ幅の黒斑がある。背びれの付け根にも黒斑がある。体側の下は黄みのオリーブ色。腹は白く、細かい棘がある。目は頭の高い位置にあり、虹彩は橙色。ひれは黄色で、胸びれは後ろへ向く。尾びれの後縁はまっすぐ。 / 一般: 全長 10〜15 cm。腹びれはない。背びれと臀びれは尾の近くで向かい合い、ふだんはこの 2 つを振って泳ぐ。砂浜・磯・河口の浅い所にすみ、砂に潜る。 / 決め手: 細かい白点が密に散る緑褐色の背と、胸びれの後ろ上にある黒斑。コモンフグ（白点がやや大粒でまばら）、ショウサイフグ（白点がない）と見分ける。 / 描く向き: 膨らんでいない姿を真横から。",
+      "tempo": "none",
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "3": 0.3},
+        "time": {"dawn": 1, "sunset": 1},
+        "rules": [
+          {
+            "when": {
+              "season": ["5", "6", "7"],
+              "time": ["afternoon", "sunset"],
+              "moon": ["new", "waxing_crescent", "full", "waning_gibbous"]
+            },
+            "then": {"w": 2, "set": true, "mode": "active", "pace": "active"}
+          }
+        ]
+      }
+    },
+    {
+      "key": "aulostomus_chinensis",
+      "sci_name": "Aulostomus chinensis",
+      "name": "ヘラヤガラ",
+      "group": "fish",
+      "habitats": ["sea"],
+      "motion": "swim",
+      "activity": "both",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [56, 8],
+      "features": "特徴: 体は無地の橙赤色で、細長く側扁した棒状。吻は筒状で、全長の約 1/4。上あごの先に黒い線。軟条の背びれと臀びれは体の後ろ寄りで向かい合い、付け根に暗色の線がある。尾柄は細い。尾びれは丸い扇形で、上寄りに黒斑。腹側の中ほど、腹びれの付け根に黒斑。 / 一般: 下あごの先に短いひげがある。体色は赤褐色・淡い縞のある褐色・黄色の 3 型があり、描くのは赤褐色の型。背びれと臀びれを波打たせ、まっすぐな体のままゆっくり泳ぐ。 / 決め手: 筒状の吻、あごのひげ、丸い尾びれ。アオヤガラ・アカヤガラ（尾びれの中央が糸状に伸び、ひげがない）と見分ける。",
+      "conditions": {
+        "time": {
+          "predawn": {"w": 2, "pace": "active"},
+          "dawn": {"w": 2, "pace": "active"},
+          "sunset": {"w": 2, "pace": "active"},
+          "dusk": {"w": 2, "pace": "active"}
+        }
+      }
+    },
+    {
+      "key": "callistoctopus_luteus",
+      "sci_name": "Callistoctopus luteus",
+      "name": "サメハダテナガダコ",
+      "group": "cephalopod",
+      "habitats": ["sea", "seabed"],
+      "motion": "swim",
+      "activity": "night",
+      "months": [6, 7, 8, 9, 10, 11],
+      "size": [47, 16],
+      "features": "特徴: 外套膜・頭・腕は赤褐色で、白い小斑が密に散る。皮膚は細かい粒状。腕は細長い。腕の裏と膜は淡い青白色、吸盤は淡い桃白色。 / 一般: 外套長は最大 12.5 cm。腕は外套長の 4〜6 倍で、背側の腕がいちばん長い。目は頭の上で隆起し、瞳は横長。夜に海底で採餌し、昼は巣にいる。 / 決め手: 白い小斑が散る赤褐色の体と、細長い腕。テナガダコ（白斑がない）、シマダコ（外套膜に白い縦じま）、マダコ（腕が短く、褐色のまだら）と見分ける。",
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "3": 0.3, "4": 0.3, "5": 0.3, "6": 0.3, "12": 0.3},
+        "time": {
+          "sunset": 0,
+          "dusk": {"w": 2, "pace": "active"},
+          "night": {"w": 2, "pace": "active"}
+        }
+      }
+    },
+    {
+      "key": "birgus_latro",
+      "sci_name": "Birgus latro",
+      "name": "ヤシガニ",
+      "group": "crab",
+      "habitats": ["forest_floor", "sand"],
+      "motion": "walk",
+      "activity": "night",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10],
+      "size": [54, 28],
+      "features": "特徴: 甲と脚は青紫〜灰紫で、青白い光の筋がある。はさみは太く（左が右より太い）、灰紫で暗い粒が散る。腕節は暗い青で、端に黄土色の膜がある。歩脚は長く、長節の上縁に淡い棘、関節に淡い黄土色の膜がある。眼柄は短く、先に暗い目。触角は長い。 / 一般: 陸にすむヤドカリの仲間。甲と腹を合わせた体長は 15〜20 cm。腹は甲の下にたたむ。第 4 脚は短く、第 5 脚は甲の中に隠れる。立つと歩脚の膝が甲より高い。夜に活動する。 / 決め手: 青紫の体と、灰紫で太いはさみ。オカヤドカリ類は貝殻を背負い、甲長は数 cm。アカテガニ（赤いはさみと四角い甲で、横に歩く）と違い、前へ歩く。 / 描く向き: 右側から前へ 40° 回り、15° 見下ろす。左側から見る逆向きの絵では、太い左のはさみが手前になる。",
+      "field_habitats": ["forest_floor"],
+      "conditions": {
+        "season": {"1": 0.3, "2": 0.3, "11": 0.3, "12": 0.3},
+        "time": {
+          "morning": {"mode": "hidden", "shelter": ["log", "root"]},
+          "midday": {"mode": "hidden", "shelter": ["log", "root"]},
+          "afternoon": {"mode": "hidden", "shelter": ["log", "root"]},
+          "sunset": 0,
+          "dusk": {"w": 2, "pace": "active"},
+          "night": {"w": 2, "pace": "active"}
+        },
+        "weather": {"snow": 0, "wind": 0.3}
+      }
+    },
+    {
+      "key": "thereuopoda_clunifera",
+      "sci_name": "Thereuopoda clunifera",
+      "name": "オオゲジ",
+      "group": "myriapod",
+      "habitats": ["trunk", "log", "rock"],
+      "motion": "dash",
+      "activity": "night",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "size": [52, 21],
+      "features": "特徴: 背板は艶のある暗いオリーブ色で、後縁に橙（サーモン色）の斑が 1 つずつ、計 7 つ並ぶ。脚は 15 対で、後ろほど長い。腿節までが淡い黄白、脛節は青みのある淡い灰で先端に橙の輪があり、跗節は褐色で細い。触角は褐色で、体長より長い。頭は褐色で、黒い複眼がある。 / 一般: 15 対目の脚は後ろへ長く伸びる。走る脚の波は頭から尾へ進む。 / 決め手: 暗い背に並ぶ橙の斑と、青白い脚にある橙の関節。ゲジ（体長 2〜3 cm、黄褐色の背に暗い縦線が 3 本）と見分ける。 / 描く向き: 横から少し見下ろす。",
+      "conditions": {"season": {"11": 0.3}, "weather": {"rain": 2, "after_rain": 2}}
+    },
+    {
+      "key": "haemadipsa_zeylanica_japonica",
+      "sci_name": "Haemadipsa zeylanica japonica",
+      "name": "ニホンヤマビル",
+      "group": "other",
+      "habitats": ["forest_floor", "rock", "log"],
+      "motion": "crawl",
+      "activity": "both",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "size": [36, 5],
+      "features": "特徴: 体は細長く、赤褐色〜橙褐色。背の中央に太い黒い縦線、その両脇に細い黒い縦線があり、計 3 本。線のあいだには、環に沿って淡い黄色の点が密に並ぶ。前の端は細く、後ろの端は丸い。頭の先は淡い灰色で、背に黒い眼点が弧を描いて並ぶ。 / 一般: 前後の吸盤で尺取り虫のように進む。後ろの吸盤で立ち上がって前の端を振り、近づく動物を探す。後ろの吸盤は体の端より幅が広い円盤。触れると短く太く縮む。 / 決め手: 黒い縦線と淡い点がある赤褐色の細い体（横から見える縦線は中央と手前の 2 本）と、尺取りと立ち上がる動作。クロイロコウガイビル（半月形の頭、模様がない暗い紫褐色、滑るように進む）と見分ける。",
+      "tempo": "ambush",
+      "conditions": {
+        "season": {
+          "1": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone", "litter"]},
+          "2": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone", "litter"]},
+          "3": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone", "litter"]},
+          "4": 0.3,
+          "6": 2,
+          "7": 2,
+          "9": 2,
+          "11": 0.3,
+          "12": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone", "litter"]}
+        },
+        "weather": {
+          "rain": {"w": 2, "pace": "active"},
+          "heavy_rain": {"w": 2, "pace": "active"},
+          "snow": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone", "litter"]},
+          "fog": 2,
+          "after_rain": {"w": 2, "pace": "active"}
+        },
+        "temp": {
+          "freezing": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone", "litter"]},
+          "cold": {"w": 0.3, "mode": "hidden", "shelter": ["root", "stone", "litter"]}
+        },
+        "rules": [
+          {
+            "when": {"time": ["midday"], "weather": ["clear", "cloudy", "wind"]},
+            "then": {"mode": "hidden", "shelter": ["litter", "stone"]}
+          },
+          {
+            "when": {"dryness": ["dry"]},
+            "then": {"w": 0.3, "set": true, "mode": "hidden", "shelter": ["litter", "stone"]}
+          }
+        ]
+      }
+    },
+    {
+      "key": "pleurotus_ostreatus",
+      "sci_name": "Pleurotus ostreatus",
+      "name": "ヒラタケ",
+      "group": "mushroom",
+      "habitats": ["log"],
+      "motion": "sway",
+      "activity": "both",
+      "months": [1, 2, 3, 11, 12],
+      "size": [30, 33],
+      "features": "特徴: 傘は灰紫の貝殻形で何段も重なり、濡れると艶がある。傘の縁は内側に巻く。傘の裏は密な白いひだで、短く白い柄へ長く垂れる（垂生）。株の根元に、丸く艶のある褐色の若い傘が集まる。 / 一般: 晩秋〜春に広葉樹の枯れ木・倒木・切り株に重なって発生する。柄は傘の端寄りにある（偏心生〜側生）。 / 決め手: 重なった灰紫の傘と、柄へ垂れる白いひだ。ウスヒラタケ（淡い灰褐色で薄く、春〜秋に発生）、ツキヨタケ（ひだと柄の境につば状の隆起があり、柄の根元を割ると暗い紫褐色のしみがある）、ムキタケ（黄褐色で細かい毛がある）と見分ける。",
+      "conditions": {"season": {"3": 0.3, "11": 2, "12": 2}}
+    },
+    {
+      "key": "equisetum_ramosissimum",
+      "sci_name": "Equisetum ramosissimum",
+      "name": "イヌドクサ",
+      "group": "fern",
+      "habitats": ["meadow"],
+      "motion": "sway",
+      "activity": "both",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "size": [22, 45],
+      "features": "特徴: 茎は淡緑で、縦の細い畝が並ぶ。節の鞘は緑の筒形で、上の縁は淡い黄緑。縁から焦げ茶の細い歯が上へ伸び、茎に沿う。茎の先はとがり、焦げ茶の歯が集まる。 / 一般: トクサより細い茎が数本株立ちする。枝はないか、下寄りの節にまばらに不規則に付く。高さ 30 cm〜1 m。常緑で、冬も茎が残る。茎の先に付く胞子嚢穂は描かない。 / 決め手: 細い淡緑の茎、節ごとに並ぶ焦げ茶の歯、まばらな枝。トクサ（太く濃い緑で、枝をほとんど付けない）、スギナ（節ごとに細い枝を輪生する）と見分ける。",
+      "conditions": {
+        "season": {"4": 0.3, "5": 0.3, "6": 0.3, "7": 0.3, "8": 0.3, "9": 0.3, "10": 0.3},
+        "weather": {"wind": {"anim": "move"}}
+      }
+    }
+  ]
+}

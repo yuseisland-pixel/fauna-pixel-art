@@ -1,0 +1,39 @@
+{
+  "key": "geothelphusa_dehaani",
+  "sci_name": "Geothelphusa dehaani",
+  "name": "サワガニ",
+  "group": "crab",
+  "habitats": ["stream", "forest_floor"],
+  "motion": "sidestep",
+  "activity": "night",
+  "months": [4, 5, 6, 7, 8, 9, 10, 11],
+  "size": [31, 13],
+  "features": "特徴: 甲は滑らかで丸みがあり、前寄りで最も幅が広い。甲の前は黒褐色、後ろは赤褐色で、前の縁と目のまわりに橙色の線がある。はさみは橙色で、指は淡いクリーム色。右のはさみは左より大きく、指が長い。歩脚は細く橙色で、斑がない。描くのは雄の成体で、甲が暗く、はさみと脚が橙色の個体。 / 一般: 海に下らない淡水のカニで、甲の幅は 25〜30 mm ほど。体の色は黒褐色・赤色・灰青色の型がある。雄の多くは右のはさみが大きく、雌は左右が同じ大きさ。昼は石や落ち葉の下に隠れ、夜に歩く。雨の日は水辺から離れた所も歩く。冬は石の下の穴などで過ごす。 / 決め手: 輪郭に丸みがあり、楕円に近い甲。育った雄は左右のはさみの大きさが違う。アカテガニは甲が四角く、雄は大きな赤いはさみをもつ。モクズガニは大型で、はさみに柔らかい毛が密生する。 / 描く向き: 前のやや上から見て、甲の上面を見せる。",
+  "conditions": {
+    "season": {
+      "1": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "soil"]},
+      "2": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "soil"]},
+      "3": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "soil"]},
+      "12": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "soil"]}
+    },
+    "time": {
+      "predawn": 1,
+      "dawn": 1,
+      "morning": {"mode": "hidden", "shelter": ["stone", "litter"]},
+      "midday": {"mode": "hidden", "shelter": ["stone", "litter"]},
+      "afternoon": {"mode": "hidden", "shelter": ["stone", "litter"]},
+      "sunset": 1,
+      "dusk": {"w": 2, "pace": "active"},
+      "night": {"w": 2, "pace": "active"},
+      "late_night": {"w": 2, "pace": "active"}
+    },
+    "weather": {
+      "rain": {"w": 2, "mode": "active", "override": "time"},
+      "after_rain": {"w": 2, "mode": "active", "override": "time"}
+    },
+    "temp": {
+      "freezing": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "soil"]},
+      "cold": {"w": 0.3, "mode": "hidden", "shelter": ["stone", "soil"]}
+    }
+  }
+}

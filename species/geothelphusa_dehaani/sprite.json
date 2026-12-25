@@ -1,0 +1,253 @@
+{
+  "key": "geothelphusa_dehaani",
+  "w": 31,
+  "h": 13,
+  "anchor": [15, 12],
+  "anchor_other": [15, 12],
+  "facing": "right",
+  "mirror": false,
+  "legend": {
+    ".": null,
+    "A": "eye_black",
+    "B": "brown_1",
+    "C": "brown_2",
+    "D": "brown_3",
+    "E": "brown_5",
+    "F": "brown_6",
+    "G": "chestnut_1",
+    "H": "chestnut_2",
+    "I": "chestnut_3",
+    "J": "chestnut_4",
+    "K": "cream_1",
+    "L": "orange_1",
+    "M": "orange_2",
+    "N": "orange_3",
+    "O": "orange_4"
+  },
+  "anims": {
+    "idle": {"fps": 2, "hold": [7, 2], "frames": [
+      [
+        "............JJJJJII............",
+        "....NNNNN.IIJJJJIIIII.NNNNN....",
+        "..MN.MMLLHHIIIIIIIIHHHLLMM.NM..",
+        ".........GHHHHHHHHHHHG.........",
+        "...NNNNNNGGGHHHHHHGGGGNNNNNN...",
+        "..N.MMMLLLGGLGGGGGLGGLLLMMM.N..",
+        ".N.....MNMGMAMMMMMAMGLM......N.",
+        ".N..NNMNONMGLDDCDDLGLMNMNNN..N.",
+        "N..N..MOONNNOLDCDLLGGMNONM.N..N",
+        "M..N..MONNNNOOKCCCL.MONNNL.N..M",
+        "..N..NMNNNNLLOKKK...ONNNLN..N..",
+        "..M.N.LNNNNNLBBEEK.FFBNOM.N.M..",
+        "....M..LLMMMNEEK...K..FK..M...."
+      ],
+      [
+        "............JJJJJII............",
+        "....NNNNN.IIJJJJIIIII.NNNNN....",
+        "..MN.MMLLHHIIIIIIIIHHHLLMM.NM..",
+        ".........GHHHHHHHHHHHG.........",
+        "...NNNNNNGGGHHHHHHGGGGNNNNNN...",
+        "..N.MMMLLLGGLGGGGGLGGLLLMMM.N..",
+        ".N.....MNMGMAMMMMMAMGLM......N.",
+        ".N..NNMNONMGLDDCDDLGLMNMNNN..N.",
+        "N..N..MOONNNOOKCDLLGGMNONM.N..N",
+        "M..N..MONNNNOOKKKCL.MONNNL.N..M",
+        "..N..NMNNNNLLBBEEK..ONNNLN..N..",
+        "..M.N.LNNNNNLB.....FFBNOM.N.M..",
+        "....M..LLMMMNEEK...K..FK..M...."
+      ]
+    ]},
+    "move": {"fps": 8, "dx": [1, 1, 1, 1], "frames": [
+      [
+        "............JJJJJII............",
+        "..MNNNNNN.IIJJJJIIIII.NNNNN....",
+        ".....MMLLHHIIIIIIIIHHHLLMM.NM..",
+        ".........GHHHHHHHHHHHG.........",
+        "...NNNNNNGGGHHHHHHGGGGNNNNNNN..",
+        "..N.MMMLLLGGLGGGGGLGGLLLMMM..N.",
+        ".N.....MNMGMAMMMMMAMGLM......N.",
+        ".N..NNMNONMGLDDCDDLGLMNMNNN..M.",
+        ".N.N..MOONNNOLDCDLLGGMNONM.N...",
+        ".M.N..MNNNNLLOKKKCL.ONNNL..N...",
+        "...M.NLNNNNNLBBEEK.FFBNOMN..N..",
+        ".....N.LLMMMNEEK...K..FK.M..M..",
+        ".....M........................."
+      ],
+      [
+        "............JJJJJII............",
+        "...MNNNNN.IIJJJJIIIII.NNNNN....",
+        ".....MMLLHHIIIIIIIIHHHLLMM.M...",
+        ".........GHHHHHHHHHHHG.........",
+        "...NNNNNNGGGHHHHHHGGGGNNNNNNN..",
+        "..N.MMMLLLGGLGGGGGLGGLLLMMM..N.",
+        ".N.....MNMGMAMMMMMAMGLM.......N",
+        ".N..NNMNONMGLDDCDDLGLMNMNNN...M",
+        "N..N..MOONNNOLDCDLLGGMNONM.N...",
+        "M..M..MNNNNLLOKKKCL.ONNNL..N...",
+        ".....NLNNNNNLBBEEK.FFBNOMN.N...",
+        "....N..LLMMMNEEK...K..FK.M.M...",
+        "....M.........................."
+      ],
+      [
+        "............JJJJJII............",
+        "....NNNNN.IIJJJJIIIII.NNNNNM...",
+        "...M.MMLLHHIIIIIIIIHHHLLMM.....",
+        ".........GHHHHHHHHHHHG.........",
+        "..NNNNNNNGGGHHHHHHGGGGNNNNNN...",
+        ".N..MMMLLLGGLGGGGGLGGLLLMMM.N..",
+        "N......MNMGMAMMMMMAMGLM......N.",
+        "M...NNMNONMGLDDCDDLGLMNMNNN..N.",
+        "...N..MOONNNOLDCDLLGGMNONM.N..N",
+        "...N..MNNNNLLOKKKCL.ONNNL..M..M",
+        "...N.NLNNNNNLBBEEK.FFBNOMN.....",
+        "...M.M.LLMMMNEEK...K..FK..N....",
+        "..........................M...."
+      ],
+      [
+        "............JJJJJII............",
+        "....NNNNN.IIJJJJIIIII.NNNNNNM..",
+        "..MN.MMLLHHIIIIIIIIHHHLLMM.....",
+        ".........GHHHHHHHHHHHG.........",
+        "..NNNNNNNGGGHHHHHHGGGGNNNNNN...",
+        ".N..MMMLLLGGLGGGGGLGGLLLMMM.N..",
+        ".N.....MNMGMAMMMMMAMGLM......N.",
+        ".M..NNMNONMGLDDCDDLGLMNMNNN..N.",
+        "...N..MOONNNOLDCDLLGGMNONM.N.N.",
+        "...N..MNNNNLLOKKKCL.ONNNL..N.M.",
+        "..N..NLNNNNNLBBEEK.FFBNOMN.M...",
+        "..M..M.LLMMMNEEK...K..FK.N.....",
+        ".........................M....."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        "...............................",
+        "............JJJJJII............",
+        ".....NNNN.IIJJJJIIIII.NNNN.....",
+        "....M.MLLHHIIIIIIIIHHHLLM.M....",
+        ".........GHHHHHHHHHHHG.........",
+        "....NNNNNGGGHHHHHHGGGGNNNNN....",
+        "...N.MLMNMGGLGGGGGLGLMLLLM.N...",
+        "..N...MNONGMAMMMMMAMGNMN....N..",
+        "..M..NMOONNNODDCDDLGMNONMN..M..",
+        "....N.MONNNNOOKCDL.MONNNL.N....",
+        "...N..MNNNNLLOKKKC.ONNNL...N...",
+        "...M..LNNNNNLBBEEK.FBNOM...M...",
+        ".....MNLLMMMNEEK..E..FKNNM....."
+      ]
+    ]}
+  },
+  "anims_other": {
+    "idle": {"fps": 2, "hold": [7, 2], "frames": [
+      [
+        "............JJJJJII............",
+        "....NNNNN.IIJJJJIIIII.NNNNN....",
+        "..MN.MMLLHHIIIIIIIIHHHLLMM.NM..",
+        ".........GHHHHHHHHHHHG.........",
+        "...NNNNNNGGGHHHHHHGGGGNNNNNN...",
+        "..N.MMMLLLGGLGGGGGLGGLLLMMM.N..",
+        ".N.....MNMGMAMMMMMAMGLM......N.",
+        ".N..NNMNONMGLDDCDDLGLMNMNNN..N.",
+        "N..N..MOONNNOLDCDLLGGMNONM.N..N",
+        "M..N..MONNNNOOKCCCL.MONNNL.N..M",
+        "..N..NMNNNNLLOKKK...ONNNLN..N..",
+        "..M.N.LNNNNNLBBEEK.FFBNOM.N.M..",
+        "....M..LLMMMNEEK...K..FK..M...."
+      ],
+      [
+        "............JJJJJII............",
+        "....NNNNN.IIJJJJIIIII.NNNNN....",
+        "..MN.MMLLHHIIIIIIIIHHHLLMM.NM..",
+        ".........GHHHHHHHHHHHG.........",
+        "...NNNNNNGGGHHHHHHGGGGNNNNNN...",
+        "..N.MMMLLLGGLGGGGGLGGLLLMMM.N..",
+        ".N.....MNMGMAMMMMMAMGLM......N.",
+        ".N..NNMNONMGLDDCDDLGLMNMNNN..N.",
+        "N..N..MOONNNOOKCDLLGGMNONM.N..N",
+        "M..N..MONNNNOOKKKCL.MONNNL.N..M",
+        "..N..NMNNNNLLBBEEK..ONNNLN..N..",
+        "..M.N.LNNNNNLB.....FFBNOM.N.M..",
+        "....M..LLMMMNEEK...K..FK..M...."
+      ]
+    ]},
+    "move": {"fps": 8, "dx": [1, 1, 1, 1], "frames": [
+      [
+        "............JJJJJII............",
+        "....NNNNN.IIJJJJIIIII.NNNNNNM..",
+        "..MN.MMLLHHIIIIIIIIHHHLLMM.....",
+        ".........GHHHHHHHHHHHG.........",
+        "..NNNNNNNGGGHHHHHHGGGGNNNNNN...",
+        ".N..MMMLLLGGLGGGGGLGGLLLMMM.N..",
+        ".N.....MNMGMAMMMMMAMGLM......N.",
+        ".M..NNMNONMGLDDCDDLGLMNMNNN..N.",
+        "...N..MOONNNOLDCDLLGGMNONM.N.N.",
+        "...N..MNNNNLLOKKKCL.ONNNL..N.M.",
+        "..N..NLNNNNNLBBEEK.FFBNOMN.M...",
+        "..M..M.LLMMMNEEK...K..FK.N.....",
+        ".........................M....."
+      ],
+      [
+        "............JJJJJII............",
+        "....NNNNN.IIJJJJIIIII.NNNNNM...",
+        "...M.MMLLHHIIIIIIIIHHHLLMM.....",
+        ".........GHHHHHHHHHHHG.........",
+        "..NNNNNNNGGGHHHHHHGGGGNNNNNN...",
+        ".N..MMMLLLGGLGGGGGLGGLLLMMM.N..",
+        "N......MNMGMAMMMMMAMGLM......N.",
+        "M...NNMNONMGLDDCDDLGLMNMNNN..N.",
+        "...N..MOONNNOLDCDLLGGMNONM.N..N",
+        "...N..MNNNNLLOKKKCL.ONNNL..M..M",
+        "...N.NLNNNNNLBBEEK.FFBNOMN.....",
+        "...M.M.LLMMMNEEK...K..FK..N....",
+        "..........................M...."
+      ],
+      [
+        "............JJJJJII............",
+        "...MNNNNN.IIJJJJIIIII.NNNNN....",
+        ".....MMLLHHIIIIIIIIHHHLLMM.M...",
+        ".........GHHHHHHHHHHHG.........",
+        "...NNNNNNGGGHHHHHHGGGGNNNNNNN..",
+        "..N.MMMLLLGGLGGGGGLGGLLLMMM..N.",
+        ".N.....MNMGMAMMMMMAMGLM.......N",
+        ".N..NNMNONMGLDDCDDLGLMNMNNN...M",
+        "N..N..MOONNNOLDCDLLGGMNONM.N...",
+        "M..M..MNNNNLLOKKKCL.ONNNL..N...",
+        ".....NLNNNNNLBBEEK.FFBNOMN.N...",
+        "....N..LLMMMNEEK...K..FK.M.M...",
+        "....M.........................."
+      ],
+      [
+        "............JJJJJII............",
+        "..MNNNNNN.IIJJJJIIIII.NNNNN....",
+        ".....MMLLHHIIIIIIIIHHHLLMM.NM..",
+        ".........GHHHHHHHHHHHG.........",
+        "...NNNNNNGGGHHHHHHGGGGNNNNNNN..",
+        "..N.MMMLLLGGLGGGGGLGGLLLMMM..N.",
+        ".N.....MNMGMAMMMMMAMGLM......N.",
+        ".N..NNMNONMGLDDCDDLGLMNMNNN..M.",
+        ".N.N..MOONNNOLDCDLLGGMNONM.N...",
+        ".M.N..MNNNNLLOKKKCL.ONNNL..N...",
+        "...M.NLNNNNNLBBEEK.FFBNOMN..N..",
+        ".....N.LLMMMNEEK...K..FK.M..M..",
+        ".....M........................."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        "...............................",
+        "............JJJJJII............",
+        ".....NNNN.IIJJJJIIIII.NNNN.....",
+        "....M.MLLHHIIIIIIIIHHHLLM.M....",
+        ".........GHHHHHHHHHHHG.........",
+        "....NNNNNGGGHHHHHHGGGGNNNNN....",
+        "...N.MLMNMGGLGGGGGLGLMLLLM.N...",
+        "..N...MNONGMAMMMMMAMGNMN....N..",
+        "..M..NMOONNNODDCDDLGMNONMN..M..",
+        "....N.MONNNNOOKCDL.MONNNL.N....",
+        "...N..MNNNNLLOKKKC.ONNNL...N...",
+        "...M..LNNNNNLBBEEK.FBNOM...M...",
+        ".....MNLLMMMNEEK..E..FKNNM....."
+      ]
+    ]}
+  }
+}

@@ -53,6 +53,7 @@
 - 描いた姿: 水底の近くを泳ぐ成体の雌。ほぼ真横で、少し上から見て甲の上の面を見せる。尾が甲のへりの外に出ないので、雌の姿に当たる。
 - 姿勢: 首を前へ伸ばし、頭の上端を甲の上端より 1 ドット下にした。首を高く立てる姿は、岩の上で休む写真に多い（<https://www.inaturalist.org/observations/17901586>、<https://www.inaturalist.org/observations/161584951>）。水の中の写真では首を前へ伸ばし、頭は甲と同じ高さか、それより下にある（<https://www.inaturalist.org/observations/304387109>、<https://www.inaturalist.org/observations/153751132>、<https://www.inaturalist.org/observations/65002812>、<https://www.inaturalist.org/observations/317519844>、<https://www.inaturalist.org/observations/331890715>）。待機の姿は、近い側の前足を前へ、後ろ足を後ろへ伸ばして滑るように泳ぐ姿にした。後ろ足は、後ろへ伸ばした足が甲のへりより下にある写真（<https://www.inaturalist.org/observations/247614500>、<https://www.inaturalist.org/observations/376400970>、<https://www.inaturalist.org/observations/199528585>）に合わせて、斜め下へ伸ばした。へりに沿って水平に伸ばすと、太い尾に見える。遠い側の前足は後ろ下へ、後ろ足は前下へ傾けた。脚を真下へ伸ばして足の先を水平にすると、底に立って歩く姿に見える。
 - 大きさ: `docs/style.md` は、描く向きと姿勢で横に見える実物の長さから目安を決める。そのため、甲の長さではなく、首を伸ばした全体の長さで決めた。甲長 18 cm の個体は、吻の先から甲の後ろの端まで約 26 cm で、目安は 50 ドット。絵は同じ範囲が 50 ドット。枠の 55 ドットは、後ろへ伸ばした足の先を含む。
+- 接地点: 待機の 1 枚目の中央より 1 ドット前にした。泳ぐ姿は、後ろ足をけったコマと前へ引いたコマで、枠の中の体の中心が 2.5 ドットずれる。中央に置くと、泳いだ直後に振り向いたときに、足の先が割り当ての範囲から 1 ドット出る（`field` の R1）。
 - 測った写真の観察の URL:
   - 真横の全身: <https://www.inaturalist.org/observations/247614500>、<https://www.inaturalist.org/observations/359189164>、<https://www.inaturalist.org/observations/168418689>
   - 水中で首を伸ばした全身: <https://www.inaturalist.org/observations/153751132>、<https://www.inaturalist.org/observations/304387109>、<https://www.inaturalist.org/observations/65002812>、<https://www.inaturalist.org/observations/367964420>

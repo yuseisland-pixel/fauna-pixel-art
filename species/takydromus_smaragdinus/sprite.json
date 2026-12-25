@@ -1,0 +1,101 @@
+{
+  "key": "takydromus_smaragdinus",
+  "w": 54,
+  "h": 7,
+  "anchor": [27, 6],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "A": "eye_black",
+    "B": "brown_3",
+    "C": "brown_4",
+    "D": "brown_5",
+    "E": "brown_6",
+    "F": "cream_2",
+    "G": "grass_5",
+    "H": "moss_5",
+    "I": "olive_4"
+  },
+  "anims": {
+    "idle": {"fps": 4, "hold": [8, 2], "frames": [
+      [
+        ".................................................GGG..",
+        "............................................GGGGGGCAGG",
+        "...................................IIHHGGGGGGCCCCCFFF.",
+        "...............................DDDDCCCCCCCCCCCFFFFH...",
+        "..........................DDDDDCCCCEFFFCCFFFFFCCHH....",
+        "...................DDDDDDDCCCCC.......B.CHHHHC..B.....",
+        "DDDDDDDDDDDDDDDDDDD.................BB..CCC..CC.BB...."
+      ],
+      [
+        ".................................................GGG..",
+        "............................................GGGGGGCAGG",
+        "...................................IIHHGGGGGGCCCCCFFF.",
+        "...............................DDDDCCCCCCCCCCCFFFFH...",
+        "..........................DDDDDCCCCEFFFCCFFFFFCCHHH...",
+        "DDD................DDDDDDDCCCCC.......B.CHHHHC..B.....",
+        "...DDDDDDDDDDDDDDDD.................BB..CCC..CC.BB...."
+      ]
+    ]},
+    "move": {"fps": 12, "dx": [3, 3, 3, 3], "frames": [
+      [
+        "......................................................",
+        "...................................IIHHGGGGGGGGGGGGG..",
+        "..............................DDDDDCCCCCCCCCCCCCCCCAGG",
+        "............................DDCCCCCEFFFCFFFFFFFFFFFFF.",
+        "............DDDDDDD....DDDDDCC........CCHHHHHHHCHHH...",
+        "DD.......DDD.......DDDD..............C....B....BC.....",
+        "..DDDDDDD..........................CC......BBB...CC..."
+      ],
+      [
+        "......................................................",
+        "...................................IIHHGGGGGGGGGGGGG..",
+        "..............................DDDDDCCCCCCCCCCCCCCCCAGG",
+        "...........................DDDCCCCCEFFFCFFFFFFFFFFFFF.",
+        ".......DDDDDDD.........DDDDCCC.........CCHHHHHHCHHH...",
+        "....DDD.......DDD...DDD..................CC...C...BB..",
+        "DDDD.............DDD....................BBB...CC......"
+      ],
+      [
+        "......................................................",
+        "...................................IIHHGGGGGGGGGGGGG..",
+        "..............................DDDDDCCCCCCCCCCCCCCCCAGG",
+        "...........................DDDCCCCCEFFFCFFFFFFFFFFFFF.",
+        "..DDDDDDD............DDDDDDCCC.........CCHHHHHCHHHH...",
+        "DD.......DDD.......DD..................B.C...C...B....",
+        "............DDDDDDD...................B..CCC......BB.."
+      ],
+      [
+        "......................................................",
+        "...................................IIHHGGGGGGGGGGGGG..",
+        "..............................DDDDDCCCCCCCCCCCCCCCCAGG",
+        "............................DDCCCCCEFFFCFFFFFFFFFFFFF.",
+        "DDDD.............DDDDDDDDDDDCC.........CCHHHHHHCHHH...",
+        "....DDD.......DDD......................C...BB...CC....",
+        ".......DDDDDDD........................CCC......BB....."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        "......................................................",
+        "......................................................",
+        "......................................................",
+        "...................................IIHHGGGGGGGGGGGGG..",
+        "...............................DDDDCCCCCCCCCCCCCCCCBGG",
+        "..........................DDDDDCCCCEFFFCFFFFFFFFFFFFF.",
+        "DDDDDDDDDDDDDDDDDDDDDDDDDDCCCCC.....CCCCHHHHHHCCCHH..."
+      ]
+    ]},
+    "climb_idle": {"fps": 1, "frames": [
+      [
+        "......................................................",
+        "......................................................",
+        "......................................................",
+        "......................IIHHGGGGGGGGGGGGG...............",
+        "..................DDDDCCCCCCCCCCCCCCCCBGG.............",
+        ".............DDDDDCCCCEFFFCFFFFFFFFFFFFF..............",
+        "DDDDDDDDDDDDDCCCCC.....CCCCHHHHHHCCCHH................"
+      ]
+    ]}
+  }
+}

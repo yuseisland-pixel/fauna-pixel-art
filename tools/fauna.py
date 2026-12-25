@@ -18,6 +18,7 @@ from lib.assets import Item
 
 OUT = os.path.join(assets.ROOT, 'out')
 FIELD_DIR = os.path.join(assets.ROOT, 'tools', 'field')
+SECTIONS = ('plan', 'sim', 'cycle')  # field の項目
 NOTES = """# {name} {sci}
 
 ## 出典
@@ -109,6 +110,13 @@ def months_of(text: str) -> list[int]:
 
 def list_of(text: str) -> list[str]:
     return [v.strip() for v in text.split(',') if v.strip()]
+
+
+def sections_of(text: str) -> list[str]:
+    out = list_of(text)
+    if not out or not set(out) <= set(SECTIONS):
+        raise argparse.ArgumentTypeError(f'{"・".join(SECTIONS)} をカンマで区切る')
+    return out
 
 
 def numbers_of(text: str) -> list[float]:
@@ -545,8 +553,8 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument(
         'sections',
         nargs='?',
-        type=list_of,
-        default=['plan', 'sim', 'cycle'],
+        type=sections_of,
+        default=list(SECTIONS),
         help='plan（配置。R1・R4・R5・R7・R8）、sim（60 秒の移動。R1・R2・R3・R5・R6）、cycle（条件の 1 周。R9）。'
         'カンマで区切る。省略すると全部',
     )

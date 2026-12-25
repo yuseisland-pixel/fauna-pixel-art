@@ -70,13 +70,13 @@ python3 tools/fauna.py preview <key> --shot out/<key>-field.png --zoom 4
 python3 tools/fauna.py field
 ```
 
-`inspect` と `field` の読み方は [field.md](field.md) にある。`field` は 1〜3 分かかるので、コマンドの制限時間を 5 分以上にする。複数の種を描いたら最後に 1 回実行する。失敗した項目のみを検査し直すときは、`field plan`・`field sim`・`field cycle` のどれかを実行する。項目ごとの番号は field.md の表にある。
+`inspect` と `field` の読み方は [field.md](field.md) にある。`field` は 1〜3 分かかるので、コマンドの制限時間を 5 分以上にする。複数の種を描いたら最後に 1 回実行する。失敗した項目のみを検査し直すときは、`field plan`・`field sim`・`field cycle` のどれかを実行する。番号とコマンドの対応は [field.md](field.md) にある。
 
 ## 8. 点検を受ける
 
 描いた担当とは別の担当が点検する。担当は 1 人の作者か 1 つのエージェント。1 つのセッションで描くときは、描いた経緯を渡さないサブエージェントに点検させる。
 
-1. 名前を伏せた点検: `sheet <key> --plain --scale 8` の画像のみを見て、何の種かを答える。属が違えば描き直す。
+1. 名前を伏せた点検: `sheet <key> --plain --scale 8 --out out/blind-<番号>` の画像のみを見て、何の種かを答える。番号は種ごとに変える。担当に渡すパスと文、担当に表示されるタスクの一覧に、種の名前を含めない。属が違えば描き直す。
 2. 生物の点検: 写真と比べ、比・模様の数と位置・姿勢・色・アニメを確認する。`features` と `conditions` の誤りも指摘する。
 3. 絵の点検: 線・光・色・アニメ・夜の見え方と、ほかの種と並べたときの画風を確認する。
 
@@ -88,10 +88,10 @@ python3 tools/fauna.py field
 
 - 種ごとにコミットする。変更するのは `species/` のみ。
 - pull request の本文に、追加した種、描くのをやめた種と理由、パレットやエンジンへの要望を書く。
-- 文書とコマンドの誤りは、別の pull request で修正するか、[tasks.md](tasks.md) に追加する。
+- 文書とコマンドの誤りは、別の pull request で修正するか、[tasks.md](tasks.md) に追加する。どちらも、種を追加する pull request には含めない。
 
 ## 並行して描く
 
 - 1 つの担当が 1 種を描く。ほかの担当の `species/<key>/` を変更しない。
-- 画像を保存するコマンドに `--out out/<key>` を指定し、保存先を種ごとに分割する。`export-png` には `--out` がないので `--png out/<key>/<ファイル名>` を指定する。`preview` の画像の保存先は `--shot` で指定する。
+- `out/` に画像を保存するコマンドに `--out out/<key>` を指定し、保存先を種ごとに分割する。名前を伏せた点検の画像のみ、手順 8 の `out/blind-<番号>` に保存する。`export-png` には `--out` がないので `--png out/<key>/edit.png` を指定する。`<key>.png` は `proof` が、`sheet.png` は `sheet` が上書きするので使用しない。`preview` の画像の保存先は `--shot` で指定する。
 - 始める前に、担当する種をブランチごとに決める。

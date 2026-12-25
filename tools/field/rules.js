@@ -13,7 +13,7 @@
 //
 //   R1 範囲が重ならない。飛んでいない生き物の描いた画素は、自分が占有する画素の中にある
 //   R2 飛んでいない生き物どうしの描いた画素が重ならない
-//   R3 移動する motion で休む効果でない個体は、60 秒の間に 1 ドット以上移動する
+//   R3 移動する motion で休む効果でない個体は、60 秒の間に 1 ドット以上移動する。1 回の休みが 60 秒以上になりうる個体は 3 分の間
 //   R4 配置された場所の生息地が、その種の出現場所に含まれる。kind と絵の向きも合う
 //   R5 画面の外に出るのは、出現場所に空か海を含む飛ぶ種と、泳ぎ出る魚のみ
 //   R6 止まり場が必要な種（出現場所に空も海も含まない飛ぶ種）は 60 秒の間に 1 回以上止まり、画面の外へ消えない
@@ -157,6 +157,8 @@ const allowedOf = (d, cond) => {
     const eff = P.effects(data0, cond)[d.key] || {};
     return fieldHabitats(d, cond.month).concat(Array.isArray(eff.habitats) ? eff.habitats : []);
 };
+// 1 回の休みの最長の刻み数。pace が still の個体は 2 倍休む
+const longestRest = (a) => ((a.motion && a.motion.rest) || [0, 0])[1] * (a.d.pace === 'still' ? 2 : 1);
 const skyOrSea = (list) => list.some((h) => h === 'sky' || h === 'sea');
 // 止まり場が必要な種: 飛ぶ種のうち、この条件での出現場所に空も海も含まない種。ほかの飛ぶ種は止まり場がなくても飛び続け、
 // 飛び疲れると画面の外へ移動して戻る
@@ -515,6 +517,8 @@ section('sim', () => {
                 });
             });
         });
+        // 60 秒で移動していないが、1 回の休みが 60 秒以上になりうる個体
+        const late = [];
         state.forEach((st) => {
             Object.keys(st.first).forEach((key) => {
                 const a = st.S.actors.filter((q) => q.d.key === key)[0];
@@ -524,7 +528,10 @@ section('sim', () => {
                 const rests = !!a.d.rest || !!a.d.resting || a.d.pace === 'hold';
                 if (!M.still && !M.stays && !rests) {
                     movers++;
-                    if (!st.moved[key]) r3.add(`${tagOf(sc)}: ${key}`);
+                    if (!st.moved[key]) {
+                        if (longestRest(a) >= 1800) late.push({ a, key, from: st.first[key], moved: false });
+                        else r3.add(`${tagOf(sc)}: ${key}`);
+                    }
                 }
                 if (needsPerch(d, sc.cond) && !a.d.resting) {
                     perchers++;
@@ -532,12 +539,22 @@ section('sim', () => {
                 }
             });
         });
+        if (late.length) {
+            env.run(null, 3600, () => {
+                late.forEach((q) => {
+                    if (q.a.x !== q.from[0] || q.a.y !== q.from[1]) q.moved = true;
+                });
+            });
+        }
+        late.forEach((q) => {
+            if (!q.moved) r3.add(`${tagOf(sc)}: ${q.key}`);
+        });
         f.destroy();
     });
     check('R1 計画した種は、すべてフィールドに出現する', r0.n === 0, r0.info());
     check(`R1 飛んでいない生き物の描いた画素は、自分が占有する画素の中にある（${list.length} 場面・延べ ${bodiesSeen} 体）`, bodiesSeen > 0 && r1.n === 0, r1.info());
     check('R2 飛んでいない生き物どうしの描いた画素が重ならない', r2.n === 0, r2.info());
-    check(`R3 移動する個体は 60 秒の間に 1 ドット以上移動する（${movers} 匹）`, movers > 0 && r3.n === 0, r3.info());
+    check(`R3 移動する個体は 60 秒の間に 1 ドット以上移動する。1 回の休みが 60 秒以上になりうる個体は 3 分の間（${movers} 匹）`, movers > 0 && r3.n === 0, r3.info());
     check('R5 画面の外に出るのは、出現場所に空か海を含む飛ぶ種と、泳ぎ出る魚のみ', r5.n === 0, r5.info());
     check(`R6 止まり場が必要な種は 60 秒の間に 1 回以上止まり、画面の外へ消えない（${perchers} 匹）`, perchers > 0 && r6.n === 0, r6.info());
 });

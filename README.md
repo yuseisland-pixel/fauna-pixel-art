@@ -69,7 +69,7 @@ python3 tools/fauna.py check all
 ## 完了の条件
 
 - `check` の誤りが 0。
-- `field` の全部の項目が ok。
+- `field` の全部の項目が ok。R7 と R9 の例外は [docs/tasks.md](docs/tasks.md) にある。
 - `inspect` の「この種のみを配置したとき」で、4 つの画面の全部に配置される。`docs/candidates.md` に表示されない画面を書いた種は、ほかの画面の全部に配置される。
 - `notes.md` に出典・測った比・補完した部分が書いてある。
 - 描いた担当とは別の担当が点検し、「必ず修正」の指摘が残っていない。

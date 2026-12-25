@@ -81,16 +81,16 @@ def _bbox(frame: Sequence[str]) -> tuple[int, int, int, int] | None:
     return (min(xs), ys[0], max(xs), ys[-1]) if ys else None
 
 
-def default_anchor(frame: Sequence[str], *, grounded: bool) -> list[int]:
-    """接地点のデフォルト。地面に接する横向きの絵は最も下の行の中央、ほかは絵の中央。"""
+def default_anchor(frame: Sequence[str], motion: str, *, side: bool) -> list[int]:
+    """接地点のデフォルト。絵の中央で、地面に接する横向きの絵は最も下の行。植物とキノコの x は根元の中央。"""
     box = _bbox(frame)
     if box is None:
         return [0, 0]
     left, top, right, bottom = box
-    if grounded:
+    if side and motion == 'sway':
         xs = [x for x, ch in enumerate(frame[bottom]) if ch != EMPTY]
         return [(xs[0] + xs[-1]) // 2, bottom]
-    return [(left + right) // 2, (top + bottom) // 2]
+    return [(left + right) // 2, bottom if side and motion in GROUNDED else (top + bottom) // 2]
 
 
 def size_of(sprite: Mapping[str, Any]) -> list[int]:
@@ -179,7 +179,7 @@ def from_png(
     sprite: dict[str, Any] = {'key': key, 'w': w, 'h': h, 'facing': settings.facing}
     idle = sets[0]['idle']
     side = (idle.get('facing') or settings.facing) in ('right', 'left')
-    sprite['anchor'] = settings.anchor or default_anchor(idle['frames'][0], grounded=side and motion in GROUNDED)
+    sprite['anchor'] = settings.anchor or default_anchor(idle['frames'][0], motion, side=side)
     if settings.anchor_other:
         sprite['anchor_other'] = settings.anchor_other
     if not settings.mirror:

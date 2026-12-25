@@ -24,7 +24,7 @@ python3 -m pip install -r requirements.txt
 python3 tools/fauna.py check all
 ```
 
-- 最後の行が `83 種・誤り 0・注意 1` なら準備は完了。注意は描き終えた種のもので、修正は不要。
+- 最後の行の誤りが 0 なら準備は完了。`species/` に種がないときは `83 種・誤り 0・注意 1` と表示される。注意 1 件は描き終えた種のもので、修正は不要。
 - pip が `externally-managed-environment` と表示したときは、`--break-system-packages` を追加する。
 
 ## 文書

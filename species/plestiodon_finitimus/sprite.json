@@ -1,0 +1,90 @@
+{
+  "key": "plestiodon_finitimus",
+  "w": 52,
+  "h": 6,
+  "anchor": [26, 5],
+  "facing": "right",
+  "legend": {
+    ".": null,
+    "A": "ink",
+    "B": "gray_2",
+    "C": "brown_2",
+    "D": "brown_3",
+    "E": "brown_4",
+    "F": "ochre_4",
+    "G": "ochre_5",
+    "H": "yellow_4",
+    "I": "rose_2",
+    "J": "blue_3",
+    "K": "blue_4",
+    "L": "blue_5",
+    "M": "teal_4",
+    "N": "teal_5",
+    "O": "silver_1",
+    "P": "silver_4"
+  },
+  "anims": {
+    "idle": {"fps": 4, "hold": [9, 2], "frames": [
+      [
+        ".................................NGHHHHHHHHHHHHG....",
+        "............................NNNNMOOOOOOOOOOOOOOOOC..",
+        "....................NNNNNNNNMMGGHHHHHHHHHHHHHHHHHGE.",
+        ".............KKKLLLLMMMMMMMMAAAABBAAAAAAAAABAAAAPACD",
+        ".........KKKKJJJJOOOAAAAAAAEGGBBBBGGGGGGGGGBBBGGFED.",
+        "JJKKKKKKK..................BBBB..............BBB...."
+      ],
+      [
+        ".................................NGHHHHHHHHHHHHG....",
+        "............................NNNNMOOOOOOOOOOOOOOOOC..",
+        "....................NNNNNNNNMMGGHHHHHHHHHHHHHHHHHGE.",
+        ".............KKKLLLLMMMMMMMMAAAABBAAAAAAAAABAAAAPACD",
+        ".....KKKKKKKKJJJJOOOAAAAAAAEGGBBBBGGGGGGGGGBBBGGFEDI",
+        "JJKKK......................BBBB..............BBB...I"
+      ]
+    ]},
+    "move": {"fps": 12, "dx": [3, 3, 3, 3], "frames": [
+      [
+        ".................................NGHHHHHHHHHHHHG....",
+        "............................NNNNMOOOOOOOOOOOOOOOOC..",
+        "....................NNNNNNNNMMGGHHHHHHHHHHHHHHHHHGE.",
+        "...............KLLLLMMMMMMMMAAAABBAAAAAAAAABAAAAPACD",
+        "JJKKKK.......KKJJOOOAAAAAAAEBBBBBGGGGGGGGGGBBBGGFED.",
+        "......KKKKKKKJJ..................OOOO........BBB...."
+      ],
+      [
+        ".................................NGHHHHHHHHHHHHG....",
+        "............................NNNNMOOOOOOOOOOOOOOOOC..",
+        "....................NNNNNNNNMMGGHHHHHHHHHHHHHHHHHGE.",
+        ".............KKKLLLLMMMMMMMMAAAABBAAAAAAAAABAAAAPACD",
+        "JJ.......KKKKJJJJOOOAAAAAAAEGGGGBBBBGGGGGGBBGGGGFED.",
+        "..KKKKKKK.....................OOOO........BBB......."
+      ],
+      [
+        ".................................NGHHHHHHHHHHHHG....",
+        "............................NNNNMOOOOOOOOOOOOOOOOC..",
+        "....................NNNNNNNNMMGGHHHHHHHHHHHHHHHHHGE.",
+        "..................LLMMMMMMMMAAAABBAAAAAAAABBAAAAPACD",
+        ".....KKKKKKKKKKKLLOOAAAAAAAEGGGGBBBGGGGGBBBGGGGGFED.",
+        "JJKKK........JJJJO..............BBBB.........OOO...."
+      ],
+      [
+        ".................................NGHHHHHHHHHHHHG....",
+        "............................NNNNMOOOOOOOOOOOOOOOOC..",
+        "....................NNNNNNNNMMGGHHHHHHHHHHHHHHHHHGE.",
+        ".................LLLMMMMMMMMAAAABBAAAAAAAAABBAAAPACD",
+        "..KKKKKKKK...KKKLOOOAAAAAAAEGGGBBBGGGGGGGGGGBBBGFED.",
+        "JJ........KKKJJJJ............BBBB.........OOO......."
+      ]
+    ]},
+    "rest": {"fps": 1, "frames": [
+      [
+        "....................................................",
+        ".................................NGHHHHHHHHHHHHG....",
+        "............................NNNNMOOOOOOOOOOOOOOOOC..",
+        "....................NNNNNNNNMMGGHHHHHHHHHHHHHHHHHGE.",
+        ".............KKKLLLLMMMMMMMMAAAABBAAAAAAAAABBAAABBCD",
+        "JJKKKKKKKKKKKJJJJOOOAAAAAAAEBBBBGGGGGGGGGGGGBBBGFED."
+      ]
+    ]}
+  }
+}

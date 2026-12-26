@@ -1,0 +1,39 @@
+{
+  "key": "calotes_versicolor",
+  "sci_name": "Calotes versicolor",
+  "name": "イロカエカロテス",
+  "group": "snake_lizard",
+  "habitats": ["trunk", "shrub", "meadow"],
+  "motion": "dash",
+  "activity": "day",
+  "months": [],
+  "size": [57, 16],
+  "features": "特徴: 頭は鮮やかな黄色で、目のまわりは橙色。のどは赤く、あごの後ろから肩の前に黒い斑がある。胴は橙赤色で、背の側ほど暗い。上腕は橙色、前脚の肘から先と後脚の全部が黒い。とさかは後ろへ傾き、うなじで最も長く、頭と同じ黄色。背では赤くなり、尾の付け根まで続く。尾は頭胴長の 2 倍より長く、付け根は赤く、先へ橙色から淡い橙色に変わる。上体を起こし、頭を上げ、尾を後ろへ伸ばして止まる。描くのは繁殖期の雄の成体。 / 一般: 雄の全長は平均 39 cm で、うち 28 cm が尾。インドの南部と東海岸に分布し、モルディブに移入した。東南アジアと中国などの「イロカエカロテス」は、最近の研究で別の種に分けられている。昼に木の幹・低木・地面で活動し、日光浴で体を温める。夜は低木や、木の幹と枝で眠る。雄はのどの袋を広げ、頭と肩を上下に振ってほかの雄を威嚇する。繁殖期のほかは淡い褐色か灰色で、暗い斑や筋がある。 / 決め手: 黄色い頭・橙赤色の胴・黒い脚の組み合わせと、あごまで広がらない首の黒い斑。近縁の Calotes vultuosus と Calotes wangi の繁殖期の雄は、体の前が橙色、後ろが淡い褐色で、黒い斑があごまで広がる。バカエカロテスとブルークレステッドリザードは頭が青い。コグシカロテスは全身が緑で、背のとさかがごく低く、尾は頭胴長の約 3.4 倍。スウィンホーキノボリトカゲは体が小さく、背の両縁に黄色い縦条がある。",
+  "field_habitats": ["trunk", "log", "meadow"],
+  "conditions": {
+    "season": {"1": 0.5, "2": 0.5, "3": 0.5, "4": 2, "5": 2, "6": 2, "7": 2, "8": 2, "9": 2},
+    "time": {
+      "late_night": {"w": 0.3, "mode": "rest", "habitats": ["trunk"]},
+      "predawn": {"w": 0.3, "mode": "rest", "habitats": ["trunk"]},
+      "midday": {"pace": "still"},
+      "dusk": {"w": 0.3, "mode": "rest", "habitats": ["trunk"]},
+      "night": {"w": 0.3, "mode": "rest", "habitats": ["trunk"]}
+    },
+    "weather": {
+      "clear": 2,
+      "after_rain": 2,
+      "rain": {"w": 0.5, "mode": "rest", "habitats": ["trunk"]},
+      "heavy_rain": {"w": 0.2, "mode": "rest", "habitats": ["trunk"]},
+      "wind": {"w": 0.5, "mode": "rest", "habitats": ["trunk"]}
+    },
+    "temp": {"freezing": 1, "cold": 1},
+    "dev": {"colder": 0.5},
+    "rules": [
+      {"when": {"time": ["morning"], "weather": ["cloudy"]}, "then": {"pace": "still"}},
+      {
+        "when": {"time": ["midday"], "weather": ["clear"], "temp": ["hot", "very_hot"]},
+        "then": {"habitats": ["trunk"]}
+      }
+    ]
+  }
+}

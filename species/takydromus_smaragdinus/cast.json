@@ -1,0 +1,34 @@
+{
+  "key": "takydromus_smaragdinus",
+  "sci_name": "Takydromus smaragdinus",
+  "name": "アオカナヘビ",
+  "group": "snake_lizard",
+  "habitats": ["meadow", "shrub", "canopy", "trunk"],
+  "motion": "dash",
+  "activity": "day",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "size": [54, 7],
+  "features": "特徴: 体は細長く、尾は頭胴長の約 3 倍と、細くて非常に長い。頭から腰までの背は緑色で、尾の付け根で褐色に変わる。体側に、目の後ろから尾の付け根まで褐色の帯が通る。帯のすぐ下を、目の前から尾の付け根まで、細い白い線が通る。腹とのどは黄緑色。尾と四肢は褐色。頭は細く、首から背へなだらかに続き、吻がとがる。描くのは、体側に褐色の帯が出る雄の成体で、腹を低くして首と頭を上げ、長い尾を地面に寝かせて止まる姿。 / 一般: 全長 20〜30 cm、頭胴長 5〜7 cm。雌は体側も若草色で帯がなく、白い線は雄と同じ。色は個体と島で違い、帯のない雄や、全身が褐色の個体もいる。徳之島では雄も雌と同じ色。トカラ列島の宝島から奄美諸島・沖縄諸島にすむ日本固有種。明るい草むらとやぶが混ざった所や林縁にすみ、地面に降りることもあるが、おもに草の上と低木の枝の上を動く。昼に日なたで体を温め、昆虫やクモを捕る。夜は草や低木の葉の上で休む。冬眠はしないが、冬は不活発で、暖かい日には冬でも出てくる。 / 決め手: 緑の背、体側の褐色の帯、そのすぐ下の白い線。サキシマカナヘビとミヤコカナヘビは雌雄とも緑色で、白い線がない。サキシマカナヘビは目の前後に黒い線がある。カナヘビは背が褐色で、体側の帯が暗褐色。グリーンアノールは体側に白い線がなく、のどに広がる膜があり、尾は頭胴長の約 2 倍。オキナワキノボリトカゲは頭が角ばり、首の後ろに棘状の突起がある。",
+  "field_habitats": ["meadow", "log"],
+  "conditions": {
+    "season": {"1": 0.3, "2": 0.3, "12": 0.3},
+    "time": {
+      "late_night": {
+        "w": 0.5,
+        "mode": "rest",
+        "habitats": ["canopy", "meadow"],
+        "anim": "climb_idle"
+      },
+      "predawn": {"w": 0.5, "mode": "rest", "habitats": ["canopy", "meadow"], "anim": "climb_idle"},
+      "dusk": {"w": 0.5, "mode": "rest", "habitats": ["canopy", "meadow"], "anim": "climb_idle"},
+      "night": {"w": 0.5, "mode": "rest", "habitats": ["canopy", "meadow"], "anim": "climb_idle"}
+    },
+    "weather": {"clear": 2, "wind": 0.5},
+    "temp": {"freezing": 1, "cold": 1},
+    "dev": {"colder": 0.5},
+    "rules": [
+      {"when": {"season": ["12", "1", "2"], "dev": ["warmer"]}, "then": {"up": 1}},
+      {"when": {"season": ["7", "8"], "time": ["midday"], "weather": ["clear"]}, "then": {"w": 0.5}}
+    ]
+  }
+}

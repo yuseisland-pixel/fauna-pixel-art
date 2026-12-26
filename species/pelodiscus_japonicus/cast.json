@@ -12,15 +12,15 @@
   "tempo": "bottom",
   "conditions": {
     "season": {
-      "1": {"w": 0.3, "mode": "hidden", "shelter": ["soil", "litter"]},
-      "2": {"w": 0.3, "mode": "hidden", "shelter": ["soil", "litter"]},
-      "3": {"w": 0.3, "mode": "hidden", "shelter": ["soil", "litter"]},
+      "1": {"w": 0.3, "mode": "hidden", "shelter": ["mud"]},
+      "2": {"w": 0.3, "mode": "hidden", "shelter": ["mud"]},
+      "3": {"w": 0.3, "mode": "hidden", "shelter": ["mud"]},
       "5": 2,
       "6": {"w": 2, "pace": "active"},
       "7": {"w": 2, "pace": "active"},
       "8": {"w": 2, "pace": "active"},
       "11": 0.3,
-      "12": {"w": 0.3, "mode": "hidden", "shelter": ["soil", "litter"]}
+      "12": {"w": 0.3, "mode": "hidden", "shelter": ["mud"]}
     },
     "temp": {"freezing": {"w": 0.3, "mode": "rest"}, "cold": {"w": 0.3, "mode": "rest"}}
   }

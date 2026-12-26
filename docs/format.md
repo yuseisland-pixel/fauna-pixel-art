@@ -25,7 +25,7 @@
 | `activity` | `day`・`night`・`both` |
 | `months` | 出現する月。空なら一年中 |
 | `size` | 待機の 1 枚目の幅と高さ。`fmt` が書く |
-| `features` | 見分ける特徴。`特徴: … / 一般: … / 決め手: …` の形で書く |
+| `features` | 見分ける特徴。`特徴: … / 一般: … / 決め手: …` の形で、1000 字までで書く |
 | `conditions` | 季節・時間帯・天気への反応 |
 
 `features` の `特徴` は絵に描いた姿、`一般` は種の一般的な特徴と行動、`決め手` は似た種の名前と違い。写真の説明と、観察した場所・日付・観察者の名前を書かない。
@@ -34,7 +34,7 @@
 
 | 欄 | 内容 |
 | --- | --- |
-| `tempo` | 移動と休みの長さ。`ambush` 待ち伏せ、`bottom` 水底で休む魚、`perch` 止まって待つ鳥、`moth` 長く止まるガ、`percher` 同じ枝先に戻るトンボ、`burrow` 砂に潜る貝、`none` なし |
+| `tempo` | 移動と休みの長さ。`ambush` 待ち伏せ、`bottom` 水底で休む種、`perch` 止まって待つ鳥、`moth` 長く止まるガ、`percher` 同じ枝先に戻るトンボ、`burrow` 砂に潜る貝、`none` なし |
 | `field_habitats` | フィールドで配置する場所。`habitats` の代わりに使用する。`forest_edge`（林縁）・`tree_root`（木の根元）・`sea_sand`（砂底）も書ける |
 | `habitat_months` | 場所ごとの月。例は `{"shore": [6, 7, 8]}` |
 | `cross` | `false` なら鳥と魚が画面の外へ移動しない。`true` なら鳥が画面を横切る。生息地に `sky` か `sea` がある鳥は、書かなくても横切る |
@@ -83,18 +83,19 @@
 
 | 名前 | 使用する場面 |
 | --- | --- |
-| `rest` | 休む姿。隠れ場所での越冬にも使用する |
+| `rest` | 休む姿。活動する時間帯の 3 秒以上の休みと、隠れ場所での越冬にも使用する。地面でも表示するので、足と尾を `idle` より下に描かない |
+| `sleep` | 眠る姿。`mode` が `rest` の条件で使用する。ないと `rest`、`rest` もないと `idle` を使用する。活動する時間帯の休みと隠れ場所では使用しない。昼と夜で色や姿勢が変わる種と、幹か枝につかまって眠る種に描く。足と尾が `idle` より下がる絵の種は、眠る間は地面・倒木・石に配置されない |
 | `hover` | `dart` の種と `tempo: percher` の種が空中で止まる。ほかの飛ぶ種は、`conditions` の `anim` に `hover` を書いた条件のみ |
 | `glide` | 鳥が翼を広げて滑空する |
 | `walk` `hop` | 鳥が地面と枝で移動する。`tempo` が `perch` の鳥では使用しない |
 | `jump` | 跳ぶ種の跳躍。ないと `move` を使用する |
 | `land` | 跳ぶ種が着地した後の姿 |
-| `climb` `climb_idle` | 幹を登る姿と待機。真横の向きで描き、エンジンが 90° 回す |
+| `climb` `climb_idle` | 幹を登る姿と待機。真横の向きで描き、エンジンが 90° 回す。`conditions` の `anim` に `idle` を書いた種も、幹では `climb_idle` になる |
 | `burrow` | `tempo: burrow` の種が砂に潜る |
 
 ## 絵を書くスクリプト
 
-`tools/lib/canvas.py` の `Canvas` に層ごとに描き、`write_sprite` で保存する。枠の切り詰めと `legend` は自動で行う。使用例はファイルの先頭にある。スクリプトは `out/` に保存し、コミットしない。
+`tools/lib/canvas.py` の `Canvas` に層ごとに描き、`write_sprite` で保存する。枠の切り詰めと `legend` は自動で行う。使用例はファイルの先頭にある。スクリプトは `out/<key>/` に保存し、コミットしない。
 
 左右に反転しない種は、`write_sprite` に `mirror=False`、逆の側から見た絵 `other`、その接地点 `anchor_other` を渡す。`anchor_other` は必ず渡す。省略すると `anchor` と同じ点になり、逆の向きの絵の位置がずれる。
 
@@ -127,7 +128,7 @@ PNG で描くときは、`export-png` で書き出した画像を編集し、`im
 | --- | --- |
 | `w` | 出現の重み。0 は出現しない、0.3 はまれ、1 はふつう、2 は多い。5 まで |
 | `mode` | `active` 活動する、`rest` 見える所で休む、`hidden` 隠れ場所で休む |
-| `shelter` | `hidden` の隠れ場所。`hidden` には必ず書く。`log`・`stone`・`litter`・`root`・`soil`。`rest` の絵がない種は `log` と `stone` のみ |
+| `shelter` | `hidden` の隠れ場所。`hidden` には必ず書く。`log`・`stone`・`litter`・`root`・`soil`・`mud`（川の淵の底の泥）。`rest` の絵がない種は `log` と `stone` のみ |
 | `habitats` | この条件のときの場所 |
 | `anim` | 使用するアニメの名前。例は、飛ばずに止まる `idle` |
 | `speed` | 速さの倍率 |

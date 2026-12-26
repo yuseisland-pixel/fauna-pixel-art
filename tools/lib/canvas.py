@@ -1,6 +1,6 @@
 """絵を描くスクリプトで使用する画布。色は fauna/palette.json の色名で指定し、None は透明にする。
 
-スクリプトは out/ に保存し（git の管理外）、リポジトリの直下で PYTHONPATH=tools python3 out/<名前>.py と実行する::
+スクリプトは out/<key>/ に保存し（git の管理外）、リポジトリの直下で PYTHONPATH=tools python3 out/<key>/draw.py と実行する::
 
     from lib.canvas import Anim, Canvas, write_sprite
 

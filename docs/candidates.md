@@ -12,7 +12,7 @@
 
 | 和名 | 学名 | group | habitats | motion | activity | 月 | 長さ mm | 欄・メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ヒガシニホントカゲ | Plestiodon finitimus | snake_lizard | meadow forest_floor | dash | day | 4-10 | 200 | 描くのは尾の青い幼体。ニホントカゲとは外見で区別できない |
+| ヒガシニホントカゲ | Plestiodon finitimus | snake_lizard | meadow forest_floor | dash | day | 4-10 | 100 | 描くのは尾の青い幼体で、長さも幼体の全長。ニホントカゲとは外見で区別できない |
 | カナヘビ | Takydromus tachydromoides | snake_lizard | meadow shrub | dash | day | 3-11 | 210 | 尾は全長の約 3 分の 2 |
 | アオカナヘビ | Takydromus smaragdinus | snake_lizard | meadow shrub canopy | dash | day | 3-11 | 230 | 描き終えたサキシマカナヘビと見分ける特徴を描く |
 | アカハライモリ | Cynops pyrrhogaster | salamander | pond stream | swim | both | 3-11 | 100 | 赤い腹が見える姿勢にする |

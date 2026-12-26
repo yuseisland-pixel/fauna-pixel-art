@@ -385,24 +385,26 @@ def gif(item: Item, palette: pix.Palette, path: str, scale: int = 4) -> str:
 
 def sheet(items: Sequence[Item], palette: pix.Palette, *, scale: int = 4, plain: bool = False) -> list[Image.Image]:
     """種を同じ倍率で並べる。仲間と key の順で、上が昼、下が夜。species/ の種は名前を赤で書く。
-    plain なら名前を書かない。"""
+    plain なら名前を書かず、昼のみ活動する種は昼のみ描く。"""
     cells = []
     drawn = sorted((i for i in items if i.sprite), key=lambda i: (i.spec['group'], i.key))
     for item in drawn:
         sprite = item.sprite or {}
         shared: dict[str, Any] = {'anchor': anchor_of(sprite, 'anims'), 'scale': scale, 'width': sprite['w'] + 2}
         frame = sprite['anims']['idle']['frames'][0]
-        halves = [_scene(item, frame, palette, mode=mode, back=SKY[row], **shared) for row, mode in enumerate(MODES)]
+        modes = MODES[:1] if plain and item.spec['activity'] == 'day' else MODES
+        halves = [_scene(item, frame, palette, mode=mode, back=SKY[row], **shared) for row, mode in enumerate(modes)]
         genus, _, rest = item.key.partition('_')
         names = [f'{genus[0]}. {rest}'[:26], f'{item.spec["group"]} {sprite["w"]}x{sprite["h"]}']
         lines = [] if plain else names
         cell_w = max([halves[0].width, *(pix.text_width(t, 12) + 6 for t in lines)])
-        cell = Image.new('RGBA', (cell_w, 2 * halves[0].height + 2 + 18 * len(lines)), PAPER)
+        bottom = len(halves) * halves[0].height + 2
+        cell = Image.new('RGBA', (cell_w, bottom + 18 * len(lines)), PAPER)
         for row, half in enumerate(halves):
             cell.alpha_composite(half, (0, row * half.height))
         d = ImageDraw.Draw(cell)
         for k, text in enumerate(lines):
             color = SUB if k or item.base else RED
-            d.text((0, 2 * halves[0].height + 2 + 16 * k), text, fill=color, font=pix.font(12))
+            d.text((0, bottom + 16 * k), text, fill=color, font=pix.font(12))
         cells.append(cell)
     return _pages(_wrap(cells, PAGE_W - 2 * PAD, 8)) if cells else []

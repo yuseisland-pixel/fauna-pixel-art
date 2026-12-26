@@ -277,6 +277,8 @@
         branch: { left: 40, leftNarrow: 44, right: 42, low: 30 },
         // 海の空 sea-air: 両向きに収まる幅が 59 のウミネコと 55 のソリハシセイタカシギが、横へ 28 列以上移動できる幅
         seaAir: 86,
+        // 幹と低木で、歩く種が移動できる長さ。体が場所に収まる接地点のみを数えるので、field_plan.js の MIN_RUN より短くする
+        run: 8,
     };
 
     // 段の組み方。世界の幅が from 以上の最初の行を使用し、names が 2 つあれば 2 段に積む。mode は segFor が幅を算出する方式。
@@ -1211,8 +1213,9 @@
     // ───────── 地物の補助関数 ─────────
 
     // 区画の雛形。生き物が来られる場所を、形と生息地で表す。field_plan.js が種ごとに重ならない範囲を割り当てるので、ほかの種との
-    // 同居を防止する欄は書かない。sec は区画の名前と段、base は区画が表す生息地で cast.json の habitats に書く値。flyOnly は飛ぶ種のみ、
-    // groundOnly は地上の種のみ。fit は住人ごとに形を算出する区画で、water は体が水の中に、support は体が支えの上に収まる範囲
+    // 同居を防止する欄は書かない。sec は区画の名前と段、base は区画が表す生息地で cast.json の habitats に書く値。flyBase と bottomBase は、
+    // 飛ぶ種と、水底にいる種に base の代わりに使用する値。flyOnly は飛ぶ種のみ、groundOnly は地上の種のみ。
+    // fit は住人ごとに形を算出する区画で、water は体が水の中に、support は体が支えの上に収まる範囲
     function zone(t, z) {
         t.zones.push(z);
         return z;
@@ -1235,6 +1238,18 @@
             }
         }
         return out;
+    }
+    // 点の列 pts の x の両端 [左端, 右端]
+    function ends(pts) {
+        var a = pts[0][0];
+        var b = pts[pts.length - 1][0];
+        return a < b ? [a, b] : [b, a];
+    }
+    // 水の範囲 reg の列ごとに、底の表面の行。up は、地表の上に描いた砂と小石の行数
+    function bedOf(b, reg, up) {
+        var y = [];
+        for (var x = reg.x0; x <= reg.x1; x++) y.push(b.top[x] - up);
+        return { x: reg.x0, y: y };
     }
     // 続き r の列で、地表のすぐ上にある足の行をなぞる点
     function surfacePts(b, r) {
@@ -1466,7 +1481,7 @@
             var reg = { x0: z.x0, x1: z.x1 - 1, y0: b.WL + 1, y1: z.deep - 1 };
             zoneIn(t, z, { id: 'sea-mid-' + b.index, base: ['sea'], kind: 'water', fit: { type: 'water', region: reg, prefer: 'top', rows: 3 } });
             var bedReg = { x0: reg.x0, x1: reg.x1, y0: reg.y0, y1: reg.y1, floor: b.top };
-            zoneIn(t, z, { id: 'sea-bed-' + b.index, base: ['seabed'], kind: 'water', fit: { type: 'water', region: bedReg, prefer: 'bottom', rows: 1, climb: 4 } });
+            zoneIn(t, z, { id: 'sea-bed-' + b.index, base: ['seabed'], bottomBase: ['seabed', 'sea'], kind: 'water', bed: bedOf(b, reg, 0), fit: { type: 'water', region: bedReg, prefer: 'bottom', rows: 1, climb: 4 } });
             // 浜のない幅と浜の狭い幅には、浅い海の砂を這う貝を配置する区画を作成する。生息地を砂浜の sand と区別し、
             // 砂浜の種が水の中を歩かないようにする。支えは riseX より左の平らな砂底のみ
             if (z.next !== 'beach' || b.mode === 'narrow') {
@@ -1540,12 +1555,9 @@
                     }
                 }
                 for (var gx = p.x0 + 5, n = 0; gx < p.x1 - 4; gx += 6, n++) t.glints.push({ x: gx, y: p.y + 3, w: 2, set: n % 2 });
-                zoneIn(t, z, {
-                    id: 'pool-' + b.index,
-                    base: ['shore'],
-                    kind: 'water',
-                    fit: { type: 'water', region: { x0: p.x0, x1: p.x1 - 1, y0: p.y + 2, y1: p.y + p.d + 2 }, prefer: 'bottom', rows: 1, climb: 4 },
-                });
+                // 底の表面は、上の砂と小石の行
+                var poolReg = { x0: p.x0, x1: p.x1 - 1, y0: p.y + 2, y1: p.y + p.d + 2 };
+                zoneIn(t, z, { id: 'pool-' + b.index, base: ['shore'], kind: 'water', bed: bedOf(b, poolReg, 1), fit: { type: 'water', region: poolReg, prefer: 'bottom', rows: 1, climb: 4 } });
             }
             // 棚の上面が ±1 の高さで続く所ごとに、鳥が降りる線と地上の種が歩く棚の区画を作成する。潮だまりとその縁・海側の縁・崖は除く
             runsOf(top0 + 1, z.cliffX - 1, function (x) {
@@ -1636,13 +1648,11 @@
             zoneIn(t, z, { id: 'slog-' + b.index, base: ['log'], kind: 'ground', groundOnly: true, cover: true, fit: { type: 'support', x0: slx + 12, x1: z.x1 - 4, y: sltop - 1 } });
             t.flows.push({ x0: z.poolX0 + 2, x1: z.poolX1 - 2, y: b.SL, band: b.index });
             t.flows.push({ x0: z.bankL + 1, x1: z.slopeX0, y: b.SL, band: b.index, riffle: true });
-            zoneIn(t, z, {
-                id: 'stream-pool-' + b.index,
-                base: ['stream'],
-                kind: 'water',
-                fit: { type: 'water', region: { x0: z.slopeX0, x1: z.poolX1 - 1, y0: b.SL + 1, y1: b.SL + z.D + 2 }, prefer: 'bottom', rows: 3 },
-            });
+            var poolReg = { x0: z.slopeX0, x1: z.poolX1 - 1, y0: b.SL + 1, y1: b.SL + z.D + 2 };
+            zoneIn(t, z, { id: 'stream-pool-' + b.index, base: ['stream'], kind: 'water', bed: bedOf(b, poolReg, 0), fit: { type: 'water', region: poolReg, prefer: 'bottom', rows: 3 } });
             zoneIn(t, z, { id: 'stream-air-' + b.index, base: ['stream'], kind: 'air', x: z.x0 + 2, y: b.G - 54, w: z.x1 - z.x0 - 4, h: 40 });
+            // 淵の泥の中で越冬するカメの空洞
+            carveRests(t, b, z, [{ name: 'mud', x0: z.poolX0, x1: z.poolX1 - 1, ceil: b.SL + z.D + 2 }]);
         },
         forest: function (t, b, z) {
             var g = t.grid;
@@ -1666,8 +1676,7 @@
         },
     };
 
-    // FEAT.meadow と FEAT.forest の手順。field_plan.js は t.zones の順に区画を回して乱数を引くので、描く順と区画を追加する順を変えない。
-    // 休む生き物の空洞の区画と空の区画 sky は、finish が地物の区画の後に追加する
+    // FEAT.meadow と FEAT.forest の手順。休む生き物の空洞の区画と空の区画 sky は、finish が地物の区画の後に追加する
 
     // 草地で低木・灯火採集の幕・網・花の株を配置する位置と、地面の区画が占める範囲を決定する。ここでは描かない
     function meadowLayout(t, b, z) {
@@ -1736,7 +1745,7 @@
         for (var sx2 = bx + Math.round(bw * 0.1); !noShrub && sx2 < bx + Math.round(bw * 0.9); sx2++) {
             spts.push([sx2, Math.min(crest(sx2 - 1), crest(sx2), crest(sx2 + 1)) - 1]);
         }
-        if (!noShrub && spts.length >= 8) zoneIn(t, z, { id: 'shrub-' + b.index, base: ['shrub'], kind: 'path', points: spts, up: 'left', view: 'side' });
+        if (!noShrub && spts.length >= 8) zoneIn(t, z, { id: 'shrub-' + b.index, base: ['shrub'], kind: 'path', points: spts, up: 'left', view: 'side', hold: ends(spts), run: ROOM.run });
         if (herb) {
             // 止まった種が浮かないように、3 列でいちばん高い画素の上を点にする
             var herbAt = function (x) {
@@ -1745,7 +1754,7 @@
             };
             var hp = [];
             for (var hx = herb.x + 2; hx < herb.x + herb.w - 2; hx++) hp.push([hx, Math.min(herbAt(hx - 1), herbAt(hx), herbAt(hx + 1)) - 1]);
-            zoneIn(t, z, { id: 'herb-' + b.index, base: ['shrub'], kind: 'path', points: hp, up: 'left', view: 'side', restAt: 0.5 });
+            zoneIn(t, z, { id: 'herb-' + b.index, base: ['shrub'], kind: 'path', points: hp, up: 'left', view: 'side', restAt: 0.5, hold: ends(hp) });
         }
     }
     // 草の束と草地の花を描き、止まり場の候補 [x, y] を返す
@@ -2006,7 +2015,8 @@
             // 体を囲む余白は左右 1、上 1〜2 ドット。床は土の 1 行
             var bw = r.ext.L + r.ext.R + 1 + 2;
             var bh = r.ext.U + r.ext.D + 1 + 3;
-            if (s.x1 - s.x0 + 1 < bw) continue;
+            // 段の下の枠線に掛かる所には掘らない
+            if (s.x1 - s.x0 + 1 < bw || s.ceil + bh > s.end) continue;
             // 1 つ目は所の真ん中、2 つ目からは空いている側
             var x0 = Math.round((s.x0 + s.x1 + 1) / 2 - bw / 2);
             var clashAt = function (xx) {
@@ -2051,10 +2061,13 @@
     }
     // 空洞を掘れる場所 sites を記録する。掘るのは finish の digRests
     function carveRests(t, b, z, sites) {
+        sites.forEach(function (s) {
+            s.end = b.bottom;
+        });
         t.restSites.push({ band: b.index, sites: sites });
         t.digs.push({ b: b, z: z, sites: sites });
     }
-    // 空洞を掘る。t.scene.rests は field_plan.js が渡す [{i, sites, ext}] で、sites は log・stone・root・litter の名前。
+    // 空洞を掘る。t.scene.rests は field_plan.js が渡す [{i, sites, ext}] で、sites は隠れ場所の名前。
     // 配置できた住人ごとに 1 点の区画を作成し、住人はそこから移動しない。ぶつからなければ 1 つの所に 2 つ以上掘ってよい。
     // 住人のいない石と倒木の下は細いすき間のみ
     function digRests(t, b, z, sites) {
@@ -2370,9 +2383,10 @@
             var len = br[2];
             var px = [];
             var pts = [];
+            var slope = i === 2 ? 0.12 : 0.22;
             for (var k = 0; k < len; k++) {
                 var xx = sx + dir * k;
-                var yy = br[1] - Math.round(k * (i === 2 ? 0.12 : 0.22));
+                var yy = br[1] - Math.round(k * slope);
                 if (xx < sec.x0 - 40 || xx >= t.W) break;
                 var th = k < len * 0.5 ? 3 : 2;
                 for (var j = 0; j < th; j++) px.push([xx, yy + j, j === 0 ? 'bark_1' : j === th - 1 ? 'bark_3' : 'bark_2']);
@@ -2383,7 +2397,8 @@
             px.forEach(function (p) {
                 g.set(p[0], p[1], p[2]);
             });
-            if (pts.length > 10) branches.push({ pts: dir < 0 ? pts.slice().reverse() : pts, i: i, px: px });
+            // 足は、幹の付け根から線の端までに乗る。傾き tilt は、x が 1 増えるときの y の変化
+            if (pts.length > 10) branches.push({ pts: dir < 0 ? pts.slice().reverse() : pts, i: i, px: px, hold: ends([[sx, 0], pts[pts.length - 1]]), tilt: -dir * slope });
         });
         // 樹冠
         var cx = x0 + tw / 2;
@@ -2400,16 +2415,18 @@
             }
         }
         // 幹の両縁・幹の正面・枝の上に区画を作成し、昼は樹冠より下の空中にも作成する。幹の正面には背面から描いたガが止まり、夜は幕が
-        // ないときのみ作成する。登る生き物は at で線の上の方に配置し、根元の林床にいる生き物と重ならないようにする
+        // ないときのみ作成する。登る生き物は at で線の上の方に配置し、根元の林床にいる生き物と重ならないようにする。rows は、足の中央を
+        // 樹冠より下、体の全体を根元の土より上にする
         var trunkTop = crownBottom + 8;
         var trunkLen = base - 8 - trunkTop;
+        var rows = [crownBottom, b.G - 1];
         if (trunkLen > 18) {
-            if (opts.leftEdge) zoneIn(t, sec, { id: id + '-trunk-l', base: ['trunk'], kind: 'path', x: x0 - 1, y: trunkTop, w: 1, h: trunkLen, side: 'right', view: 'side', at: 0.75 });
-            zoneIn(t, sec, { id: id + '-trunk-r', base: ['trunk'], kind: 'path', x: x0 + tw, y: trunkTop, w: 1, h: trunkLen, side: 'left', view: 'side', at: 0.75 });
-            if (!t.night || !t.trapDrawn) zoneIn(t, sec, { id: id + '-trunk-f', role: 'trunk-front', base: ['trunk'], kind: 'path', x: x0 + Math.floor(tw / 2), y: trunkTop + 4, w: 1, h: trunkLen - 8, view: 'top', at: 0.6 });
+            if (opts.leftEdge) zoneIn(t, sec, { id: id + '-trunk-l', base: ['trunk'], kind: 'path', x: x0 - 1, y: trunkTop, w: 1, h: trunkLen, side: 'right', view: 'side', at: 0.75, rows: rows, run: ROOM.run });
+            zoneIn(t, sec, { id: id + '-trunk-r', base: ['trunk'], kind: 'path', x: x0 + tw, y: trunkTop, w: 1, h: trunkLen, side: 'left', view: 'side', at: 0.75, rows: rows, run: ROOM.run });
+            if (!t.night || !t.trapDrawn) zoneIn(t, sec, { id: id + '-trunk-f', role: 'trunk-front', base: ['trunk'], kind: 'path', x: x0 + Math.floor(tw / 2), y: trunkTop + 4, w: 1, h: trunkLen - 8, view: 'top', at: 0.6, rows: rows, run: ROOM.run });
         }
         branches.forEach(function (br) {
-            zoneIn(t, sec, { id: id + '-branch-' + br.i, base: ['canopy'], kind: 'path', points: br.pts, up: 'left', view: 'side' });
+            zoneIn(t, sec, { id: id + '-branch-' + br.i, base: ['canopy'], kind: 'path', points: br.pts, up: 'left', view: 'side', hold: br.hold, tilt: br.tilt });
         });
         if (!small && !t.night) zoneIn(t, sec, { id: id + '-canopy-air', base: ['canopy'], kind: 'air', x: Math.round(cx - crownW / 2), y: crownBottom + 2, w: crownW, h: 28 });
         return {

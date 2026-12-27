@@ -13,11 +13,11 @@
   "conditions": {
     "season": {"3": 2, "4": 2, "5": 2, "10": 0.5},
     "time": {
-      "late_night": {"w": 0.3, "mode": "rest", "habitats": ["canopy"], "anim": "burrow"},
-      "predawn": {"w": 0.3, "mode": "rest", "habitats": ["canopy"], "anim": "burrow"},
+      "late_night": {"w": 0.3, "mode": "rest", "habitats": ["canopy"]},
+      "predawn": {"w": 0.3, "mode": "rest", "habitats": ["canopy"]},
       "midday": 2,
-      "dusk": {"w": 0.3, "mode": "rest", "habitats": ["canopy"], "anim": "burrow"},
-      "night": {"w": 0.3, "mode": "rest", "habitats": ["canopy"], "anim": "burrow"}
+      "dusk": {"w": 0.3, "mode": "rest", "habitats": ["canopy"]},
+      "night": {"w": 0.3, "mode": "rest", "habitats": ["canopy"]}
     },
     "weather": {"clear": 2},
     "temp": {"freezing": 1, "cold": 1}

@@ -86,7 +86,7 @@
         "DDDDDDDDDDDDDDDDDDDDDDDDDDCCCCC.....CCCCHHHHHHCCCHH..."
       ]
     ]},
-    "climb_idle": {"fps": 1, "frames": [
+    "sleep": {"fps": 1, "frames": [
       [
         "......................................................",
         "......................................................",

@@ -402,11 +402,13 @@ function stagesIn(env, fn) {
     return made;
 }
 // 段の中身 S にいる生き物ごとに、最後に描いた体を返す。d は渡した生き物のデータ、x・y は接地点、m は不透明な画素の面（m・w・h）、
-// x0・y0 は面の左上（世界のドット）。flying は飛ぶ種が止まらずに空中にいるか、away は画面の外にいるか、faded は消えている途中か
+// x0・y0 は面の左上（世界のドット）。flying は飛ぶ種が止まらずに空中にいるか、away は画面の外にいるか、faded は消えている途中か。
+// motion は tempo を反映した motion、zone は区画の id、u は背の向き、anim と frame は描いた絵の名前と枚の番号。
+// eased は、振り向いた後に体の中心を保つためにずらして描いているか
 function bodies(env, S) {
     return S.actors.map((a) => {
             const at = drawnAt(env, S, a);
-            return { key: a.d.key, d: a.d, flyer: !!a.motion.fly, flying: !!a.motion.fly && !a.perched, away: !!a.away, faded: !!a.faded, x: a.x, y: a.y, m: at.m, x0: at.x0, y0: at.y0 };
+            return { key: a.d.key, d: a.d, motion: a.motion, flyer: !!a.motion.fly, flying: !!a.motion.fly && !a.perched, away: !!a.away, faded: !!a.faded, x: a.x, y: a.y, m: at.m, x0: at.x0, y0: at.y0, zone: a.zone ? a.zone.id : '', u: a.u, anim: a.dAnim || a.anim, frame: a.dFrame || 0, eased: !!a.ease };
         });
 }
 // 跳ぶ種が蹴ってから着地するまでの間か。跳び越えるのはよいので、重なりの検査は、この間に描く枚を数えない。着地した後の枚は数える

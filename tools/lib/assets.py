@@ -35,7 +35,7 @@ HABITATS = (
 )
 ACTIVITIES = ('day', 'night', 'both')
 # 描いた向き。right と left は横から見た頭の向きで、fauna.js が左右反転と 90° の回転をする。up と down は背面から見た
-# 頭の向きで、回さない
+# 頭の向きで、縦の線を歩く種のみ 180° 回す
 FACINGS = ('right', 'left', 'up', 'down')
 # motion ごとに必須のアニメーションと最低のコマ数
 MOTIONS: dict[str, dict[str, int]] = {
@@ -56,7 +56,7 @@ MOTIONS: dict[str, dict[str, int]] = {
 _DEFAULT_NEED = {'idle': 2, 'move': 2}
 # 必須のほかに追加してよいアニメーションで、fauna.js が読む名前
 OPTIONAL_ANIMS = frozenset(
-    {'rest', 'hover', 'glide', 'walk', 'hop', 'jump', 'land', 'climb', 'climb_idle', 'burrow', 'swim', 'float'}
+    {'rest', 'sleep', 'hover', 'glide', 'walk', 'hop', 'jump', 'land', 'climb', 'climb_idle', 'burrow', 'swim', 'float'}
 )
 # 行動周期 tempo の値。NO_TEMPO は「なし」
 TEMPOS = ('ambush', 'bottom', 'perch', 'moth', 'percher', 'burrow')
@@ -68,7 +68,7 @@ FIELD_HABITATS = (*HABITATS, *FIELD_EXTRA_HABITATS)
 # 習性 scene の値。light_trap は走光性のあるガ、web は網を張るクモ。どちらも背面を描いた種のみが出現する
 SCENES = ('light_trap', 'web')
 # 反応の効果が hidden のときに休む隠れ場所
-SHELTERS = ('log', 'stone', 'litter', 'root', 'soil')
+SHELTERS = ('log', 'stone', 'litter', 'root', 'soil', 'mud')
 # rest のアニメーションがない種が入る隠れ場所。engine/field_plan.js の SLEEP_SITES_AWAKE と同じ値
 SHELTERS_WITHOUT_REST = ('log', 'stone')
 # 地面・幹・枝に接する motion。anchor を待機の 1 コマ目で絵がある最も下の行に設定する

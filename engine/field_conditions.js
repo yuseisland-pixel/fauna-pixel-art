@@ -8,7 +8,7 @@
  *     moonAge: 14.77, moonSky: { alt: -32.5, az: 351.2, lit: 0.998, limb: -88.1 } }
  *   - season は月を表す数の文字、month は同じ月の数。night は time から求める
  *   - ground・dryness・dev・temp・moon・moonlight がなければ、デフォルト値か、ほかの欄と東京の平年値と clock の時刻から補完する
- *   - moonSky は clock の時刻に VOCAB.moon.place から見た月。alt・az・limb は度、lit は 0〜1 で。
+ *   - moonSky は clock の時刻に VOCAB.moon.place から見た月。alt・az・limb は度、lit は 0〜1。
  *     moon を選択した固定の条件では、その満ち欠けの中央に当たる月にする。moonAge は月齢の日数で、normalize を 2 回通しても月を変えない
  *   - clock は乱数の種にする日本時間の日時で、画面には表示しない
  *

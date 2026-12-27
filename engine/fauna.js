@@ -73,6 +73,7 @@
         move: ['move', 'walk', 'idle'],
         jump: ['jump', 'move', 'idle'],
         rest: ['rest', 'idle'],
+        sleep: ['sleep', 'rest', 'idle'],
         land: ['land', 'idle'],
         hover: ['hover', 'move'],
         glide: ['glide', 'move'],
@@ -81,7 +82,7 @@
         skip: ['hop', 'jump', 'idle'],
     };
     // 止まった姿と飛ぶ姿を描く絵の名前。飛ぶものが見る向きと収まりは、止まる所では止まった姿のみ、空では飛ぶ姿のみで判定する
-    var PERCH_ANIMS = ['idle', 'rest', 'walk', 'hop', 'jump', 'land'];
+    var PERCH_ANIMS = ['idle', 'rest', 'sleep', 'walk', 'hop', 'jump', 'land'];
     var FLY_ANIMS = ['move', 'glide', 'hover'];
 
     // motion ごとの動き。時間は 1/30 秒の刻み、距離はドット。[a, b] は a 以上 b 以下の整数を乱数で選択する。
@@ -90,7 +91,8 @@
     // groups は cast の group ごとに上書きする値で、'*' はほかの group すべて。ほかの項目は motion ごとの注に書く。
     // fly は air の zone を飛び、ほかの zone に止まる。still は移動しない植物・菌。stays は止まり場から移動せず、飛ぶ道が避ける。
     // hopper は跳んで進む。dashes は走って停止する。tires は飛び続けると疲れる。perches は止まる区画のないフィールドには出現しない。
-    // exits は端から外へ泳ぎ出る。longBody が true の motion では体の長い種がぶつかると引き返さずに停止して待つことが多い
+    // exits は端から外へ泳ぎ出る。longBody が true の motion では体の長い種がぶつかると引き返さずに停止して待つことが多い。
+    // belly は足のない体で、枝などの細い足場に乗るときに支える、体の中ほどの割合
     var MOTIONS = {
         // 這う陸貝とナメクジ。move の 1 周を cycle 刻みまで延ばし、数秒に 1 ドット進む。withdraw の割合で殻にこもり、hide 刻み休む。
         // groups で、ヤスデとムカデは脚の波を描いた速さのまま、コウガイビルは一定の速さで進む
@@ -158,7 +160,7 @@
             settle: [3, 5],
             min: 0.4,
             turn: 0.25,
-            // 最後に跳んでから座った時間の合計がこれを超えたら、短く座って、高さの違う生き物との重なりを見ずに跳ぶ。360 刻みは 12 秒
+            // 最後に跳んでから座った時間の合計がこれを超えたら、短く座って跳ぶ。360 刻みは 12 秒
             sitCap: 360,
             // 振り向いた後に座る刻み。1〜3 秒で、振り向いた直後は跳ばない
             turnSit: [30, 90],
@@ -176,9 +178,10 @@
             restChance: 0.5,
             turn: 0.2,
             longBody: true,
+            belly: 0.6,
         },
         // ひらひら飛ぶチョウ・ガ・ホタル。wave の振れ幅と period の周期で上下に揺れながら、reach ドット以内を飛び回り、
-        // shrub の花に止まって翅を開閉する
+        // shrub の花に止まって翅を開閉する。飛ぶ姿が背面の種は、bend ドットごとに左右へ weave ドットまで不規則に蛇行する
         flutter: {
             kinds: ['air', 'ground', 'path'],
             fly: 'wave',
@@ -186,6 +189,8 @@
             stride: 1,
             wave: [2, 3],
             period: [16, 26],
+            weave: [4, 7],
+            bend: [7, 14],
             reach: [24, 80],
             legs: [1, 3],
             rest: [90, 300],
@@ -615,6 +620,55 @@
         for (var i = 0; i < list.length; i++) if (set[list[i]]) return list[i];
         return set[want] ? want : Object.keys(set)[0];
     }
+    // 幹などの縦の線で、横から描いた絵の代わりに climb の絵を使用するか。u は背の向きで、飛ぶ種には使用しない
+    function climbsOn(sp, M, u) {
+        return !!sp.sets.main.climb && !M.fly && !!u && u[1] === 0 && u[0] !== 0;
+    }
+    // 名前 want で実際に描く絵の名前。背の向き u が縦の線なら、移動は climb、待機は climb_idle にし、climb の絵がなければ横から描いた姿にする。
+    // どれも 90° 回して描くので、climb と climb_idle も横から描いた絵と同じ向きとサイズで描く。
+    // 背の高い殻の陸貝は、横から描いた姿を回すと殻が幹から水平に突き出るので、climb の絵を用意する
+    function drawnName(sp, d, M, u, want) {
+        // 待機する間の絵は生き物の pose で、field_plan.js が条件の効果で活動するときの絵の名前を渡す。
+        // 飛ぶ種の hover は motionOf で空中に静止する絵
+        if (want === 'idle' && d.pose && hasAnim(sp, d.pose) && !(M.fly && d.pose === 'hover')) return d.pose;
+        if ((want === 'idle' || want === 'move') && climbsOn(sp, M, u)) return want === 'idle' && hasAnim(sp, 'climb_idle') ? 'climb_idle' : 'climb';
+        return resolveAnim(sp, want);
+    }
+    // 休む種が使用する絵の名前。生き物の rest が絵の名前ならその絵、なければ sleep・rest・待機の順にある絵。休まない種は待機の絵。
+    // 活動する種が短く休む間の絵は rest で、sleep は使用しない
+    function restName(sp, d) {
+        if (!d.rest) return 'idle';
+        return typeof d.rest === 'string' && hasAnim(sp, d.rest) ? d.rest : resolveAnim(sp, 'sleep');
+    }
+    // 区画 zone で背の向きが u のときに、生き物 d に描きうる絵の名前。plan と restSegs が使用する絵を drawnName で引く。
+    // 飛ぶ種は、空では飛ぶ姿、ほかでは止まった姿
+    function shownAnims(sp, d, M, zone, u) {
+        var main = sp.sets.main;
+        var names;
+        if (M.fly && zone.kind === 'air') {
+            names = FLY_ANIMS.filter(function (n) {
+                return !!main[n];
+            });
+            return names.length ? names : Object.keys(main);
+        }
+        // 風に揺れる植物と菌は、休む種でも move を描く
+        if (d.rest && !M.still) names = [restName(sp, d)];
+        else {
+            names = ['idle', M.fly ? 'stroll' : 'move', restName(sp, d)];
+            if (M.fly) names.push('skip');
+            if (hasAnim(sp, 'rest') && zone.kind !== 'water') names.push('rest');
+            if (hasAnim(sp, 'burrow') && M.burrow) names.push('burrow');
+            if (M.hopper) names.push('jump');
+            if (M.hopper && hasAnim(sp, 'land')) names.push('land');
+        }
+        return names
+            .map(function (n) {
+                return drawnName(sp, d, M, u, n);
+            })
+            .filter(function (n, i, all) {
+                return all.indexOf(n) === i;
+            });
+    }
     // 跳ぶ姿 want の絵が決定する高さ。絵に dy がなければ 0 で、高さは跳び方の表から引く
     function animHeight(sp, want) {
         var an = sp.sets.main[resolveAnim(sp, want)];
@@ -638,13 +692,21 @@
     function perchLift(sp, z, u) {
         return liftFor(sp, isTop(facingOf(sp, resolveAnim(sp, 'idle'))), z, u);
     }
-    // 生き物か {sp, fly} の見本が、飛ぶものか
-    function isFlyer(a) {
-        return a.motion ? !!a.motion.fly : !!a.fly;
+    // 歩いて移る motion か。飛ぶもの・揺れるもの・止まったまま休むもの・横歩きは除く
+    function walksOn(M) {
+        return !M.fly && !M.still && !M.stays && !M.sideways;
+    }
+    // 蛇行して飛ぶか。ひらひら飛ぶ motion のうち、飛ぶ姿を背面から描いた種
+    function weavesOn(sp, M) {
+        return M.fly === 'wave' && isTop(facingOf(sp, resolveAnim(sp, 'move')));
     }
     // 飛ぶものが止まらずに空中にいるか。perched は地上の生き物でも true なので、飛ぶものかも見る
     function airborne(a) {
         return !!a.motion.fly && !a.perched;
+    }
+    // 飛ぶものが今いる空の区画。空の区画にいなければ airZones[0]
+    function airOf(a) {
+        return a.zone && a.zone.kind === 'air' ? a.zone : a.airZones[0];
     }
     // 区画 z で見る facing の一覧。飛ぶものは空では move・glide・hover の飛ぶ姿、止まる所では止まった姿の向きのみを見る。
     // 飛ぶ姿を背面から描いたチョウも世界の下端にある地面に止まれるようにするため。ほかの生き物は全部の向きを見る
@@ -659,7 +721,7 @@
         });
         return out.length ? out : sp.facings;
     }
-    // 絵の 1 枚目で不透明な画素の左端 x0 と右端 x1 を返す。列は描いた向きで数え、なければ null
+    // 絵の 1 枚目で不透明な画素の左端 x0・右端 x1・上端 y0・下端 y1 を返す。描いた向きの列と行で数え、なければ null
     function extentOf(sp, setName, animName) {
         var key = 'ext|' + setName + '|' + animName;
         if (key in sp.cache) return sp.cache[key];
@@ -670,31 +732,127 @@
             var pxs = an.frames[0];
             var x0 = sp.w;
             var x1 = -1;
+            var y0 = -1;
+            var y1 = -1;
             for (var r = 0; r < sp.h; r++) {
                 for (var c = 0; c < sp.w; c++) {
                     if (!pxs[r * sp.w + c]) continue;
                     if (c < x0) x0 = c;
                     if (c > x1) x1 = c;
+                    if (y0 < 0) y0 = r;
+                    y1 = r;
                 }
             }
-            if (x1 >= 0) out = { x0: x0, x1: x1 };
+            if (x1 >= 0) out = { x0: x0, x1: x1, y0: y0, y1: y1 };
         }
         sp.cache[key] = out;
         return out;
     }
-    // 向き o で、体の中心が接地点からずれる量の 2 倍を、整数のドットで返す。体の中心は、待機の 1 枚目で不透明な画素の左端と右端の中ほど。
-    // Stage.turnTo は振り向くときにこの点を軸にする
-    function centerOff2(sp, o) {
+    // 背の向き u で待機する間の絵の名前。体の中心と振り向く余地は、この絵の 1 枚目で見る
+    function standName(sp, M, u) {
+        return drawnName(sp, {}, M, u, 'idle');
+    }
+    // 絵 name の 1 枚目で体を支える列の両端 {x0, x1}。接地点の行に不透明な画素がある列のうち、不透明な画素の数が体の高さの 3 割以上の列を
+    // 足とし、細い尾と触角を除く。なければ接地点の行の全部の列。belly があれば、体の中ほどのこの割合の列。描いた向きの列で数え、なければ null
+    function feetOf(sp, setName, name, belly) {
+        var key = 'feet|' + setName + '|' + name + '|' + (belly || 0);
+        if (key in sp.cache) return sp.cache[key];
+        var e = extentOf(sp, setName, name);
+        var out = null;
+        if (e && belly) {
+            var cut = ((e.x1 - e.x0 + 1) * (1 - belly)) / 2;
+            out = { x0: Math.round(e.x0 + cut), x1: Math.round(e.x1 - cut) };
+        } else if (e) {
+            var pxs = ((sp.sets[setName] || sp.sets.main)[name] || sp.sets.main[name]).frames[0];
+            var ay = setName === 'opp' ? sp.oay : sp.ay;
+            var tall = Math.max(2, Math.round((ay - e.y0 + 1) * 0.3));
+            var span = function (min) {
+                var s = null;
+                for (var c = e.x0; c <= e.x1; c++) {
+                    if (!pxs[ay * sp.w + c]) continue;
+                    var n = 0;
+                    for (var r = e.y0; r <= ay; r++) if (pxs[r * sp.w + c]) n++;
+                    if (n >= min) s = { x0: s ? s.x0 : c, x1: c };
+                }
+                return s;
+            };
+            out = span(tall) || span(1);
+        }
+        sp.cache[key] = out;
+        return out;
+    }
+    // 細い足場 z.hold の上を歩く種の向き o に、接地点にする足の中央の列 ax・足の両端 feet・線の傾き tilt を加えて返す。
+    // 尾の長い絵でも足が足場に乗り、振り向いても足が離れない。ほかの区画・背面の絵・歩かない種は o のまま
+    function gripOn(sp, d, M, z, u, o) {
+        if (!z || !z.hold || o.top || u[1] !== -1 || !walksOn(M)) return o;
+        var ft = feetOf(sp, o.set, drawnName(sp, d, M, u, restName(sp, d)), M.belly);
+        return ft ? { set: o.set, m: o.m, ok: o.ok, ax: (ft.x0 + ft.x1) >> 1, feet: ft, tilt: z.tilt } : o;
+    }
+    // 向き o で描いた絵 name の、いちばん下の行にある画素。接地点からの行 dy と列 dx の配列。画素がなければ null
+    function soleOf(sp, o, name) {
+        var key = 'sole|' + o.set + '|' + name + '|' + viewKey(o);
+        if (key in sp.cache) return sp.cache[key];
+        var mk = maskOf(sp, o, name);
+        var out = null;
+        for (var r = mk.h - 1; r >= 0 && !out; r--) {
+            for (var c = 0; c < mk.w; c++) {
+                if (!mk.m[r * mk.w + c]) continue;
+                out = out || { dy: r - mk.ay, dx: [] };
+                out.dx.push(c - mk.ax);
+            }
+        }
+        sp.cache[key] = out;
+        return out;
+    }
+    // 底にいる種の足が水底 z.bed の表面に乗るように、接地点 (x, y) の絵を下げるドット数。足は待機か休む絵のいちばん下の行で、
+    // 足のある列の底の行の中央値に合わせる
+    function bedFall(sp, d, M, z, o, x, y) {
+        var sole = M.bottom && z && z.bed ? soleOf(sp, o, drawnName(sp, d, M, [0, -1], restName(sp, d))) : null;
+        if (!sole) return 0;
+        var rows = sole.dx
+            .map(function (dx) {
+                return z.bed.y[x + dx - z.bed.x];
+            })
+            .filter(function (r) {
+                return r != null;
+            })
+            .sort(function (p, q) {
+                return p - q;
+            });
+        return rows.length ? Math.max(0, rows[rows.length >> 1] - 1 - (y + sole.dy)) : 0;
+    }
+    // 向き o で、体の中心が接地点からずれる量の 2 倍を、整数のドットで返す。体の中心は、絵 name の 1 枚目で不透明な画素の左端と右端の中ほどで、
+    // 細い足場の上では足の中央。背面の絵は接地点が体の中心なので 0。Stage.turnTo は振り向くときにこの点を軸にする
+    function centerOff2(sp, o, name) {
         if (o.top) return [0, 0];
-        var e = extentOf(sp, o.set, resolveAnim(sp, 'idle'));
+        var e = o.feet || extentOf(sp, o.set, name);
         if (!e) return [0, 0];
-        var c2 = e.x0 + e.x1 - 2 * (o.set === 'opp' ? sp.oax : sp.ax);
+        var c2 = e.x0 + e.x1 - 2 * (o.feet ? o.ax : o.set === 'opp' ? sp.oax : sp.ax);
         return [o.m[0] * c2, o.m[2] * c2];
     }
-    // 振り向いても体の中心が移動しないように、歩く範囲の端を狭めるドット数。中心と接地点の差の 2 倍で、walkSpan と同じ値
-    function turnMargin(sp) {
-        var e = extentOf(sp, 'main', resolveAnim(sp, 'idle'));
-        return e ? Math.abs(e.x0 + e.x1 - 2 * sp.ax) : 0;
+    // 区画 z で進む向き fwd の線か地面を歩くときに、接地点の範囲の始めと終わりを狭めるドット数 [始め, 終わり] を、頭が fwd を向いた体と
+    // 逆を向いた体の順に返す。横から描いた絵は、振り向いても体の中心が移動しないように狭める。背面の絵は、180° 回した体が、
+    // 回さない体の来る範囲からはみ出さないように、どちらの向きも同じ分狭める
+    function turnTrims(sp, d, M, z, fwd, up) {
+        var idle = standName(sp, M, up);
+        var os = [1, -1].map(function (s) {
+            return gripOn(sp, d, M, z, up, orientation(sp, [fwd[0] * s, fwd[1] * s], up, facingOf(sp, idle), idle, walksOn(M)));
+        });
+        if (os[0].top) {
+            var e = extentOf(sp, 'main', idle);
+            var v2 = e && os[0].m !== os[1].m ? (2 * sp.ay - e.y0 - e.y1) * fwd[1] : 0;
+            var t = [Math.max(0, -v2), Math.max(0, v2)];
+            return [t, t];
+        }
+        var off = os.map(function (o) {
+            var c = o.ok ? centerOff2(sp, o, idle) : [0, 0];
+            return (c[0] * fwd[0] + c[1] * fwd[1]) / 2;
+        });
+        var mx = Math.max(off[0], off[1]);
+        var mn = Math.min(off[0], off[1]);
+        return off.map(function (v) {
+            return [mx - v, v - mn];
+        });
     }
     // 1 回に跳ぶドット数。跳ぶ姿の dx を合計した値で、なければ M.len の下限
     function hopLength(sp, M) {
@@ -725,11 +883,16 @@
     }
 
     var IDENT = [1, 0, 0, 1];
+    var HALF_TURN = [-1, 0, 0, -1];
     // 横から描いた絵を、頭の向き f と背の向き u へ変換する 2×2 の符号付きの置換行列 m を返す。f と u は (±1, 0) か (0, ±1)。
-    // 鏡像になる向きは anims_other の絵を回して使用し、なければ mirror: false の種は ok: false。facing が up か down の絵は回さない
-    function orientation(sp, f, u, facing, animName) {
+    // 鏡像になる向きは anims_other の絵を回して使用し、なければ mirror: false の種は ok: false。
+    // facing が up か down の絵は、walks なら縦の線で頭が進む向きを向くように 180° 回し、ほかは回さない。walks は walksOn の値
+    function orientation(sp, f, u, facing, animName, walks) {
         facing = facing || sp.facing;
-        if (isTop(facing)) return { set: 'main', m: IDENT, ok: true, top: true };
+        if (isTop(facing)) {
+            var back = walks && f[1] === (facing === 'up' ? 1 : -1);
+            return { set: 'main', m: back ? HALF_TURN : IDENT, ok: true, top: true };
+        }
         var s = facing === 'left' ? -1 : 1;
         var m = [f[0] * s, -u[0], f[1] * s, -u[1]];
         if (m[0] * m[3] - m[1] * m[2] > 0) return { set: 'main', m: m, ok: true };
@@ -745,14 +908,37 @@
         var vy = 2 * r + 1 - h;
         return [(m[0] * vx + m[1] * vy + ow - 1) / 2, (m[2] * vx + m[3] * vy + oh - 1) / 2];
     }
-    // 向きを適用した絵のサイズと接地点。余白は含まない
+    // 向きを適用した絵のサイズと接地点。余白は含まない。o.tilt があれば、絵を線の傾きに沿わせるために列ごとに lean 行下へずらす。
+    // rise はそのために増える行の数
     function oriented(sp, o) {
         var swap = o.m[0] === 0;
         var ow = swap ? sp.h : sp.w;
         var oh = swap ? sp.w : sp.h;
         var opp = o.set === 'opp';
-        var p = mapPx(opp ? sp.oax : sp.ax, opp ? sp.oay : sp.ay, sp.w, sp.h, o.m, ow, oh);
-        return { ow: ow, oh: oh, ax: p[0], ay: p[1] };
+        var p = mapPx(o.feet ? o.ax : opp ? sp.oax : sp.ax, opp ? sp.oay : sp.ay, sp.w, sp.h, o.m, ow, oh);
+        var dm = { ow: ow, oh: oh, ax: p[0], ay: p[1], lean: null, rise: 0 };
+        if (o.tilt) {
+            var off = [];
+            for (var x = 0; x < ow; x++) off.push(Math.round(o.tilt * (x - p[0])));
+            var lo = Math.min(off[0], off[ow - 1]);
+            dm.lean = off.map(function (v) {
+                return v - lo;
+            });
+            dm.rise = Math.max(off[0], off[ow - 1]) - lo;
+            dm.oh += dm.rise;
+            dm.ay -= lo;
+        }
+        return dm;
+    }
+    // 描いた向きの画素 (c, r) が、向き o を適用した絵で来る所 [x, y]。dm は oriented の値
+    function pxIn(sp, o, dm, c, r) {
+        var p = mapPx(c, r, sp.w, sp.h, o.m, dm.ow, dm.oh - dm.rise);
+        if (dm.lean) p[1] += dm.lean[p[0]];
+        return p;
+    }
+    // 向き o の絵をキャッシュするときのキー
+    function viewKey(o) {
+        return o.m.join(',') + (o.feet ? '@' + o.ax + '/' + o.tilt : '');
     }
     function animIn(sp, o, name) {
         var set = (o && sp.sets[o.set]) || sp.sets.main;
@@ -760,7 +946,7 @@
     }
     // 向き o でアニメ name の fi 枚目を描いたときの、不透明な画素のマスク。fi がなければ 1 枚目。ほかの生き物の絵に重なるかの判定に使用する
     function maskOf(sp, o, name, fi) {
-        var key = 'mask|' + o.set + '|' + name + '|' + o.m.join(',') + (fi ? '|' + fi : '');
+        var key = 'mask|' + o.set + '|' + name + '|' + viewKey(o) + (fi ? '|' + fi : '');
         var c = sp.cache[key];
         if (c) return c;
         var an = animIn(sp, o, name);
@@ -771,7 +957,7 @@
             for (var r = 0; r < sp.h; r++) {
                 for (var cc = 0; cc < sp.w; cc++) {
                     if (!pxs[r * sp.w + cc]) continue;
-                    var p = mapPx(cc, r, sp.w, sp.h, o.m, dm.ow, dm.oh);
+                    var p = pxIn(sp, o, dm, cc, r);
                     m[p[1] * dm.ow + p[0]] = 1;
                 }
             }
@@ -782,7 +968,7 @@
     }
     // 向き o でアニメ name の fi 枚目を描いたときの、不透明な画素の外接矩形 {x0, y0, x1, y1}。向きを適用した絵の座標で、右と下は含まない。なければ null
     function opaqueBox(sp, o, name, fi) {
-        var key = 'obox|' + o.set + '|' + name + '|' + (fi | 0) + '|' + o.m.join(',');
+        var key = 'obox|' + o.set + '|' + name + '|' + (fi | 0) + '|' + viewKey(o);
         if (key in sp.cache) return sp.cache[key];
         var an = animIn(sp, o, name);
         var out = null;
@@ -796,7 +982,7 @@
             for (var r = 0; r < sp.h; r++) {
                 for (var c = 0; c < sp.w; c++) {
                     if (!pxs[r * sp.w + c]) continue;
-                    var p = mapPx(c, r, sp.w, sp.h, o.m, dm.ow, dm.oh);
+                    var p = pxIn(sp, o, dm, c, r);
                     if (p[0] < x0) x0 = p[0];
                     if (p[0] > x1) x1 = p[0];
                     if (p[1] < y0) y0 = p[1];
@@ -861,7 +1047,7 @@
     Painter.prototype.bitmap = function (sp, o, animName, fi) {
         var night = this.night;
         var tone = night || !this.tone ? '' : this.tone.id;
-        var key = o.set + '|' + animName + '|' + fi + '|' + o.m.join(',') + '|' + (night ? 1 : 0) + '|' + tone + '|' + this.pid;
+        var key = o.set + '|' + animName + '|' + fi + '|' + viewKey(o) + '|' + (night ? 1 : 0) + '|' + tone + '|' + this.pid;
         if (sp.cache[key]) return sp.cache[key];
         var an = animIn(sp, o, animName);
         if (!an || !doc) return null;
@@ -884,7 +1070,7 @@
             for (var c = 0; c < sp.w; c++) {
                 var k = pxs[r * sp.w + c];
                 if (!k || !rgbs[k]) continue;
-                var p = mapPx(c, r, sp.w, sp.h, o.m, dims.ow, dims.oh);
+                var p = pxIn(sp, o, dims, c, r);
                 var i = (p[1] + PAD) * bw + p[0] + PAD;
                 d[i * 4] = rgbs[k][0];
                 d[i * 4 + 1] = rgbs[k][1];
@@ -903,7 +1089,7 @@
     var SIDE_UP = { below: [0, -1], above: [0, 1], left: [1, 0], right: [-1, 0] };
 
     // 向きの軸が前後と違う BEND_MIN 点未満の短い区間をその前の長い区間の向きに合わせる。
-    // 点ごとの向きのままだと、低木の頂にある段差などを通る数刻みの間に体が 90° 回ってちらつく
+    // 点ごとの向きのままだと、段差を通る数刻みの間に体が 90° 回ってちらつく
     function flattenBends(fwd, pts) {
         var n = fwd.length;
         if (!n) return;
@@ -928,20 +1114,26 @@
         });
     }
     // 線 path を座標が整数である点の配列にする。
-    // fwd は前後 4 点で見た各点の主な進む向きで、短い段差の向きは前の長い区間に合わせる。up は背の向き
-    function buildLine(pts, upSide) {
+    // fwd は前後 4 点で見た各点の主な進む向きで、短い段差の向きは前の長い区間に合わせる。up は背の向き。
+    // step が 1 の点は、隣の列にある点との段差をつなぐために加えた点。下に足場がないので、横を向く体を配置する所と道の終わりにしない。
+    // level なら、段差が続く所でも縦の線にせず、全部の点を横に進む向きにする
+    function buildLine(pts, upSide, level) {
         var out = [];
+        var step = [];
         for (var i = 0; i < pts.length; i++) {
             var p = [Math.round(pts[i][0]), Math.round(pts[i][1])];
             if (!out.length) {
                 out.push([p[0], p[1]]);
+                step.push(0);
                 continue;
             }
             var last = out[out.length - 1];
+            var beside = Math.abs(p[0] - last[0]) === 1;
             line(last[0], last[1], p[0], p[1], 1)
                 .slice(1)
-                .forEach(function (q) {
+                .forEach(function (q, j, added) {
                     out.push([q[0], q[1]]);
+                    step.push(beside && j < added.length - 1 ? 1 : 0);
                 });
         }
         var n = out.length;
@@ -954,13 +1146,35 @@
             var dy = b[1] - a[1];
             fwd.push(Math.abs(dx) >= Math.abs(dy) ? [dx >= 0 ? 1 : -1, 0] : [0, dy > 0 ? 1 : -1]);
         }
-        flattenBends(fwd, out);
+        if (level) {
+            fwd = fwd.map(function () {
+                return [out[n - 1][0] >= out[0][0] ? 1 : -1, 0];
+            });
+        } else {
+            flattenBends(fwd, out);
+        }
         for (var u = 0; u < n; u++) {
             var f = fwd[u];
             // 画面の y は下向きなので、進む向きの左は (fy, -fx)、右は (-fy, fx)
             up.push(upSide === 'right' ? [-f[1], f[0]] : [f[1], -f[0]]);
+            // 縦に進む所では、加えた点も足場の面にある
+            if (f[0] === 0) step[u] = 0;
         }
-        return { pts: out, fwd: fwd, up: up };
+        return { pts: out, fwd: fwd, up: up, step: step };
+    }
+    // lo〜hi の整数のうち、ok が真で k にいちばん近いもの。なければ k
+    function nearest(k, lo, hi, ok) {
+        for (var n = 0; k - n >= lo || k + n <= hi; n++) {
+            if (k + n >= lo && k + n <= hi && ok(k + n)) return k + n;
+            if (k - n >= lo && k - n <= hi && ok(k - n)) return k - n;
+        }
+        return k;
+    }
+    // 線 ln の点 lo〜hi のうち、段差の途中でなく k にいちばん近い点。なければ k
+    function offStep(ln, k, lo, hi) {
+        return nearest(k, lo, hi, function (i) {
+            return !ln.step[i];
+        });
     }
 
     function normZones(list) {
@@ -1000,6 +1214,12 @@
                 // 飛ぶものは、ほかの生き物の body の上を低く横切らない。hard は移動しない体の区画で、飛ぶ道はその body を回り込む
                 body: z.body && z.body.w > 0 && z.body.h > 0 ? [Math.round(z.body.x || 0), Math.round(z.body.y || 0), Math.round(z.body.x || 0) + Math.round(z.body.w), Math.round(z.body.y || 0) + Math.round(z.body.h)] : null,
                 hard: !!z.hard,
+                // 枝や低木などの細い足場で、足を乗せてよい x の範囲 [左端, 右端]。tilt は足場の傾きで、x が 1 増えるときの y の変化。
+                // 歩く種は、足の中央を接地点にして、絵を傾きに沿わせる。gripOn を見る
+                hold: Array.isArray(z.hold) ? [Math.round(z.hold[0]), Math.round(z.hold[1])] : null,
+                tilt: Number(z.tilt) || 0,
+                // 水底の表面 {x, y}。y は、列 x から右へ 1 列ごとの行の配列。底にいる種を bedFall が下げる
+                bed: z.bed && Array.isArray(z.bed.y) ? z.bed : null,
                 line: null,
                 fits: {},
             };
@@ -1036,7 +1256,8 @@
     function zoneLine(z, zone) {
         var ln;
         if (Array.isArray(z.points) && z.points.length >= 1) {
-            ln = buildLine(z.points, z.up === 'right' ? 'right' : 'left');
+            // 枝や低木などの細い足場では、上に立つ
+            ln = buildLine(z.points, z.up === 'right' ? 'right' : 'left', !!zone.hold);
             ln.lanes = 1;
             ln.lane = [0, 0];
         } else {
@@ -1051,6 +1272,8 @@
                     ],
                     'left',
                 );
+                // 1 点の線からは進む向きが決まらないので、上とする
+                if (ln.pts.length === 1) ln.fwd = [[0, -1]];
                 ln.lanes = zone.w;
                 ln.lane = [1, 0];
             } else {
@@ -1378,7 +1601,7 @@
         return this.zones.filter(function (z) {
             if (!habitatOk(z, habitats) || M.kinds.indexOf(z.kind) < 0) return false;
             if (M.fly && z.kind !== 'air' && !z.perch) return false;
-            return self.fits(sp, z, M.fly);
+            return self.span(d, sp, z, M) > 0;
         });
     };
 
@@ -1566,7 +1789,7 @@
         return a;
     };
 
-    // 飛ぶものの、飛ぶ air の区画と止まるほかの区画。air がなければ、止まる所より上の空間を飛ぶ
+    // 飛ぶものの、飛ぶ air の区画と止まるほかの区画。air がなければ、止まる所より上の空間を飛ぶ。蛇行して飛ぶ種には、その左右も加える
     Stage.prototype.flyZones = function (a) {
         var cands = this.zonesFor(a.d);
         a.airZones = cands.filter(function (z) {
@@ -1585,6 +1808,7 @@
                 top = Math.min(top, z.y);
             });
             var y0 = Math.max(0, top - 36);
+            var side = weavesOn(a.sp, a.motion) ? a.motion.weave[1] : 0;
             a.airZones = [
                 {
                     id: '_air:' + a.d.key,
@@ -1592,13 +1816,14 @@
                     habitat: '',
                     habitats: [],
                     kind: 'air',
-                    x: x0,
+                    x: x0 - side,
                     y: y0,
-                    w: Math.max(1, x1 - x0),
+                    w: Math.max(1, x1 - x0) + 2 * side,
                     h: Math.max(8, top - y0 + 2),
                     z: 0,
                     line: null,
                     fits: {},
+                    avoid: this.bodiesFor(a, false),
                 },
             ];
         }
@@ -1611,7 +1836,7 @@
         var W = this.W;
         var H = this.H;
         var lim = { x0: -Infinity, x1: Infinity, y0: -Infinity, y1: Infinity };
-        var fly = isFlyer(a);
+        var fly = !!a.motion.fly;
         // 止まった飛ぶものは持ち上げて描くので、世界に収まるかはその高さで見る
         var perch = fly && z.kind !== 'air';
         facingsFor(sp, fly, z).forEach(function (facing) {
@@ -1665,11 +1890,12 @@
         var sb = (s && u[1] < 0 ? s : 0) + (b && u[1] > 0 ? b : 0);
         return left >= -sl && top >= -st && left + dm.ow <= this.W + sr && top + dm.oh <= this.H + sb;
     };
-    // 線の上で、使用できる向きとアニメごとに見る向きのどれでも絵が世界に収まる点の、いちばん長い連続した範囲。なければ null
+    // 線の上で、使用できる向きとアニメごとに見る向きのどれでも絵が世界に収まる点の、いちばん長い連続した範囲。なければ null。
+    // 両端は、段差の途中でない点にする
     Stage.prototype.pathRange = function (a, z, lane) {
         var sp = a.sp;
         var n = z.line.pts.length;
-        var fly = isFlyer(a);
+        var fly = !!a.motion.fly;
         var perch = fly && z.kind !== 'air';
         var facings = facingsFor(sp, fly, z);
         var best = null;
@@ -1684,7 +1910,7 @@
                 var any = false;
                 for (var fi = 0; fi < facings.length; fi++) {
                     for (var s = -1; s <= 1; s += 2) {
-                        var o = orientation(sp, lineFace(z, i, s).f, up, facings[fi], null);
+                        var o = gripOn(sp, a.d, a.motion, z, up, orientation(sp, lineFace(z, i, s).f, up, facings[fi], null, walksOn(a.motion)));
                         if (!o.ok) continue;
                         any = true;
                         var lf = perch ? liftFor(sp, o.top, z, up) : 0;
@@ -1706,28 +1932,26 @@
                 start = -1;
             }
         }
-        return best;
+        return best && [offStep(z.line, best[0], best[0], best[1]), offStep(z.line, best[1], best[0], best[1])];
     };
-    // この絵がこの区画に収まるか。線なら収まる点があるか、ほかは接地点の範囲が残るかを見て、区画ごとにキャッシュする
-    Stage.prototype.fits = function (sp, z, fly) {
-        return this.span(sp, z, fly) > 0;
-    };
-    // 区画の中で、その絵の接地点が来られる長さ。線は収まる点のいちばん長い連続した範囲にある点の数で、ほかは 1 か 0。区画ごとにキャッシュする
-    Stage.prototype.span = function (sp, z, fly) {
+    // 区画の中で、生き物 d の接地点が来られる長さ。線は収まる点のいちばん長い連続した範囲にある点の数で、ほかは 1 か 0。
+    // 区画ごとにキャッシュする
+    Stage.prototype.span = function (d, sp, z, M) {
         z.fits = z.fits || {};
-        // 絵ごとの番号で保存する。sp.key は絵を最初に読んだときの key で、同じ絵をほかの key で使用する種がいる
-        var key = fly ? sp.uid + '|fly' : sp.uid;
+        // 絵ごとの番号で保存する。sp.key は絵を最初に読んだときの key で、同じ絵をほかの key で使用する種がいる。
+        // 歩く種は細い足場で足の中央を軸にするので、足の位置を決定する絵の名前もキーに含める
+        var key = sp.uid + (M.fly ? '|fly' : walksOn(M) ? '|' + drawnName(sp, d, M, [0, -1], restName(sp, d)) : '|still');
         if (!(key in z.fits)) {
-            var probe = { sp: sp, fly: !!fly };
+            var probe = { sp: sp, motion: M, d: d };
             var r = z.line ? this.pathRange(probe, z, 0) : null;
             z.fits[key] = z.line ? (r ? r[1] - r[0] + 1 : 0) : this.limits(probe, z).ok ? 1 : 0;
         }
         return z.fits[key];
     };
-    // 移動するときの絵 move で、その向きが描けるか
+    // 移動するときの絵 move か、休む種なら休む絵で、その向きが描けるか
     Stage.prototype.canFace = function (a, f, u) {
-        var mv = resolveAnim(a.sp, 'move');
-        return orientation(a.sp, f, u, facingOf(a.sp, mv), mv).ok;
+        var name = resolveAnim(a.sp, a.d.rest && !a.motion.still ? restName(a.sp, a.d) : 'move');
+        return orientation(a.sp, f, u, facingOf(a.sp, name), name).ok;
     };
     Stage.prototype.pathDirs = function (a) {
         var z = a.zone;
@@ -1784,10 +2008,10 @@
             a.dir = dir;
             return true;
         }
-        var idle = resolveAnim(sp, 'idle');
+        var idle = standName(sp, a.motion, nu);
         var fc = facingOf(sp, idle);
-        var c1 = centerOff2(sp, orientation(sp, a.f, a.u, fc, idle));
-        var c2 = centerOff2(sp, orientation(sp, nf, nu, fc, idle));
+        var c1 = centerOff2(sp, gripOn(sp, a.d, a.motion, z, a.u, orientation(sp, a.f, a.u, fc, idle)), idle);
+        var c2 = centerOff2(sp, gripOn(sp, a.d, a.motion, z, nu, orientation(sp, nf, nu, fc, idle)), idle);
         // 背の向きが同じで、同じ面の上で向きを変えるときのみ位置をずらす
         var same = nu[0] === a.u[0] && nu[1] === a.u[1];
         var dx = same ? Math.round((c1[0] - c2[0]) / 2) : 0;
@@ -1800,6 +2024,7 @@
         if (z.line) {
             var fw0 = z.line.fwd[a.i];
             ni = clamp(a.i + dx * fw0[0] + dy * fw0[1], ws[0], ws[1]);
+            if (ni !== a.i) ni = offStep(z.line, ni, ws[0], ws[1]);
             var p = pathPos(z, ni, a.lane);
             nx = p[0];
             ny = p[1];
@@ -1820,8 +2045,20 @@
         this.orient(a);
         return true;
     };
-    // 向き dir で進むときの接地点の範囲。振り向いても体の中心が移動しないように、どちらの向きでも収まる a.lim・a.range を
-    // 体の中心で見て狭める。範囲が残らなければ真ん中の 1 点
+    // 向き dir に振り向いた後の所と姿で fn を呼び、その値を返す。終えたら元の所と姿に戻す。振り向けなければ null
+    Stage.prototype.afterTurn = function (a, dir, fn) {
+        var keep = { x: a.x, y: a.y, i: a.i, f: a.f, u: a.u, dir: a.dir, o: a.o, dm: a.dm, oc: a.oc, turnProbe: false };
+        a.turnProbe = true;
+        try {
+            return this.turnTo(a, dir) ? fn() : null;
+        } finally {
+            Object.keys(keep).forEach(function (k) {
+                a[k] = keep[k];
+            });
+        }
+    };
+    // 向き dir で進むときの接地点の範囲。どちらの向きでも収まる a.lim・a.range を turnTrims の分狭める。範囲が残らなければ真ん中の 1 点。
+    // 線では、両端を段差の途中でない点にする
     Stage.prototype.walkSpan = function (a, dir) {
         var z = a.zone;
         var lo;
@@ -1841,36 +2078,23 @@
             fw = [1, 0];
             up = [0, -1];
         }
-        var sp = a.sp;
-        var idle = resolveAnim(sp, 'idle');
-        var fc = facingOf(sp, idle);
-        var off = {};
-        [1, -1].forEach(function (d) {
-            var o = orientation(sp, [fw[0] * d, fw[1] * d], up, fc, idle);
-            var c = o.ok ? centerOff2(sp, o) : [0, 0];
-            off[d] = (c[0] * fw[0] + c[1] * fw[1]) / 2;
-        });
-        var mx = Math.max(off[1], off[-1]);
-        var mn = Math.min(off[1], off[-1]);
-        var a0 = Math.ceil(lo + mx - off[dir]);
-        var a1 = Math.floor(hi + mn - off[dir]);
-        if (a0 > a1) {
-            var m = Math.round((lo + hi) / 2);
-            return [m, m];
-        }
-        return [a0, a1];
+        var t = turnTrims(a.sp, a.d, a.motion, z, fw, up)[dir > 0 ? 0 : 1];
+        var a0 = Math.ceil(lo + t[0]);
+        var a1 = Math.floor(hi - t[1]);
+        if (a0 > a1) a0 = a1 = Math.round((lo + hi) / 2);
+        return z.line ? [offStep(z.line, a0, a0, a1), offStep(z.line, a1, a0, a1)] : [a0, a1];
     };
     // 今の姿勢とアニメから描く向きを決定する。止まったガは背面、飛ぶガは横のように、アニメごとに見る向きが違う種がある
     Stage.prototype.orient = function (a) {
-        // 毎刻み呼ぶので、姿勢とアニメが前と同じなら計算し直さない
+        // 毎刻み呼ぶので、姿勢とアニメと区画が前と同じなら計算し直さない
         var c = a.oc;
-        if (c && a.o && c[0] === a.f[0] && c[1] === a.f[1] && c[2] === a.u[0] && c[3] === a.u[1] && c[4] === a.anim) return a.o;
-        var o = orientation(a.sp, a.f, a.u, facingOf(a.sp, a.anim), a.anim);
+        if (c && a.o && c[0] === a.f[0] && c[1] === a.f[1] && c[2] === a.u[0] && c[3] === a.u[1] && c[4] === a.anim && c[5] === a.zone) return a.o;
+        var o = gripOn(a.sp, a.d, a.motion, a.zone, a.u, orientation(a.sp, a.f, a.u, facingOf(a.sp, a.anim), a.anim, walksOn(a.motion)));
         if (o.ok || !a.o) {
             a.o = o;
             a.dm = oriented(a.sp, o);
         }
-        a.oc = [a.f[0], a.f[1], a.u[0], a.u[1], a.anim];
+        a.oc = [a.f[0], a.f[1], a.u[0], a.u[1], a.anim, a.zone];
         return a.o;
     };
     // 接地点が (x, y) のときの絵の矩形 [x0, y0, x1, y1]。ドットで、右と下は含まない
@@ -1879,30 +2103,6 @@
         var x0 = x - dm.ax;
         var y0 = y - dm.ay;
         return [x0, y0, x0 + dm.ow, y0 + dm.oh];
-    };
-    // 区画 z の点 (x, y) に配置したときの姿。線なら i 番目の点に配置する。dir を渡すとその向き、なければ今の向き a.dir で見る。
-    // want を渡すとその絵、なければ待機か休む絵で見る。向き o・アニメ name・背の向き u・止まった飛ぶものの持ち上げ lift を返す
-    Stage.prototype.poseAt = function (a, z, x, y, i, dir, want) {
-        var sp = a.sp;
-        var air = a.motion.fly && z.kind === 'air';
-        // 休む種は休む絵のまま移動しないので、その絵で重なりを調べる
-        var name = resolveAnim(sp, want || (air ? 'move' : restAnim(a)));
-        var facing = facingOf(sp, name);
-        var d = dir || a.dir || 1;
-        var f;
-        var u;
-        if (z.line && i != null && i >= 0) {
-            var face = lineFace(z, clamp(i, 0, z.line.pts.length - 1), d);
-            f = face.f;
-            u = face.u;
-            if (!orientation(sp, f, u, facing, name).ok) f = [-f[0], -f[1]];
-        } else {
-            u = [0, -1];
-            f = [d, 0];
-            if (!orientation(sp, f, u, facing, name).ok) f = [-d, 0];
-        }
-        var o = orientation(sp, f, u, facing, name);
-        return { o: o, name: name, u: u, lift: a.motion.fly && !air ? liftFor(sp, o.top, z, u) : 0 };
     };
     // 止まった飛ぶものを、区画の face が示す側へ向ける。face のない区画・縦の線・背面の絵では何もしない
     Stage.prototype.faceZone = function (a) {
@@ -1951,7 +2151,7 @@
             if (!this.facePath(a, dir)) this.facePath(a, -dir);
             // 歩くものは最初に振り向いたときに体が飛ばないように、その向きで歩く範囲 walkSpan の中に配置する
             var rg = a.motion.fly ? a.range : this.walkSpan(a, a.dir);
-            a.i = between(rand, rg);
+            a.i = offStep(z.line, between(rand, rg), rg[0], rg[1]);
             var p = pathPos(z, a.i, a.lane);
             a.x = p[0];
             a.y = p[1];
@@ -2046,8 +2246,8 @@
             }
             return null;
         };
-        // 角の高さは、今いる空の区画で接地点が移動できる範囲にする。空の区画にいなければ airZones[0] を使用する
-        var za = a.zone && a.zone.kind === 'air' ? a.zone : a.airZones[0];
+        // 角の高さは、空の区画で接地点が移動できる範囲にする
+        var za = airOf(a);
         if (!za) return [];
         var lim = this.limits(a, za);
         var dir = x1 >= x0 ? 1 : -1;
@@ -2176,17 +2376,25 @@
             var lm = a.lim || self.limits(a, z);
             return [lm.x0, lm.x1];
         };
+        // 向き d で進む先。線では段差の途中でない点にする。進めるのが 3 ドット未満なら null
+        var goal = function (d) {
+            var s = span(d);
+            var at = z.line ? a.i : a.x;
+            var near = Math.min(3, dist);
+            var end = clamp(at + d * dist, s[0], s[1]);
+            if (z.line) end = d > 0 ? offStep(z.line, end, Math.max(s[0], at + near), s[1]) : offStep(z.line, end, s[0], Math.min(s[1], at - near));
+            return (end - at) * d < near ? null : end;
+        };
+        // 逆の向きは振り向いた後の所で見る。今の所で見ると、歩く範囲が狭いときに端から戻れない
+        var open = function (d) {
+            var end = sideways || d === a.dir ? goal(d) : self.afterTurn(a, d, goal.bind(null, d));
+            return end != null;
+        };
         if (z.line) {
             for (k = 0; k < 2; k++) {
                 var dir = order[k];
-                if (dirs.indexOf(dir) < 0) continue;
-                var sr = span(dir);
-                var ti = clamp(a.i + dir * dist, sr[0], sr[1]);
-                if (Math.abs(ti - a.i) < Math.min(3, dist) || (ti - a.i) * dir < 0) continue;
-                if (!turn(dir)) continue;
-                sr = span(dir);
-                ti = clamp(a.i + dir * dist, sr[0], sr[1]);
-                if (Math.abs(ti - a.i) < Math.min(3, dist) || (ti - a.i) * dir < 0) return null;
+                if (dirs.indexOf(dir) < 0 || !open(dir) || !turn(dir)) continue;
+                var ti = goal(dir);
                 var pts = [];
                 for (var i = a.i; dir > 0 ? i <= ti : i >= ti; i += dir) {
                     var p = pathPos(z, i, a.lane);
@@ -2198,15 +2406,9 @@
         }
         for (k = 0; k < 2; k++) {
             var d2 = order[k];
-            if (dirs.indexOf(d2) < 0) continue;
+            if (dirs.indexOf(d2) < 0 || !open(d2) || !turn(d2)) continue;
             var lim = a.lim || this.limits(a, z);
-            var sx = span(d2);
-            var tx = clamp(a.x + d2 * dist, sx[0], sx[1]);
-            if (Math.abs(tx - a.x) < Math.min(3, dist) || (tx - a.x) * d2 < 0) continue;
-            if (!turn(d2)) continue;
-            sx = span(d2);
-            tx = clamp(a.x + d2 * dist, sx[0], sx[1]);
-            if (Math.abs(tx - a.x) < Math.min(3, dist) || (tx - a.x) * d2 < 0) return null;
+            var tx = goal(d2);
             var ty = clamp(a.y, lim.y0, lim.y1);
             if (lim.y1 > lim.y0 && rand() < 0.35) ty = between(rand, [lim.y0, lim.y1]);
             return this.routeOf(a, line(a.x, a.y, tx, ty, 1), animWant || 'move', g, face);
@@ -2219,63 +2421,50 @@
         return null;
     };
 
-    // 向き dir へ L ドット跳ぶ先 {x, y, i, d}。区画の端で縮み、d は実際の距離
-    Stage.prototype.hopTarget = function (a, dir, L) {
+    // 長さ L の跳躍 P で、1 刻みに横へ進むドット数
+    function hopSpeed(P, L) {
+        var speeds = Array.isArray(P.speed) ? P.speed : [P.speed || 1, P.speed || 1];
+        return Math.max(1, L >= (P.long || 12) ? speeds[1] : speeds[0]);
+    }
+    // 向き dir へ L ドット跳ぶ先 {x, y, i, d}。d は実際の距離で、区画の端で縮む。1 刻みにちょうど v ドット進むように、3 * v 以上なら
+    // v の倍数に切り捨てる。線では min 以上の距離で、段差の途中でない点にする。v の倍数になければ、ほかの距離から選択する
+    Stage.prototype.hopTarget = function (a, dir, L, v, min) {
         var z = a.zone;
         // 跳ぶ先は、着いた所で振り向いても体の中心が移動しない、その向きで歩く範囲 walkSpan の中
         var ws = this.walkSpan(a, dir);
+        var at = z.line ? a.i : a.x;
+        var lo = dir > 0 ? ws[0] - at : at - ws[1];
+        var hi = dir > 0 ? ws[1] - at : at - ws[0];
+        var cut = function (d) {
+            return d >= 3 * v ? d - (d % v) : d;
+        };
+        var d = cut(Math.max(0, clamp(L, lo, hi)));
         if (z.line) {
-            var ti = clamp(a.i + dir * L, ws[0], ws[1]);
-            var p = pathPos(z, ti, a.lane);
-            return { x: p[0], y: p[1], i: ti, d: (ti - a.i) * dir > 0 ? Math.abs(ti - a.i) : 0 };
+            lo = Math.max(lo, min);
+            var foot = function (k) {
+                return !z.line.step[at + dir * k];
+            };
+            d = nearest(d, lo, hi, function (k) {
+                return cut(k) === k && foot(k);
+            });
+            if (!foot(d)) d = nearest(d, lo, hi, foot);
+            var p = pathPos(z, at + dir * d, a.lane);
+            return { x: p[0], y: p[1], i: at + dir * d, d: d };
         }
         var lim = a.lim || this.limits(a, z);
-        var tx = clamp(a.x + dir * L, ws[0], ws[1]);
         var ty = clamp(a.y, lim.y0, lim.y1);
         if (lim.y1 > lim.y0 && this.rand() < 0.4) ty = between(this.rand, [lim.y0, lim.y1]);
-        return { x: tx, y: ty, i: -1, d: (tx - a.x) * dir > 0 ? Math.abs(tx - a.x) : 0 };
+        return { x: at + dir * d, y: ty, i: -1, d: d };
     };
     // 向き dir へ跳べる先。距離 L から min 倍まで縮めて、範囲の中に着地できる所を探し、なければ null
     Stage.prototype.hopRoom = function (a, dir, L, P) {
         if (this.moveDirs(a, false).indexOf(dir) < 0) return null;
-        // 反対の向きは、振り向いた後の所と姿で見る。今の向きの姿のまま見ると、後ろの生き物に尾が届くと判定して振り向けない
-        if (dir !== (a.dir || 1) && !a.turnProbe) {
-            var keep = { x: a.x, y: a.y, i: a.i, f: a.f, u: a.u, dir: a.dir, o: a.o, dm: a.dm, oc: a.oc };
-            a.turnProbe = true;
-            var out = null;
-            try {
-                if (this.turnTo(a, dir)) out = this.hopRoom(a, dir, L, P);
-            } finally {
-                a.turnProbe = false;
-                a.x = keep.x;
-                a.y = keep.y;
-                a.i = keep.i;
-                a.f = keep.f;
-                a.u = keep.u;
-                a.dir = keep.dir;
-                a.o = keep.o;
-                a.dm = keep.dm;
-                a.oc = keep.oc;
-            }
-            return out;
-        }
+        // 反対の向きは、振り向いた後の所と姿で見る
+        if (dir !== (a.dir || 1) && !a.turnProbe) return this.afterTurn(a, dir, this.hopRoom.bind(this, a, dir, L, P));
         var minD = Math.max(2, Math.ceil(L * (P.min == null ? 0.4 : P.min)));
         var step = Math.max(1, Math.round(L / 4));
-        var speeds = Array.isArray(P.speed) ? P.speed : [P.speed || 1, P.speed || 1];
-        var v = Math.max(1, L >= (P.long || 12) ? speeds[1] : speeds[0]);
-        var z = a.zone;
         for (var Lk = L; Lk >= minD; Lk -= step) {
-            var t0 = this.hopTarget(a, dir, Lk);
-            // hopRoute は 1 刻みにちょうど v ドット進むように、距離を v の倍数に切り捨てる。着地点は切り捨てた所で見る
-            if (t0.d >= 3 * v && t0.d % v) {
-                var D = t0.d - (t0.d % v);
-                if (z.line) {
-                    var pp = pathPos(z, a.i + dir * D, a.lane);
-                    t0 = { x: pp[0], y: pp[1], i: a.i + dir * D, d: D };
-                } else {
-                    t0 = { x: a.x + dir * D, y: t0.y, i: -1, d: D };
-                }
-            }
+            var t0 = this.hopTarget(a, dir, Lk, hopSpeed(P, L), minD);
             if (t0.d >= minD) return t0;
         }
         return null;
@@ -2310,15 +2499,23 @@
         for (var k = 0; k < 2; k++) {
             if (dirs.indexOf(order[k]) < 0) continue;
             for (var Lk = L; Lk >= 2; Lk -= Math.max(1, Math.round(L / 4))) {
-                var t0 = this.hopTarget(a, order[k], Lk);
+                var t0 = this.hopTarget(a, order[k], Lk, hopSpeed(P, L), Math.min(2, L));
                 if (t0.d < Math.min(2, L)) continue;
                 return { pick: t0, dir: order[k] };
             }
         }
         return null;
     };
+    // 止まり場か地上にいる a を、接地点 (x, y) に向き o で姿 name の fi 枚目に描いた体が、世界に収まるか
+    Stage.prototype.bodyIn = function (a, o, name, fi, x, y) {
+        var s = spansOf(a.sp, o, name, fi);
+        var h = a.motion.fly ? liftFor(a.sp, o.top, a.zone, a.u) : 0;
+        var left = x + a.u[0] * h - s.ax;
+        var top = y + a.u[1] * h - s.ay;
+        return !s.box || (left + s.box[0] >= 0 && top + s.box[1] >= 0 && left + s.box[2] < this.W && top + s.box[3] < this.H);
+    };
     // 放物線で跳ぶ道。1 刻みに 1 点進む。その場でかがんで蹴り、空中は横に等速で進み、着地の姿で終える。フレームは arcFrame が決定する。
-    // 着地点がほかの生き物に重なるなら、縮めるか逆へ跳ぶ。線の上では線に沿って進む
+    // 線の上では線に沿って進む。体が世界の外に出るなら、収まる高さまで低く跳ぶ
     Stage.prototype.hopRoute = function (a, P, animWant) {
         var rand = this.rand;
         var name = resolveAnim(a.sp, animWant);
@@ -2326,8 +2523,7 @@
         var L = an && an.dx ? sum(an.dx) : between(rand, P.len || [6, 12]);
         var Hh = animHeight(a.sp, animWant);
         if (!(Hh > 0)) Hh = between(rand, P.height || [3, 6]);
-        var speeds = Array.isArray(P.speed) ? P.speed : [P.speed || 1, P.speed || 1];
-        var v = Math.max(1, L >= (P.long || 12) ? speeds[1] : speeds[0]);
+        var v = hopSpeed(P, L);
         var z = a.zone;
         var target = a.motion.hopper ? this.aheadTarget(a, P, L) : this.skipTarget(a, P, L);
         if (!target || target === DEFER) return target;
@@ -2336,24 +2532,8 @@
         if (z.line) this.facePath(a, dir);
         else this.faceArea(a, dir);
         var D = pick.d;
-        var T;
-        if (D >= 3 * v) {
-            // 横は 1 刻みにちょうど v ドット進み、端数を切り捨てた手前の点に降りる
-            T = Math.floor(D / v);
-            if (T * v < D) {
-                D = T * v;
-                if (z.line) {
-                    pick.i = a.i + dir * D;
-                    var pp = pathPos(z, pick.i, a.lane);
-                    pick.x = pp[0];
-                    pick.y = pp[1];
-                } else {
-                    pick.x = a.x + dir * D;
-                }
-            }
-        } else {
-            T = Math.max(3, Math.round(D / v));
-        }
+        // 横は 1 刻みに v ドット進む
+        var T = D >= 3 * v ? Math.ceil(D / v) : Math.max(3, Math.round(D / v));
         // 短い距離を跳ねるときに高く跳び上がらないように、高さは跳ぶ距離に合わせて低くする
         var H = Math.max(1, Math.min(Math.round((Hh * Math.min(D, L)) / Math.max(1, L)), Math.floor(D / 2) + 1));
         var C = between(rand, P.crouch || [2, 4]);
@@ -2363,22 +2543,34 @@
         var c;
         for (c = 0; c < C + 2; c++) pts.push(start);
         var up = z.line ? z.line.up[a.i] : [0, -1];
-        for (var t = 1; t <= T; t++) {
-            var lift = Math.round(4 * H * (t / T) * (1 - t / T));
-            var p;
-            if (z.line) {
-                var ii = Math.round(a.i + ((pick.i - a.i) * t) / T);
-                var q = pathPos(z, ii, a.lane);
-                p = [q[0] + up[0] * lift, q[1] + up[1] * lift, ii];
-            } else {
-                p = [Math.round(a.x + ((pick.x - a.x) * t) / T), Math.round(a.y + ((pick.y - a.y) * t) / T) - lift, -1];
+        // 高さ h で跳ぶ間の点
+        var arcOf = function (h) {
+            var out = [];
+            for (var t = 1; t <= T; t++) {
+                var lift = Math.round(4 * h * (t / T) * (1 - t / T));
+                if (z.line) {
+                    var ii = Math.round(a.i + ((pick.i - a.i) * t) / T);
+                    var q = pathPos(z, ii, a.lane);
+                    out.push([q[0] + up[0] * lift, q[1] + up[1] * lift, ii]);
+                } else {
+                    out.push([Math.round(a.x + ((pick.x - a.x) * t) / T), Math.round(a.y + ((pick.y - a.y) * t) / T) - lift, -1]);
+                }
             }
-            p[1] = Math.max(p[1], 0);
-            pts.push(p);
-        }
+            return out;
+        };
+        var self = this;
+        var way = { c: C, t: T, k: K };
+        var o = gripOn(a.sp, a.d, a.motion, z, a.u, orientation(a.sp, a.f, a.u, facingOf(a.sp, name), name, walksOn(a.motion)));
+        var n = animIn(a.sp, o, name).frames.length;
+        var inside = function (p, j) {
+            return self.bodyIn(a, o, name, arcFrame(way, pts.length + j, n), p[0], p[1]);
+        };
+        var arc = arcOf(H);
+        while (H > 0 && !arc.every(inside)) arc = arcOf(--H);
+        pts = pts.concat(arc);
         var end = pts[pts.length - 1];
         for (c = 0; c < K; c++) pts.push(end);
-        return { pts: pts, mode: 'arc', anim: animWant, face: 'travel', arc: { c: C, t: T, k: K } };
+        return { pts: pts, mode: 'arc', anim: animWant, face: 'travel', arc: way };
     };
 
     // 空の区画で飛ぶ先の点。今の所から近すぎない点を選択し、motion に reach があれば reach ドット以内から選択する。
@@ -2402,20 +2594,23 @@
             var lim0 = this.limits(a, cur);
             var r = between(this.rand, M.reach);
             var near = null;
+            var parts = weavesOn(a.sp, M) ? this.airParts(a, cur, r) : null;
             for (var m = 0; m < 6; m++) {
-                var nx = clamp(a.x + between(this.rand, [-r, r]), lim0.x0, lim0.x1);
-                var ny = clamp(a.y + between(this.rand, [-Math.ceil(r / 2), Math.ceil(r / 2)]), lim0.y0, lim0.y1);
+                var part = parts ? pickWeighted(this.rand, parts, partArea, parts[0]) : null;
+                var zn = part ? part.zone : cur;
+                var nx = part ? between(this.rand, [part.x0, part.x1]) : clamp(a.x + between(this.rand, [-r, r]), lim0.x0, lim0.x1);
+                var ny = part ? between(this.rand, [part.y0, part.y1]) : clamp(a.y + between(this.rand, [-Math.ceil(r / 2), Math.ceil(r / 2)]), lim0.y0, lim0.y1);
                 var nd = Math.abs(nx - a.x) + Math.abs(ny - a.y);
-                var nb = this.airBad(a, cur, nx, ny);
+                var nb = this.airBad(a, zn, nx, ny);
                 var ns = Math.min(nd, r) - (nb ? BAD_PENALTY : 0);
-                if (!near || ns > near.sc) near = { zone: cur, x: nx, y: ny, dd: nd, sc: ns, bad: nb };
+                if (!near || ns > near.sc) near = { zone: zn, x: nx, y: ny, dd: nd, sc: ns, bad: nb };
                 if (!nb && nd >= Math.max(3, r / 2)) break;
             }
-            // reach の上限が FLY_MIN 以下の種は、reach 以内の点がどれも avoid に掛かるなら、区画の中ほどにある点からも選択する。
+            // 蛇行して飛ぶ種と、reach の上限が FLY_MIN 以下の種は、reach 以内の点がどれも avoid に掛かるなら、区画の中ほどにある点からも選択する。
             // 飛び立った所の横にほかの生き物の範囲があると、reach 以内で移るのみでは離れられないため。
             // 近すぎる点は選択しない。狭い空で 1〜4 ドットを行き来し続けないように
             var rmax = Array.isArray(M.reach) ? Math.max(M.reach[0], M.reach[1]) : M.reach;
-            for (var m2 = 0; m2 < 6 && near.bad && rmax <= FLY_MIN; m2++) {
+            for (var m2 = 0; m2 < 6 && near.bad && (parts || rmax <= FLY_MIN); m2++) {
                 var c2 = this.airCand(a, cur, lim0);
                 var d2 = Math.abs(c2.x - a.x) + Math.abs(c2.y - a.y);
                 if (c2.bad || d2 < Math.max(3, r / 2)) continue;
@@ -2442,6 +2637,26 @@
         }
         return best;
     };
+    // 蛇行して飛ぶ a が、今の所から横に r ドット、縦にその半分までで届く範囲を、使用する空の区画ごとに返す。範囲の縁に沿って飛ぶと
+    // 片側にしかずれないので、airPoint は縁に寄せずに範囲の中から選択する。どの区画にも届かなければ、いちばん近い区画 cur の全体
+    Stage.prototype.airParts = function (a, cur, r) {
+        var self = this;
+        var h = Math.ceil(r / 2);
+        var out = a.airZones
+            .map(function (z) {
+                var l = self.limits(a, z);
+                return { zone: z, x0: Math.max(l.x0, a.x - r), x1: Math.min(l.x1, a.x + r), y0: Math.max(l.y0, a.y - h), y1: Math.min(l.y1, a.y + h) };
+            })
+            .filter(function (q) {
+                return q.x1 >= q.x0 && q.y1 >= q.y0;
+            });
+        if (out.length) return out;
+        var lim = this.limits(a, cur);
+        return [{ zone: cur, x0: lim.x0, x1: lim.x1, y0: lim.y0, y1: lim.y1 }];
+    };
+    function partArea(q) {
+        return (q.x1 - q.x0 + 1) * (q.y1 - q.y0 + 1);
+    }
     // 止まる先の点。motion の prefer を重みにして区画を選択し、tries か所まで候補を引く。minDist より近い点は選択せず、
     // motion の home があれば飛び立った所の近くを先に探す。見つからなければ null で、止まらずに飛び続ける
     Stage.prototype.restPoint = function (a, tries, minDist, noHome) {
@@ -2468,6 +2683,7 @@
                 var range = this.pathRange(a, z, lane) || this.pathRange(a, z, 0);
                 if (!range) continue;
                 var i = home ? clamp(home.i + between(rand, [-M.home, M.home]), range[0], range[1]) : between(rand, range);
+                i = offStep(z.line, i, range[0], range[1]);
                 var p = pathPos(z, i, lane);
                 t = { zone: z, x: p[0], y: p[1], i: i, lane: lane, range: range };
             } else {
@@ -2520,14 +2736,24 @@
         var g = this.gait(a, M);
         var sp = a.sp;
         var via = free ? [] : this.detour(a, a.x, a.y, tx, ty, !!(opt && opt.high));
-        var pts = M.fly === 'wave' ? this.wavePath(a, tx, ty, via) : M.fly === 'arc' ? this.arcPath(a, tx, ty, via) : polyPath(a.x, a.y, via, tx, ty);
+        var top = isTop(facingOf(sp, resolveAnim(sp, 'move')));
+        var weave = weavesOn(sp, M);
         // 止まった姿で描く歩。背面の飛ぶ姿で、止まった姿が横向きの種のみ
-        var perchEnds = ends && isTop(facingOf(sp, resolveAnim(sp, 'move'))) && !isTop(facingOf(sp, resolveAnim(sp, 'idle'))) ? ends : null;
+        var perchEnds = ends && top && !isTop(facingOf(sp, resolveAnim(sp, 'idle'))) ? ends : null;
         var head = perchEnds ? perchEnds.head || 0 : 0;
         var tail = perchEnds ? perchEnds.tail || 0 : 0;
+        var pts = weave
+            ? this.weavePath(a, tx, ty, via, head, tail)
+            : M.fly === 'wave'
+              ? this.wavePath(a, tx, ty, via)
+              : M.fly === 'arc'
+                ? this.arcPath(a, tx, ty, via)
+                : polyPath(a.x, a.y, via, tx, ty);
         pts = this.clampPath(a, pts, free, box, head, tail);
+        // 蛇行する道は左右へ行き来するので、行き先の側を向いたまま進む。止まった姿で描く歩の間に振り向かないようにするため
+        if (weave && tx !== a.x) this.faceArea(a, tx > a.x ? 1 : -1);
         var glideFrom = M.fly === 'arc' && hasAnim(sp, 'glide') ? glideStart(pts, g) : -1;
-        var r = this.routeOf(a, pts, 'move', g, 'travel');
+        var r = this.routeOf(a, pts, 'move', g, weave ? 'keep' : 'travel');
         if (glideFrom >= 0) {
             r.anim2 = 'glide';
             r.from2 = r.mode === 'clock' ? Math.ceil(glideFrom / Math.max(1, g.stride)) : glideFrom;
@@ -2535,7 +2761,7 @@
         if (head || tail) r.ends = { head: Math.min(head, r.pts.length - 1), tail: tail, anim: 'idle' };
         return r;
     };
-    // ひらひら飛ぶ道: 曲がり角 via を通る折れ線を、wave の振れ幅と period の周期で上下に揺らす。両端では揺らさない
+    // 横から描いた姿でひらひら飛ぶ道: 曲がり角 via を通る折れ線を、wave の振れ幅と period の周期で上下に揺らす。両端では揺らさない
     Stage.prototype.wavePath = function (a, tx, ty, via) {
         var M = a.motion;
         var rand = this.rand;
@@ -2556,6 +2782,111 @@
             return [p[0], p[1] + off, -1];
         });
     };
+    // 背面から描いた姿で蛇行して飛ぶ道: 曲がり角 via を通る折れ線から、進む向きの左右へ交互にずらす。両端・曲がり角・止まった姿で
+    // 描く head 歩と tail 歩ではずらさない
+    Stage.prototype.weavePath = function (a, tx, ty, via, head, tail) {
+        var wp = [[a.x, a.y]].concat(via, [[tx, ty]]);
+        var pts = [];
+        for (var w = 1; w < wp.length; w++) pts = pts.concat(this.weaveLeg(a, wp[w - 1], wp[w], w === 1 ? head : 0, w === wp.length - 1 ? tail : 0));
+        // 点の間を 1 ドットずつの道で結び、直角に曲がる角を除く
+        return polyPath(a.x, a.y, pts, tx, ty).reduce(function (out, p) {
+            var q = out[out.length - 2];
+            if (q && Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])) < 2) out.pop();
+            out.push(p);
+            return out;
+        }, []);
+    };
+    // 点 p0 から p1 への蛇行する道を、まっすぐな道の 1 歩ごとの点で返す。左右が入れ替わる間隔は motion の bend、ずれの上限は weave。
+    // p0 と p1 を角とする矩形の外では、使用する空の区画からはみ出す量をまっすぐな道より増やさない。まっすぐな道がほかの生き物の
+    // 範囲に重ならない歩では、ずらしても重ねない
+    Stage.prototype.weaveLeg = function (a, p0, p1, head, tail) {
+        var M = a.motion;
+        var rand = this.rand;
+        var e = this.flyExt(a);
+        var self = this;
+        var lims = a.airZones.map(function (z) {
+            return self.limits(a, z);
+        });
+        var rects = this.bodiesFor(a, true).concat(this.bodiesFor(a, false));
+        var dx = p1[0] - p0[0];
+        var dy = p1[1] - p0[1];
+        var n = Math.max(Math.abs(dx), Math.abs(dy));
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        // まっすぐな道の k 歩目から、進む向きの右へ off ドットずらした点
+        var at = function (k, off) {
+            return [Math.round(p0[0] + (dx * k) / (n || 1) - (dy / len) * off), Math.round(p0[1] + (dy * k) / (n || 1) + (dx / len) * off)];
+        };
+        var hit = function (q) {
+            var body = [q[0] - e.l, q[1] - e.t, q[0] + e.r, q[1] + e.b];
+            return rects.reduce(function (s, r) {
+                return s + overlap(body, r);
+            }, 0);
+        };
+        var way = { x0: Math.min(p0[0], p1[0]), x1: Math.max(p0[0], p1[0]), y0: Math.min(p0[1], p1[1]), y1: Math.max(p0[1], p1[1]) };
+        var out = function (q) {
+            return lims.reduce(function (s, l) {
+                return Math.min(s, pastRange(q, l));
+            }, Infinity);
+        };
+        var most = between(rand, M.weave);
+        // 左 (-1) と右 (1) へずらしてよいドット数を、歩ごとに求める。1 歩で 1 ドットまで変える
+        var room = [-1, 1].map(function (s) {
+            var row = [];
+            var k;
+            for (k = 0; k <= n; k++) {
+                var b = at(k, 0);
+                var h = hit(b);
+                var m = 0;
+                while (k > head && k < n - tail && m < most) {
+                    var q = at(k, s * (m + 1));
+                    if ((pastRange(q, way) && out(q) > out(b)) || hit(q) > h) break;
+                    m++;
+                }
+                row.push(k ? Math.min(m, row[k - 1] + 1) : 0);
+            }
+            for (k = n - 1; k >= 0; k--) row[k] = Math.min(row[k], row[k + 1] + 1);
+            return row;
+        });
+        var side = rand() < 0.5 ? 0 : 1;
+        var off = 0;
+        var from = 0;
+        var to = 0;
+        var k0 = 0;
+        var k1 = 0;
+        var pts = [];
+        for (var k = 1; k <= n; k++) {
+            if (k > k1) {
+                k0 = k1;
+                // 短い道でもまっすぐにならないように、初めは道の半分までに、余地の広い側へずらす
+                k1 = Math.min(k0 + between(rand, M.bend), k0 ? n : Math.ceil(n / 2));
+                if (k0 || room[side][k1] < room[1 - side][k1]) side = 1 - side;
+                from = off;
+                to = (side ? 1 : -1) * room[side][k1] * (0.4 + 0.6 * rand());
+            }
+            var want = from + ((to - from) * (1 - Math.cos((Math.PI * (k - k0)) / (k1 - k0)))) / 2;
+            off = clamp(clamp(want, off - 1, off + 1), -room[0][k], room[1][k]);
+            var p = pts[pts.length - 1] || p0;
+            // 余地は 1 ドットごとに調べたので、その間の点のみがほかの生き物の範囲に重なるなら、調べた点にする
+            var next = at(k, off);
+            var whole = at(k, Math.round(off));
+            if (hit(next) && !hit(whole)) next = whole;
+            // 斜めの道では 1 歩で 2 ドット離れることがある。間の点は、ほかの生き物の範囲に重ならない側に加える
+            if (Math.max(Math.abs(next[0] - p[0]), Math.abs(next[1] - p[1])) > 1) {
+                var mids = [nextTo(p, next), nextTo(next, p)];
+                pts.push(hit(mids[1]) < hit(mids[0]) ? mids[1] : mids[0]);
+            }
+            pts.push(next);
+        }
+        return pts;
+    };
+    // 点 q が、接地点の範囲 l からはみ出すドット数
+    function pastRange(q, l) {
+        return Math.max(l.x0 - q[0], 0, q[0] - l.x1) + Math.max(l.y0 - q[1], 0, q[1] - l.y1);
+    }
+    // 点 p から点 q へ、縦と横に 1 ドットまで進んだ点
+    function nextTo(p, q) {
+        return [clamp(q[0], p[0] - 1, p[0] + 1), clamp(q[1], p[1] - 1, p[1] + 1)];
+    }
     // 弧を描いて飛ぶ道: 2 次の弧で、制御点を高い方の端より arc ドット上に配置する。回り込む角が弧より高ければ、さらに上げる
     Stage.prototype.arcPath = function (a, tx, ty, via) {
         var lift = between(this.rand, a.motion.arc);
@@ -2720,7 +3051,9 @@
             var fromPerch = !!perch && legs < 1;
             out.push(
                 route(function (st, b) {
-                    var t = pre || st.restPoint(b, 6, b.motion.near || 0);
+                    // 空にいる tempo perch の鳥は、near ドットより離れた止まり場がなければ、近い止まり場に降りる
+                    var near = b.motion.near || 0;
+                    var t = pre || st.restPoint(b, 6, near) || (near > 0 ? st.restPoint(b, 6) : null);
                     if (!t) {
                         // 止まる先が見つからないとき、飛び疲れた flutter は tiredSegs に進む。
                         // 横切ってよい鳥は狭い空を行き来し続けないように画面の外へ移動し、しばらくして戻る。
@@ -2873,7 +3206,7 @@
     Stage.prototype.awaySegs = function (a) {
         var AWAY = [300, 900];
         if (this.crossWays(a, true).length) return this.crossSegs(a, true, AWAY);
-        var za = a.zone && a.zone.kind === 'air' ? a.zone : a.airZones[0];
+        var za = airOf(a);
         if (!za) return [wait(60, 'move')];
         var lim = this.limits(a, za);
         var side = a.x - lim.x0 < lim.x1 - a.x ? -1 : 1;
@@ -2967,7 +3300,7 @@
         };
         var sp = a.sp;
         // 生き物の rest は、条件の効果で mode が rest になる種に field_plan.js が設定する。文字列なら絵の名前。
-        // 見える所で休んでいる種は rest の絵か、なければ待機の絵のまま移動しない。飛ぶものは止まっている間のみ休む。
+        // 見える所で休んでいる種は restName の絵のまま移動しない。飛ぶものは止まっている間のみ休む。
         // field_plan.js は空の区画を渡さないので、止まった姿で出現する
         if (a.d.rest && !airborne(a)) {
             return [wait(R(REST_STILL), this.stillAnim(a))];
@@ -3092,8 +3425,7 @@
         var M = a.motion;
         var rand = this.rand;
         var sp = a.sp;
-        // 最後に跳んでから座り続けた時間が sitCap を超えたら、着地点が高さの違う生き物に重なっても、短く座って跳ぶ。
-        // 座る時間は、上限までの残りより長くしない
+        // 最後に跳んでから座り続けた時間が sitCap を超えたら、短く座って跳ぶ。座る時間は、上限までの残りより長くしない
         if (a.sitT == null) a.sitT = this.ticks;
         var left = M.sitCap > 0 ? M.sitCap * this.paceOf(a) - (this.ticks - a.sitT) : Infinity;
         var tired = left <= 0;
@@ -3306,30 +3638,14 @@
             a.fc = 0;
         }
     };
-    // 幹などの縦の線で使用する姿。climb の絵があれば移動は climb、待機は climb_idle にし、なければ横から描いた姿にする。
-    // どれも 90° 回して描くので、climb と climb_idle も横から描いた絵と同じ向きとサイズで描く。
-    // 背の高い殻の陸貝は、横から描いた姿を回すと殻が幹から水平に突き出るので、climb の絵を用意する
+    // 今の姿勢で、名前 want で描く絵の名前
     Stage.prototype.animFor = function (a, want) {
-        var sp = a.sp;
-        // 待機する間の絵は生き物の pose で、field_plan.js が条件の効果で活動するときの絵の名前を渡す。
-        // 飛ぶ種の hover は motionOf で空中に静止する絵
-        var fly = !!(a.motion && a.motion.fly);
-        if (want === 'idle' && a.d.pose && hasAnim(sp, a.d.pose) && !(fly && a.d.pose === 'hover')) return a.d.pose;
-        if ((want === 'idle' || want === 'move') && sp.sets.main.climb && a.u && a.u[1] === 0 && a.u[0] !== 0 && !(a.motion && a.motion.fly)) {
-            if (want === 'idle' && sp.sets.main.climb_idle) return 'climb_idle';
-            return 'climb';
-        }
-        return resolveAnim(sp, want);
+        return drawnName(a.sp, a.d, a.motion, a.u, want);
     };
-    function restAnim(a) {
-        var rest = a.d.rest;
-        if (!rest) return 'idle';
-        return typeof rest === 'string' && hasAnim(a.sp, rest) ? rest : hasAnim(a.sp, 'rest') ? 'rest' : 'idle';
-    }
     // 停止している間に setAnim へ渡す絵の名前。刻みの進まないフィールドと、ラベルを表示して停止させた生き物も plan と同じ休む姿にする
     Stage.prototype.stillAnim = function (a) {
         if (airborne(a)) return 'move';
-        return restAnim(a);
+        return restName(a.sp, a.d);
     };
     Stage.prototype.animOf = function (a) {
         return animIn(a.sp, a.o, a.anim);
@@ -3530,7 +3846,8 @@
         if (!e[0] && !e[1]) a.ease = null;
     }
     // 向きが反転した刻みに体の中心が飛ばないように、中心の差を a.ease に設定し、次の刻みから 1 ドットずつ 0 へ近づける。
-    // 道と当たりは変えない。背面の絵と、EASE_MAX を超えるずれには何もしない。停止させたときと生き物の位置を変えたときは残りを捨てる
+    // 道と当たりは変えない。背面の絵と、足を軸に反転する細い足場の種と、EASE_MAX を超えるずれには何もしない。停止させたときと
+    // 生き物の位置を変えたときは残りを捨てる
     Stage.prototype.easeFlip = function (a) {
         var f0 = a.ef;
         var u0 = a.eu;
@@ -3539,7 +3856,7 @@
         a.eu = a.u;
         if (!f0 || f0[0] !== -a.f[0] || f0[1] !== -a.f[1] || u0[0] !== a.u[0] || u0[1] !== a.u[1]) return;
         var o = a.o;
-        if (o.top || !a.dO || a.dO.top || a.tx == null) return;
+        if (o.top || o.feet || !a.dO || a.dO.top || a.tx == null) return;
         var an = this.animOf(a);
         var b1 = opaqueBox(a.sp, o, a.anim, an ? a.frame % an.frames.length : 0);
         var b0 = opaqueBox(a.sp, a.dO, a.dAnim, a.dFrame);
@@ -3556,7 +3873,7 @@
 
     // ---- 描く ----
 
-    // 描く位置のずれのドット数。背の向きへのアニメの dy の高さと、止まった飛ぶものの持ち上げ
+    // 描く位置のずれのドット数。背の向きへのアニメの dy の高さ・止まった飛ぶものの持ち上げ・底にいる種を水底へ下げる量
     Stage.prototype.offsetOf = function (a) {
         var o = a.o;
         var h = 0;
@@ -3567,8 +3884,9 @@
         }
         // 止まった飛ぶものを持ち上げる。背面の止まった姿は横から見る地面と横の線でのみ持ち上げる
         if (a.motion.fly && a.perched && a.zone && a.zone.kind !== 'air') h += liftFor(a.sp, o.top, a.zone, a.u);
-        if (!h) return [0, 0];
-        return [a.u[0] * h, a.u[1] * h];
+        var fall = bedFall(a.sp, a.d, a.motion, a.zone, o, a.x, a.y);
+        if (!h && !fall) return [0, 0];
+        return [a.u[0] * h, a.u[1] * h + fall];
     };
     Stage.prototype.render = function (a, force) {
         var sp = a.sp;
@@ -3944,7 +4262,7 @@
         if (p[2] >= 0) a.i = p[2];
     };
     // 動きを減らす設定になったとき、画面の外にいる鳥は中へ移す。飛んでいるものと跳んでいる途中のものは、宙で停止させずに止まる所へ移す。
-    // 反対の端から現れるときや飛び疲れて消えるときのように、
+    // 線の段差の途中を歩いているものは、いちばん近い足場へ移す。反対の端から現れるときや飛び疲れて消えるときのように、
     // 消えている途中のものは unfade でその区切りを最後まで進めて見える姿にしてから移す
     Stage.prototype.settle = function () {
         var self = this;
@@ -3958,6 +4276,12 @@
                 else self.hoverAt(a);
             } else if (!a.motion.fly && a.hopping && a.seg && a.seg.pts) {
                 self.finishHop(a);
+            } else if (a.zone && a.zone.line && a.zone.line.step[a.i]) {
+                var rg = a.range || [0, a.zone.line.pts.length - 1];
+                a.i = offStep(a.zone.line, a.i, rg[0], rg[1]);
+                var p = pathPos(a.zone, a.i, a.lane);
+                a.x = p[0];
+                a.y = p[1];
             }
             a.hopping = false;
             a.seg = null;
@@ -4505,7 +4829,7 @@
     // box は外接矩形 [左, 上, 右, 下] で画素がなければ null、ax と ay は接地点。どれも向きを適用した絵の座標で、両端を含む。
     // 面を作成せずに 1 回の走査で求め、絵ごとに保存する
     function spansOf(sp, o, name, fi) {
-        var key = 'spans|' + o.set + '|' + name + '|' + (fi | 0) + '|' + o.m.join(',');
+        var key = 'spans|' + o.set + '|' + name + '|' + (fi | 0) + '|' + viewKey(o);
         var out = sp.cache[key];
         if (out) return out;
         var an = animIn(sp, o, name);
@@ -4524,14 +4848,15 @@
             var m = o.m;
             var w = sp.w;
             var h = sp.h;
+            var oh0 = oh - dm.rise;
             for (var r = 0; r < h; r++) {
                 var vy = 2 * r + 1 - h;
                 for (var c = 0; c < w; c++) {
                     if (!pxs[r * w + c]) continue;
-                    // mapPx と同じ計算
+                    // pxIn と同じ計算
                     var vx = 2 * c + 1 - w;
                     var x = (m[0] * vx + m[1] * vy + ow - 1) / 2;
-                    y = (m[2] * vx + m[3] * vy + oh - 1) / 2;
+                    y = (m[2] * vx + m[3] * vy + oh0 - 1) / 2 + (dm.lean ? dm.lean[x] : 0);
                     if (x < lo[y]) lo[y] = x;
                     if (x > hi[y]) hi[y] = x;
                 }
@@ -4551,16 +4876,22 @@
         sp.cache[key] = out;
         return out;
     }
-    // 接地点から体が広がる範囲を、行ごとの [dy, lo, hi] の配列で返す。区画 zone で進む向き fwd・背の向き u のときに描きうる、
-    // 全部の姿と枚を合わせた範囲。dir が 1 か -1 ならその頭の向きのみ、0 なら両方の向きを合わせる。
-    // 飛ぶ種は、空の区画では飛ぶ姿、ほかの区画では止まった姿のみを見る。
-    // 姿の位置は Stage.offsetOf と同じく、アニメの dy と、止まった飛ぶ種の持ち上げを加える。跳ぶ種は跳ぶ高さの分を背の向きへ広げる
-    function bodyRows(sp, M, zone, fwd, u, dir) {
+    // 接地点から体が広がる範囲を、行ごとの [dy, lo, hi] の配列で返す。生き物 d が、区画 zone で進む向き fwd・背の向き u の
+    // ときに描きうる、全部の姿と枚を合わせた範囲。姿は shownAnims で決定する。dir が 1 か -1 ならその頭の向きのみ、0 なら両方の向きを合わせる。
+    // 姿の位置は Stage.offsetOf と同じく、アニメの dy と、止まった飛ぶ種の持ち上げを加える。水底へ下げる量は reach が area に加える。
+    // 跳ぶ種は跳ぶ高さの分を背の向きへ広げる。
+    // 配列の low は、easeFlip がずらす分を含まない体の、いちばん下の行
+    function bodyRows(sp, d, M, zone, fwd, u, dir) {
         var fly = !!M.fly;
         var perch = fly && zone.kind !== 'air';
-        var key = 'rows|' + (fly ? (perch ? 'p' : 'a') : 'g') + '|' + (M.hopper ? 'h' : '') + '|' + fwd.join(',') + '|' + u.join(',') + '|' + (dir || 0) + '|' + (perch ? zone.kind + '/' + zone.view : '');
+        var walks = walksOn(M);
+        var names = shownAnims(sp, d, M, zone, u);
+        // 休む種は跳ばない
+        var hops = !d.rest;
+        var key = 'rows|' + names.join(',') + '|' + (fly ? (perch ? 'p' : 'a') : walks ? 'w' : 'g') + '|' + (M.hopper && hops ? 'h' : '') + '|' + fwd.join(',') + '|' + u.join(',') + '|' + (dir || 0) + '|' + (perch ? zone.kind + '/' + zone.view + '/' + hops : '') + (zone.hold ? '|' + zone.tilt : '');
         if (sp.cache[key]) return sp.cache[key];
         var rows = {};
+        var low = -Infinity;
         var add = function (y, lo, hi) {
             var r = rows[y];
             if (!r) rows[y] = [lo, hi];
@@ -4569,11 +4900,6 @@
                 if (hi > r[1]) r[1] = hi;
             }
         };
-        var names = Object.keys(sp.sets.main).filter(function (n) {
-            if (!fly) return true;
-            return (FLY_ANIMS.indexOf(n) >= 0) === !perch;
-        });
-        if (!names.length) names = Object.keys(sp.sets.main);
         // 絵の行 list を、接地点から (ox, oy) ずらした所に加える。x0〜x1 と y0〜y1 は、そこからさらにずらして描く範囲
         var stamp = function (list, ox, oy, x0, x1, y0, y1) {
             for (var i = 0; i < list.length; i++) {
@@ -4590,7 +4916,7 @@
         var arcs = [resolveAnim(sp, 'jump'), resolveAnim(sp, 'skip')];
         (dir ? [dir] : [1, -1]).forEach(function (s) {
             names.forEach(function (name) {
-                var o = orientation(sp, [fwd[0] * s, fwd[1] * s], u, facingOf(sp, name), name);
+                var o = gripOn(sp, d, M, zone, u, orientation(sp, [fwd[0] * s, fwd[1] * s], u, facingOf(sp, name), name, walks));
                 if (!o.ok) return;
                 var an = animIn(sp, o, name);
                 if (!an) return;
@@ -4604,11 +4930,12 @@
                     var ox = u[0] * h - sn.ax;
                     var oy = u[1] * h - sn.ay;
                     stamp(mk, ox, oy, 0, 0, 0, 0);
+                    if (mk.length) low = Math.max(low, oy + mk[mk.length - 1][0]);
                     // 跳躍に使用する姿は、Stage.offsetOf が dy を加えずに描く。高さは道に含まれるため
                     if (an.dy && arcs.indexOf(name) >= 0) stamp(mk, ox - u[0] * -an.dy[fi], oy - u[1] * -an.dy[fi], 0, 0, 0, 0);
                     // 振り向いた刻みは、easeFlip が体の中心を前の向きの中心に保つようにずらして描き、1 刻みに 1 ドットずつ戻す。
                     // ずれは EASE_MAX までで、その間に描く所も加える。枚が変わる分として、前後に 2 ドット広く取る
-                    if (o.top || !back.ok || back.top) continue;
+                    if (o.top || o.feet || !back.ok || back.top) continue;
                     var c1 = centerOf(o, name, fi);
                     var c2 = centerOf(back, name, fi);
                     if (c1 == null || c2 == null) continue;
@@ -4624,10 +4951,10 @@
         // 跳ぶ高さの上限。hopRoute と同じく、跳ぶ姿の絵に dy があればその高さ、なければ跳び方の表の値。
         // 跳ぶ種は jump の絵と motion の表、止まり場で跳ねる鳥は skip の絵と PERCH_HOP
         var hopH = 0;
-        if (M.hopper) {
+        if (hops && M.hopper) {
             hopH = animHeight(sp, 'jump');
             if (!(hopH > 0)) hopH = Math.max.apply(null, [].concat(M.height || [3, 6]));
-        } else if (perch && !hasAnim(sp, 'walk') && (hasAnim(sp, 'hop') || hasAnim(sp, 'jump'))) {
+        } else if (hops && perch && !hasAnim(sp, 'walk') && (hasAnim(sp, 'hop') || hasAnim(sp, 'jump'))) {
             hopH = animHeight(sp, 'skip');
             if (!(hopH > 0)) hopH = Math.max.apply(null, PERCH_HOP.height);
         }
@@ -4648,6 +4975,7 @@
             .sort(function (p, q) {
                 return p[0] - q[0];
             });
+        out.low = low;
         sp.cache[key] = out;
         return out;
     }
@@ -4655,14 +4983,18 @@
     // そこで体を描きうる画素を返す。配置できなければ null。接地点の範囲は Stage の limits と pathRange で求めるので、フィールドと同じになる。
     //   at:   線と地面は、接地点 [x, y, i, e1, e2] を端から順に並べた配列。i は線の点の番号で、線でなければ -1。
     //         e1 は頭が点の順（地面は右）を向いた体、e2 は逆を向いた体の envs の番号。walk がなければ e1 と e2 は同じで、両方の向きを合わせた体
-    //   walk: 歩く種と跳ぶ種は、Stage.walkSpan が振り向いても体の中心が移動しないように向きごとの範囲を狭める。接地点の番号 k0〜k1 を
+    //   walk: 歩く種と跳ぶ種は、Stage.walkSpan が turnTrims の分、向きごとの範囲を狭める。接地点の番号 k0〜k1 を
     //         範囲にすると、頭が点の順を向いた体は k0 + lo[0]〜k1 - hi[0]、逆を向いた体は k0 + lo[1]〜k1 - hi[1] に来る。
     //         どちらの範囲も残らなければ、真ん中の 1 点に両方の向きで来る。横歩き・飛ぶ種・移動しない種は null で、どの接地点にも両方の向きで来る
-    //   fits: 区画の fit が body のとき、向きごとに、待機の体が区画の中に収まる接地点を 1 にした配列 [順, 逆]。ほかは null。
-    //         fit は接地点の両端を一律に除かず、この配列で見る。渡す区画から fit を除けば、フィールドも同じ範囲を使用する
-    //   area: 水と空は、接地点の範囲 {x0, x1, y0, y1, span}。span は沖へ泳ぎ出る分を含まない横の長さ。at は null で、envs は 1 つ
+    //   fits: 向きごとに、体が場所に合う接地点を 1 にした配列 [順, 逆]。見る値のない区画は null。区画の fit が body なら、待機か休む姿の体が
+    //         区画の中に収まる所。線の rows は [上端の行, 下端の行] で、歩く種の足の中央が上端より下、体の全体が下端より上にある所。
+    //         細い足場の hold は、歩く種の足が乗る所。接地点の両端を一律に除かず、この配列で見る。渡す区画から fit と rows を除けば、
+    //         フィールドも同じ範囲を使用する
+    //   area: 水と空は、接地点の範囲 {x0, x1, y0, y1, span, lack}。span は沖へ泳ぎ出る分を含まない横の長さ。lack は、蛇行して飛ぶ種が
+    //         両側へ weave の上限までずれるのに足りない縦のドット数。at は null で、envs は 1 つ
     //   envs: bodyRows の値。接地点から体が広がる範囲を、行ごとの [dy, lo, hi] で表す
     //   pts:  線の点 [x, y] の配列。線でなければ null
+    //   step: 線の点ごとに、段差の途中なら 1。buildLine の値で、線でなければ null
     function reach(d, json, z, W, H) {
         if (!d) return null;
         var sp = decodedOf(json, d.key);
@@ -4681,14 +5013,14 @@
         var probe = Object.create(Stage.prototype);
         probe.W = W;
         probe.H = H;
-        var a = { sp: sp, motion: M };
+        var a = { sp: sp, motion: M, d: d };
         var envs = [];
         var seen = {};
         var envOf = function (fwd, u, dir) {
             var k = fwd.join(',') + '|' + u.join(',') + '|' + dir;
             if (!(k in seen)) {
                 seen[k] = envs.length;
-                envs.push(bodyRows(sp, M, zone, fwd, u, dir));
+                envs.push(bodyRows(sp, d, M, zone, fwd, u, dir));
             }
             return seen[k];
         };
@@ -4696,13 +5028,20 @@
             var lim0 = probe.limits(a, zone);
             if (!lim0.ok) return null;
             envOf([1, 0], [0, -1], 0);
-            var area = { x0: lim0.x0, x1: lim0.x1, y0: lim0.y0, y1: lim0.y1, span: lim0.x1 - lim0.x0 + 1 };
+            var area = { x0: lim0.x0, x1: lim0.x1, y0: lim0.y0, y1: lim0.y1, span: lim0.x1 - lim0.x0 + 1, lack: 0 };
+            if (zone.kind === 'air' && weavesOn(sp, M)) area.lack = Math.max(0, 2 * M.weave[1] - (lim0.y1 - lim0.y0));
             // 沖へ泳ぎ出る種は、世界の端に接した水から端まで泳ぐ。Stage.swimWays と同じ条件で、画面の端に近いかは見ない
             if (zone.kind === 'water' && M.exits && !M.bottom && d.cross !== false) {
                 if (zone.x <= EXIT_EDGE) area.x0 = -sp.w;
                 if (zone.x + zone.w >= W - EXIT_EDGE) area.x1 = W + sp.w;
             }
-            return { at: null, walk: null, fits: null, area: area, envs: envs, pts: null };
+            // 底にいる種は、bedFall が下げる分も使用する
+            var still = drawnName(sp, d, M, [0, -1], restName(sp, d));
+            [1, -1].forEach(function (s) {
+                var o = orientation(sp, [s, 0], [0, -1], facingOf(sp, still), still);
+                for (var bx = lim0.x0; o.ok && zone.bed && bx <= lim0.x1; bx++) area.y1 = Math.max(area.y1, lim0.y1 + bedFall(sp, d, M, zone, o, bx, lim0.y1));
+            });
+            return { at: null, walk: null, fits: null, area: area, envs: envs, pts: null, step: null };
         }
         // 接地点と、そこでの進む向き・背の向き
         var spots = [];
@@ -4719,29 +5058,23 @@
             for (var y = lim.y0; y <= lim.y1; y++) for (var x = lim.x0; x <= lim.x1; x++) spots.push([x, y, -1, [1, 0], [0, -1]]);
         }
         if (!spots.length) return null;
-        // 歩く種と跳ぶ種は向きごとに体を見る。休む種は振り向かないので、どの接地点にも両方の向きで来るものとする
-        var walks = !M.fly && !M.still && !M.stays && !M.sideways && !d.rest && zone.kind !== 'water';
-        var idle = resolveAnim(sp, 'idle');
-        var fc = facingOf(sp, idle);
+        // 歩く種と跳ぶ種は向きごとに体を見る。休む種も、Stage.placeIn が向きごとの範囲の中に配置する
+        var walks = walksOn(M) && zone.kind !== 'water';
+        var stand = drawnName(sp, d, M, [0, -1], restName(sp, d));
+        var fc = facingOf(sp, stand);
         var walk = null;
         if (walks) {
-            // Stage.walkSpan と同じ計算。向きは範囲の中ほどにある接地点で見る
+            // 向きは範囲の中ほどにある接地点で見る
             var mid = spots[spots.length >> 1];
-            var off = [1, -1].map(function (s) {
-                var o = orientation(sp, [mid[3][0] * s, mid[3][1] * s], mid[4], fc, idle);
-                var c = o.ok ? centerOff2(sp, o) : [0, 0];
-                return (c[0] * mid[3][0] + c[1] * mid[3][1]) / 2;
-            });
-            var mx = Math.max(off[0], off[1]);
-            var mn = Math.min(off[0], off[1]);
-            walk = { lo: [mx - off[0], mx - off[1]], hi: [off[0] - mn, off[1] - mn] };
+            var trims = turnTrims(sp, d, M, zone, mid[3], mid[4]);
+            walk = { lo: [trims[0][0], trims[1][0]], hi: [trims[0][1], trims[1][1]] };
         }
-        // fit が body の区画は、待機の 1 枚目の体が区画の中に収まるかを向きごとに見る
+        // fit が body の区画は、待機か休む姿の 1 枚目の体が区画の中に収まるかを向きごとに見る
         var fits = null;
         if (fit && !zone.line) {
             fits = [1, -1].map(function (s) {
-                var o = orientation(sp, [s, 0], [0, -1], fc, idle);
-                var e = o.ok ? extentOf(sp, o.set, idle) : null;
+                var o = orientation(sp, [s, 0], [0, -1], fc, stand);
+                var e = o.ok ? extentOf(sp, o.set, stand) : null;
                 var out = new Uint8Array(spots.length);
                 // 描けない向きの体は来ないので、どの接地点もよい
                 if (!e) return out.fill(1);
@@ -4752,6 +5085,27 @@
                 for (var k = 0; k < spots.length; k++) out[k] = spots[k][0] - left >= zone.x && spots[k][0] + right <= zone.x + zone.w - 1 ? 1 : 0;
                 return out;
             });
+        } else if (zone.line && (z.rows || zone.hold)) {
+            fits = [1, -1].map(function (s) {
+                return Uint8Array.from(spots, function (q) {
+                    if (z.rows && q[1] + envs[envOf(q[3], q[4], walks ? s : 0)].low > z.rows[1]) return 0;
+                    var name = drawnName(sp, d, M, q[4], restName(sp, d));
+                    var o = gripOn(sp, d, M, zone, q[4], orientation(sp, [q[3][0] * s, q[3][1] * s], q[4], facingOf(sp, name), name));
+                    var ft = walks && o.ok && !o.top ? feetOf(sp, o.set, name, M.belly) : null;
+                    if (!ft) return 1;
+                    // 描いた向きの列 c が、線の上で来る所
+                    var ax = o.feet ? o.ax : o.set === 'opp' ? sp.oax : sp.ax;
+                    var on = function (c) {
+                        return o.m[2] ? q[1] + o.m[2] * (c - ax) : q[0] + o.m[0] * (c - ax);
+                    };
+                    if (z.rows && on((ft.x0 + ft.x1) / 2) < z.rows[0]) return 0;
+                    if (!zone.hold) return 1;
+                    // 足は、幅の 5 分の 1 と 2 ドットの長い方まで足場の外に出てよい
+                    var over = Math.max(2, Math.floor((ft.x1 - ft.x0 + 1) / 5));
+                    var ends = [on(ft.x0), on(ft.x1)];
+                    return Math.min(ends[0], ends[1]) >= zone.hold[0] - over && Math.max(ends[0], ends[1]) <= zone.hold[1] + over ? 1 : 0;
+                });
+            });
         }
         var at = spots.map(function (q) {
             if (!walks) {
@@ -4760,12 +5114,12 @@
             }
             return [q[0], q[1], q[2], envOf(q[3], q[4], 1), envOf(q[3], q[4], -1)];
         });
-        return { at: at, walk: walk, fits: fits, area: null, envs: envs, pts: zone.line ? zone.line.pts : null };
+        return { at: at, walk: walk, fits: fits, area: null, envs: envs, pts: zone.line ? zone.line.pts : null, step: zone.line ? zone.line.step : null };
     }
     // field_plan.js が計画に使用する絵の寸法。絵 json を decodedOf で読み、結果をキャッシュする。読めなければ null
     //   x0・x1: 待機の 1 枚目で、不透明な画素がある左右の端。不透明な画素がなければ絵の両端。ax: 接地点の列
-    //   lift: 止まった飛ぶものを持ち上げる量。turn: turnMargin の値
-    //   fp: 地面と線で 1 匹が占める当たり。fpArea: 水と空で 1 匹が占める当たり。perched: 止まった姿の名前
+    //   lift: 止まった飛ぶものを持ち上げる量
+    //   fp: 地面と線で 1 匹が占める当たり。fpArea: 水と空で 1 匹が占める当たり。perched: 止まった姿の名前。rest: 休む姿の名前
     function measure(json) {
         var sp = decodedOf(json, json && json.key);
         if (!sp) return null;
@@ -4776,11 +5130,11 @@
                 x1: e ? e.x1 : sp.w - 1,
                 ax: sp.ax,
                 lift: sp.lift,
-                turn: turnMargin(sp),
                 hop: hopLength(sp, MOTIONS.hop),
                 fp: footprint(sp, { kind: 'ground' }),
                 fpArea: footprint(sp, { kind: 'air' }),
                 perched: PERCH_ANIMS.slice(),
+                rest: restName(sp, { rest: true }),
             };
         }
         return sp.cache.measure;

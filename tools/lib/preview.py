@@ -2,6 +2,7 @@
 
 import html
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -91,7 +92,7 @@ def find_chrome() -> str | None:
 
 
 def shoot(page_path: str, out: str, *, width: int, height: int, dpr: float) -> str:
-    """HTML を Chrome で開き、WAIT_MS の後の画面を PNG に保存する。"""
+    """HTML を Chrome で開き、WAIT_MS の後の画面を PNG に保存する。種ごとに、配置されたかと出現の重みを書いた文を返す。"""
     chrome = find_chrome()
     if chrome is None:
         raise SystemExit('Chrome がない。環境変数 CHROME_PATH に実行ファイルのパスを設定する')
@@ -109,15 +110,19 @@ def shoot(page_path: str, out: str, *, width: int, height: int, dpr: float) -> s
             f'--force-device-scale-factor={dpr:g}',
             f'--virtual-time-budget={WAIT_MS}',
             f'--screenshot={os.path.abspath(out)}',
+            '--dump-dom',
             Path(page_path).resolve().as_uri(),
         ]
         # Linux の root では、Chrome のサンドボックスが起動しない
         if sys.platform.startswith('linux') and os.geteuid() == 0:
             command.insert(1, '--no-sandbox')
-        done = subprocess.run(command, capture_output=True, text=True, timeout=180, check=False)
+        done = subprocess.run(
+            command, capture_output=True, encoding='utf-8', errors='replace', timeout=180, check=False
+        )
     if done.returncode or not os.path.exists(out):
         raise SystemExit(f'Chrome が画像を保存できない（終了コード {done.returncode}）\n{done.stderr[-2000:]}')
-    return out
+    found = re.search(r'<pre class="note"[^>]*>(.*?)</pre>', done.stdout, re.S)
+    return html.unescape(found[1]).strip() if found else ''
 
 
 def write_page(path: str, data: Mapping[str, Any], keys: Sequence[str], **options: Any) -> str:

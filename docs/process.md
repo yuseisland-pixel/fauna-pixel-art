@@ -54,7 +54,7 @@ python3 tools/fauna.py photo refs/<key>/03.jpg --corner 120,340 --dot 25 --cells
 
 ## 6. 描く
 
-`out/<key>.py` に `tools/lib/canvas.py` を使用するスクリプトを書き、`PYTHONPATH=tools python3 out/<key>.py` で実行する。
+`out/<key>/draw.py` に `tools/lib/canvas.py` を使用するスクリプトを書き、`PYTHONPATH=tools python3 out/<key>/draw.py` で実行する。
 
 1. 描く特徴を 3〜5 個に決める。似た種との違いを 1 つ以上含める。
 2. 影絵、ベタ塗り、陰、輪郭、模様と目、光沢の順に描く。画風は [style.md](style.md)。
@@ -68,17 +68,17 @@ python3 tools/fauna.py photo refs/<key>/03.jpg --corner 120,340 --dot 25 --cells
 python3 tools/fauna.py fmt <key>
 python3 tools/fauna.py check <key>
 python3 tools/fauna.py inspect <key>
-python3 tools/fauna.py preview <key> --shot out/<key>-field.png --zoom 4
+python3 tools/fauna.py preview <key> --shot out/<key>/field.png --zoom 4
 python3 tools/fauna.py field
 ```
 
-`inspect` と `field` の読み方は [field.md](field.md) にある。`field` は 1〜3 分かかるので、コマンドの制限時間を 5 分以上にする。複数の種を描いたら最後に 1 回実行する。失敗した項目のみを検査し直すときは、`field plan`・`field sim`・`field cycle` のどれかを実行する。番号とコマンドの対応は [field.md](field.md) にある。
+`inspect` と `field` の読み方は [field.md](field.md) にある。`field` は 2〜5 分かかるので、コマンドの制限時間を 10 分にする。複数の種を描いたら最後に 1 回実行する。失敗した項目のみを検査し直すときは、`field plan`・`field sim`・`field weave`・`field cycle` のどれかを実行する。番号とコマンドの対応は [field.md](field.md) にある。
 
 ## 8. 点検を受ける
 
 描いた担当とは別の担当が点検する。担当は 1 人の作者か 1 つのエージェント。1 つのセッションで描くときは、描いた経緯を渡さないサブエージェントに点検させる。
 
-1. 名前を伏せた点検: `sheet <key> --plain --scale 8 --out out/blind-<番号>` の画像のみを見て、何の種かを答える。番号は種ごとに変える。担当に渡すパスと文、担当に表示されるタスクの一覧に、種の名前を含めない。属が違えば描き直す。
+1. 名前を伏せた点検: `sheet <key> --plain --scale 8 --out out/blind-<番号>` の画像のみを見て、何の種かを答える。番号は種ごとに変える。担当に渡すパスと文、担当に表示されるタスクの一覧に、種の名前を含めない。セッションへの依頼の文に種の名前があると、それも担当に渡ることがある。種の名前を知っていたかも聞き、知っていた担当の答えは使用しない。属が違えば描き直す。
 2. 生物の点検: 写真と比べ、比・模様の数と位置・姿勢・色・アニメを確認する。`features` と `conditions` の誤りも指摘する。
 3. 絵の点検: 線・光・色・アニメ・夜の見え方と、ほかの種と並べたときの画風を確認する。
 
@@ -101,6 +101,6 @@ python3 tools/fauna.py field
 ## 並行して描く
 
 - 1 つの担当が 1 種を描く。ほかの担当の `species/<key>/` を変更しない。
-- `out/` に画像を保存するコマンドに `--out out/<key>` を指定し、保存先を種ごとに分割する。名前を伏せた点検の画像のみ、手順 8 の `out/blind-<番号>` に保存する。`export-png` には `--out` がないので `--png out/<key>/edit.png` を指定する。`<key>.png` は `proof` が、`sheet.png` は `sheet` が上書きするので使用しない。`preview` の画像の保存先は `--shot` で指定する。
+- `out/` に画像を保存するコマンドに `--out out/<key>` を指定し、保存先を種ごとに分割する。`--out` にはファイルの名前（`out/<key>/a.png`）も指定できる。名前を伏せた点検の画像のみ、手順 8 の `out/blind-<番号>` に保存する。`export-png` には `--out` がないので `--png out/<key>/edit.png` を指定する。`<key>.png` は `proof` が、`sheet.png` は `sheet` が上書きするので使用しない。`preview` の画像の保存先は `--shot` で指定する。
 - 1 つのセッションの中では、サブエージェントが 1 種ずつ描く。同時に描くのは 4 種まで。
 - `field` は、描いている種がないときに 1 つのみ実行する。

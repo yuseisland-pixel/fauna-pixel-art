@@ -2,7 +2,7 @@
   "key": "takydromus_dorsalis",
   "w": 49,
   "h": 8,
-  "anchor": [38, 7],
+  "anchor": [24, 7],
   "facing": "right",
   "legend": {
     ".": null,

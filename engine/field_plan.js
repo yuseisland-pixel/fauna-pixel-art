@@ -1,6 +1,7 @@
 /*
  * フィールドでどの種をどの区画に配置するかを決定する。field_terrain.js の後、field.js の前に読む。
  * 表示するかと表示の仕方は FieldConditions.effect の効果で決定する。w が 0 の種は表示せず、w の高い種から先に区画を選択する。
+ * 同じ場所を分け合う種の順は日替わりにする。
  * 配置はこのファイルのみが決定する。1 匹ごとに、ほかの生き物と重ならない範囲を占有の格子で割り当て、fauna.js には範囲を 1 匹に 1 つの区画で渡す。
  * 特定の種・画面の幅・区画に合わせた条件を書かない。手順は layout の注に書いた。
  *
@@ -23,8 +24,8 @@
     var HIDE_CAP = { 11: 2, 12: 3, 1: 3, 2: 3, 3: 2 };
     var HIDE_CAP_OTHER = 2;
     // 隠れ場所の名前。field_terrain.js が空洞を掘れる所と同じ
-    var SHELTERS = { log: 1, litter: 1, stone: 1, root: 1, soil: 1 };
-    // rest の絵がない種が入る隠れ場所。根のあいだと土の中は体と同じサイズの箱になり、起きた姿のままでは休む姿に見えないので除外する
+    var SHELTERS = { log: 1, litter: 1, stone: 1, root: 1, soil: 1, mud: 1 };
+    // rest の絵がない種が入る隠れ場所。根のあいだと土と泥の中は体と同じサイズの箱になり、起きた姿のままでは休む姿に見えないので除外する
     var SLEEP_SITES_AWAKE = ['log', 'stone'];
     // w を出現の割合に使用しない場面。網のクモと走光性のあるガは w が 0 を超える最初の 1 種を表示する
     var BY_PRESENCE = { web: 1, light_trap: 1 };
@@ -378,7 +379,7 @@
             // 越冬する種の隠れ場所は季節の行で決定する。時間帯と天気の行で変えると、同じ日の中で越冬中の姿が入る空洞が変わるため
             var where = sitesFor(sprites[d.key], hiddenSites(d, month) || shelterOf(e));
             var sp = restSprite(sprites[d.key], d.key + '__rest', anim);
-            // 土の中で越冬する種は草地の段、ほかは林の段に配置する
+            // 土の中で越冬する種は草地の段、ほかは川と林の段に配置する
             made[d.key] = sp ? { key: sp.key, base: d, sprite: sp, ext: extents(sp, ['idle']), sites: where, band: where[0] === 'soil' ? meadowBand : forestBand, why: hiddenSites(d, month) ? 'winter' : 'hide' } : null;
             return made[d.key];
         };
@@ -426,7 +427,10 @@
         if (!fly && z.kind === 'ground' && !z.fit && d.motion !== 'sway') return false;
         // 飛ぶ種は止まってよい kind の場所にのみ止まる
         if (fly && z.kind !== 'air' && (z.perch === false || perchKinds(d, sp).indexOf(z.kind) < 0)) return false;
-        var base = fly && z.flyBase ? z.flyBase : z.base || [];
+        var low = z.kind === 'water' && isBottomFish(d);
+        // 底にいる種は、水底 bed のある水にのみ配置する
+        if (low && !z.bed) return false;
+        var base = (fly && z.flyBase) || (low && z.bottomBase) || z.base || [];
         var ok = base.some(function (h) {
             return has(d, h);
         });
@@ -444,6 +448,8 @@
     var MIN_RUN = 16;
     // 移動できる範囲の下限。fauna.js は 3 ドット未満の先へ歩かず、泳がない。範囲のどこにいても 3 ドット先がある長さにする
     var MOVE_RUN = 6;
+    // 枝や低木などの細い足場 hold に配置する、歩く種と跳ぶ種の体の幅の上限。足場の幅に対する比
+    var HOLD_SPAN = 1.6;
     // 範囲と範囲の間に空けるドット数
     var MARGIN = 4;
     // 飛ぶ種 1 匹に予約する止まり場の数の上限
@@ -462,7 +468,7 @@
         return 'z:' + id;
     }
     // 場所 z から fauna.js に渡す区画へ写す欄
-    var ZONE_KEYS = ['x', 'y', 'w', 'h', 'points', 'up', 'side', 'dir', 'view', 'cover', 'z', 'perch', 'maxSlope', 'face'];
+    var ZONE_KEYS = ['x', 'y', 'w', 'h', 'points', 'up', 'side', 'dir', 'view', 'cover', 'z', 'perch', 'maxSlope', 'face', 'hold', 'tilt', 'rows', 'bed'];
     function zoneFor(z, shape) {
         var out = { kind: z.kind };
         ZONE_KEYS.forEach(function (k) {
@@ -485,7 +491,7 @@
         return c;
     }
     // 場所 z を種 d が使用するときの形を、fauna.js に渡す区画の {x, y, w, h} か {points} で返す。体が入らなければ null。
-    // ほかの種がいるかは見ない。e は待機の姿で体が接地点から広がる範囲
+    // ほかの種がいるかは見ない。e は待機か休む姿で体が接地点から広がる範囲
     function shapeFor(t, z, d, sp, e) {
         var f = z.fit && typeof z.fit === 'object' ? z.fit : null;
         var fly = isFlyer(d);
@@ -508,6 +514,10 @@
         }
         if (!f) {
             if (z.kind === 'water' && !fly && (sp.w > z.w || sp.h > z.h)) return null;
+            if (z.hold && (WALKERS[d.motion] || d.motion === 'hop')) {
+                var m = F.measure(sp);
+                if (m.x1 - m.x0 + 1 > HOLD_SPAN * (z.hold[1] - z.hold[0] + 1)) return null;
+            }
             return {};
         }
         var E = Math.max(e.L, e.R);
@@ -528,16 +538,6 @@
             var r = T.fitWater(t, f.region, e, f.prefer, f.rows, f.climb);
             if (!r || (f.region.floor && r.w < 6)) return null;
             return { x: r.x, y: r.y, w: r.w, h: r.h, fit: 'anchor' };
-        }
-        if (f.type === 'trunk') {
-            // 幹の縁と正面にある縦の線では、体が線の上端と下端の間に収まる接地点の範囲を返す。背面の絵は上下、横から描いた絵は左右で計る
-            var top = isTopView(sp);
-            var rUp = top ? e.U : E;
-            var rDn = top ? e.D : E;
-            var y0 = z.y + rUp;
-            var y1 = z.y + z.h - 1 - rDn;
-            if (y1 < y0) return null;
-            return { x: z.x, y: y0, w: 1, h: y1 - y0 + 1 };
         }
         if (f.type === 'sheet') {
             var xa = f.x0 + E;
@@ -706,15 +706,38 @@
         reprefix(g, fit.rows || {});
     }
 
-    // 接地点の範囲 k0〜k1 を fauna.js に渡す区画にする。spec は場所の全体を表す区画、r はその reach。場所の fit は接地点の範囲に
-    // 反映済みなので渡さない
+    // 接地点 k が、線の段差の途中にあるか。fauna.js は、段差の途中を、生き物を配置する所と道の終わりにしない
+    function onStep(r, k) {
+        return !!r.step && !!r.step[r.at[k][2]];
+    }
+    // 接地点 k を範囲の端にできるか。way は範囲の内側への向き。段差の途中は端にしない。移動する歩く種と跳ぶ種は、fauna.js の walkSpan が
+    // 向きごとに trims 狭めた端も見る。片方の向きの端のみが段差の途中だと、振り向いた後に進める長さが足りなくなる
+    function isEnd(r, k, way, trims) {
+        return (
+            !onStep(r, k) &&
+            trims.every(function (n) {
+                return !onStep(r, k + way * Math.ceil(n));
+            })
+        );
+    }
+    // 範囲 k0〜k1 の両端を、範囲の端にできる接地点まで狭める
+    function footed(q, k0, k1) {
+        while (k0 < k1 && !isEnd(q.r, k0, 1, q.trims.lo)) k0++;
+        while (k1 > k0 && !isEnd(q.r, k1, -1, q.trims.hi)) k1--;
+        return [k0, k1];
+    }
+    // 接地点の範囲 k0〜k1 を fauna.js に渡す区画にする。spec は場所の全体を表す区画、r はその reach。場所の fit と rows は
+    // 接地点の範囲に反映済みなので渡さない。段差の途中の点は、fauna.js が同じ点を加えるので渡さない
     function sliceZone(spec, r, k0, k1) {
         var out = copy(spec);
         delete out.fit;
+        delete out.rows;
         var a = r.at[k0];
         var b = r.at[k1];
         if (r.pts && spec.points) {
-            out.points = r.pts.slice(a[2], b[2] + 1);
+            out.points = r.pts.slice(a[2], b[2] + 1).filter(function (p, k) {
+                return !r.step[a[2] + k];
+            });
         } else if (r.pts) {
             // 矩形から引いた線。縦の線は下から上へ並ぶ。1 点でも向きが変わらないように dir を指定する
             var vertical = a[0] === b[0] && a[1] !== b[1] ? true : a[1] === b[1] && a[0] !== b[0] ? false : spec.dir ? spec.dir === 'v' : (spec.h || 1) > (spec.w || 1);
@@ -788,14 +811,24 @@
         return S.wing[key];
     }
     // 場所の全体の reach を保存するキー。plain は、絵を変えずに渡すか。fauna.js は habitats から tempo を決定し、泳ぐ種は tempo で
-    // 泳ぎ出る範囲が変わるので、条件の効果で habitats を置き換えた種は別に保存する
+    // 泳ぎ出る範囲が変わるので、条件の効果で habitats を置き換えた種は別に保存する。描く絵が変わる rest と pose も同じ
     function reachKey(band, zoneId, d, plain) {
-        return band + '|' + zoneId + '|' + d.key + '|' + d.motion + '|' + (d.rest ? 1 : 0) + '|' + (plain ? 0 : 1) + '|' + (d.habitats || []).join(',');
+        return [band, zoneId, d.key, d.motion, d.rest || '', d.pose || '', plain ? 0 : 1, (d.habitats || []).join(',')].join('|');
     }
-    // 種を場所 z に配置する範囲を探す。占有はしない。o は {d, sp: fauna.js に渡す値, need: 接地点の数の下限, want: 取る数,
-    // at: 寄せる位置 0〜1, end: 端から探すときの向き, dry: 範囲が取れるかのみを知りたいか}。戻り値は claim に渡す値で、
-    // 配置できなければ null。dry なら、範囲が取れたときに true を返す
+    // 種を場所 z に配置する範囲を探す。占有はしない。o は {d, sp: fauna.js に渡す値, need: 接地点の数の下限で、なければ needOf の値,
+    // still: 移動しないか, want: 取る数, at: 寄せる位置 0〜1, end: 端から探すときの向き, dry: 範囲が取れるかのみを知りたいか}。
+    // 戻り値は claim に渡す値で、配置できなければ null。dry なら、範囲が取れたときに true を返す。値の tight は、移動できる長さがないか
     function fitIn(S, st, z, d, sp, e, o) {
+        var fit = rangeIn(S, st, z, d, sp, e, o);
+        // 1 回跳べる長さのない枝と低木には、待機の姿のまま移動しない種として配置する
+        if (fit || o.still || d.motion !== 'hop' || !z.hold) return fit;
+        fit = rangeIn(S, st, z, d, sp, e, copy(o, { d: copy(o.d, { rest: 'idle' }), still: true }));
+        if (fit && !o.dry) fit.tight = true;
+        return fit;
+    }
+    function rangeIn(S, st, z, d, sp, e, o) {
+        // 休む姿が待機の姿より下がる種は、休む間は地面に配置しない。幹か枝につかまって休む姿は、地面では足と尾が土に重なる
+        if (z.kind === 'ground' && d.rest && !isFlyer(d) && e.D > bodyExt(S, d.key).D) return null;
         var shape = shapeFor(st.t, z, d, sp, e);
         if (!shape) return null;
         var spec = copy({ id: z.id + '~' + d.key, habitat: zoneHabitat(z.id + '~' + d.key), site: z.id }, zoneFor(z, shape));
@@ -803,43 +836,50 @@
         var rkey = reachKey(st.band, z.id, o.d, o.sp === sp);
         var r = rkey in S.reach ? S.reach[rkey] : (S.reach[rkey] = F.reach(o.d, o.sp, spec, st.t.W, st.t.H));
         if (!r) return null;
-        var q = { z: z, spec: spec, r: r, d: o.d, sp: o.sp, need: o.need };
+        var need = o.need || needOf(d, sp, z, o.still, r);
+        var q = { z: z, spec: spec, r: r, d: o.d, sp: o.sp, need: need, trims: (!o.still && r.walk) || { lo: [], hi: [] } };
         if (r.area) {
             if (o.dry) return true;
-            // 水の中で泳ぐ範囲が need に足りなくても、体が入れば配置する。tight なら、呼ぶ側がその場で泳ぐ姿にする
+            // 水の中で泳ぐ範囲が need に足りなくても、体が入れば配置する
             var held = settle(st, q, 0, 0);
-            if (held) held.tight = r.area.span < o.need;
+            if (held) held.tight = r.area.span < need;
             return held;
         }
         var n = r.at.length;
-        if (n < o.need) return null;
+        if (n < need) return null;
         // 移動しない種は、場所の avoid に配置しない。飛ぶ種は、止まった体と余白が世界に収まり、飛び立つ体と降りる体も世界に収まる
         // 接地点にのみ止まる。shapeFor は場所の両端のみを見るので、接地点ごとにここで見る
-        var off = o.need === 1 && Array.isArray(z.avoid) ? z.avoid.slice() : [];
+        var off = need === 1 && Array.isArray(z.avoid) ? z.avoid.slice() : [];
         if (isFlyer(d) && z.kind !== 'air') {
             var edge = Math.max(Math.max(e.L, e.R) + EDGE_GAP, wingOf(S, st, o.d, o.sp));
             off.push([-Infinity, edge - 1], [st.t.W - edge, Infinity]);
         }
         q.free = spotsOf(st.grid, r, off.length ? off : null);
-        // need の長さを配置できる始まりを探す。at があればその位置に近い順、なければ end の端から順
-        var last = n - o.need;
+        // need の長さを配置できる始まり k0 を探す。at があればその位置に近い順、なければ end の端から順。終わり k1 は、need の長さから先で、
+        // 範囲の端にできる最初の接地点
         var k0 = -1;
+        var k1 = -1;
+        var starts = function (c) {
+            k1 = c + need - 1;
+            while (k1 < n && !isEnd(r, k1, -1, q.trims.hi)) k1++;
+            return k1 < n && isEnd(r, c, 1, q.trims.lo) && q.free.range(c, k1);
+        };
+        var last = n - need;
         if (o.at != null) {
-            var want0 = clampN(Math.round(o.at * (n - 1) - (o.need - 1) / 2), 0, last);
+            var want0 = clampN(Math.round(o.at * (n - 1) - (need - 1) / 2), 0, last);
             for (var dk = 0; dk <= last && k0 < 0; dk++) {
-                if (want0 - dk >= 0 && q.free.range(want0 - dk, want0 - dk + o.need - 1)) k0 = want0 - dk;
-                else if (dk && want0 + dk <= last && q.free.range(want0 + dk, want0 + dk + o.need - 1)) k0 = want0 + dk;
+                if (want0 - dk >= 0 && starts(want0 - dk)) k0 = want0 - dk;
+                else if (dk && want0 + dk <= last && starts(want0 + dk)) k0 = want0 + dk;
             }
         } else {
             for (var j = 0; j <= last && k0 < 0; j++) {
                 var c = o.end > 0 ? last - j : j;
-                if (q.free.range(c, c + o.need - 1)) k0 = c;
+                if (starts(c)) k0 = c;
             }
         }
         if (k0 < 0) return null;
         if (o.dry) return true;
         // want まで、両側へ 1 点ずつ広げる
-        var k1 = k0 + o.need - 1;
         var more = true;
         while (more && k1 - k0 + 1 < (o.want || 0)) {
             more = false;
@@ -852,18 +892,23 @@
                 more = true;
             }
         }
-        return settle(st, q, k0, k1);
+        var ends = footed(q, k0, k1);
+        return settle(st, q, ends[0], ends[1]);
     }
-    // 接地点の数の下限。歩く種は MIN_RUN か場所の run で、跳ぶ種は 1 回跳べる長さ。fauna.js の walkSpan は、振り向いても体の中心が
-    // 移動しないように範囲を turn 狭める。狭めた後にも MOVE_RUN が残る長さにする。泳ぐ種は MOVE_RUN。移動しない種は 1 点。
-    // 線の上では、体を支えられるように、当たりの 2.25 分の 1 より長くする
-    function needOf(d, sp, z, still) {
+    // 接地点の数の下限。r は場所の全体の reach。歩く種は MIN_RUN か場所の run で、跳ぶ種は 1 回跳べる長さ。fauna.js の walkSpan は、
+    // 振り向く体に合わせて範囲を turn 狭める。狭めた後にも MOVE_RUN が残る長さにする。泳ぐ種は MOVE_RUN。移動しない種は 1 点。
+    // 線の上では、体を支えられるように、当たりの 2.25 分の 1 より長くする。hold か rows がある線では、足が乗る接地点を reach が
+    // 決定するので、歩く種と跳ぶ種には長さを加えない。横歩きの種の足は reach が見ないので、長さを加える
+    function needOf(d, sp, z, still, r) {
+        if (isFlyer(d)) return 1;
         var m = F.measure(sp);
+        var hops = d.motion === 'hop';
+        var turn = r.walk ? Math.ceil(r.walk.lo[0] + r.walk.hi[0]) : 0;
         var n = 1;
-        if (!still && d.motion === 'hop') n = m.hop + m.turn + 1;
-        else if (!still && WALKERS[d.motion] && z.kind !== 'water') n = Math.max(z.run || MIN_RUN, m.turn + MOVE_RUN);
+        if (!still && hops) n = m.hop + turn + 1;
+        else if (!still && WALKERS[d.motion] && z.kind !== 'water') n = Math.max(z.run || MIN_RUN, turn + MOVE_RUN);
         else if (!still && z.kind === 'water') n = MOVE_RUN;
-        if (z.kind === 'path' && !isFlyer(d)) n = Math.max(n, Math.floor(m.fp / 2.25) + 1);
+        if (z.kind === 'path' && !((z.hold || z.rows) && r.walk)) n = Math.max(n, Math.floor(m.fp / 2.25) + 1);
         return n;
     }
 
@@ -954,11 +999,13 @@
         });
         var big = !narrow; // PC と、1 段に収まる幅
         var secs = {};
+        // 顔ぶれと場所の乱数の種。日と昼夜ごとに変える
+        var day = dayOf(cond) + (night ? 'night' : 'day');
         stages.forEach(function (st, si) {
             st.t.bands.forEach(function (b) {
                 b.secs.forEach(function (sec) {
                     var w = sec.x1 - sec.x0;
-                    // 区画 sec に配置する数は幅 36 ドットに 1 匹まで。泳ぐ種と植物とキノコを除き、待機の姿で体の幅が 40 ドット以上ある種は
+                    // 区画 sec に配置する数は幅 36 ドットに 1 匹まで。泳ぐ種と植物とキノコを除き、待機か休む姿で体の幅が 40 ドット以上ある種は
                     // 1 区画 2 匹、幅 180 ドット以上の区画では 3 匹まで
                     secs[sec.id] = { id: sec.id, name: sec.name, w: w, stage: si, cap: Math.max(1, Math.round(w / 36)), n: 0, big: 0, bigCap: w >= 180 ? 3 : 2 };
                 });
@@ -979,7 +1026,8 @@
             two: bandIds.length > 1,
             stages: stages,
             secs: secs,
-            rand: dayRand(dayOf(cond) + (night ? 'night' : 'day')),
+            day: day,
+            rand: dayRand(day),
             picked: {},
             ext: {},
             drawn: {},
@@ -988,9 +1036,11 @@
             wing: {},
         };
     }
-    // 体の広がりは待機の姿で計り、跳ぶ姿の脚と羽ばたきは含めない
-    function bodyExt(S, key) {
-        return S.ext[key] || (S.ext[key] = extents(S.sprites[key], ['idle']));
+    // 体の広がりは待機の姿か休む姿で計り、跳ぶ姿の脚と羽ばたきは含めない。rest は fauna.js に渡す値で、休まない種は渡さない
+    function bodyExt(S, key, rest) {
+        var name = typeof rest === 'string' ? rest : rest ? F.measure(S.sprites[key]).rest : 'idle';
+        var memo = key + '|' + name;
+        return S.ext[memo] || (S.ext[memo] = extents(S.sprites[key], [name]));
     }
     function zonesOf(st) {
         return st.t.zones;
@@ -1006,9 +1056,14 @@
         if (home.sites.indexOf(fit.z.id) < 0) home.sites.push(fit.z.id);
         return fit.zone.id;
     }
-    // 空の場所 z は占有せず、飛ぶ種どうしで共有する。戻り値は区画の id
-    function share(st, key, z) {
-        if (!st.zones[z.id]) st.zones[z.id] = copy({ id: z.id, habitat: zoneHabitat(z.id), site: z.id }, zoneFor(z, {}));
+    // 空の場所 z は占有せず、飛ぶ種どうしで共有する。蛇行して飛ぶ種 d に縦の余地が足りなければ、区画を上へ広げる。戻り値は区画の id
+    function share(st, d, sp, z) {
+        var key = d.key;
+        var air = st.zones[z.id] || (st.zones[z.id] = copy({ id: z.id, habitat: zoneHabitat(z.id), site: z.id }, zoneFor(z, {})));
+        var r = F.reach(d, sp, air, st.t.W, st.t.H);
+        var rise = r && r.area ? Math.max(0, Math.min(r.area.lack, air.y - EDGE_GAP)) : 0;
+        air.y -= rise;
+        air.h += rise;
         var home = st.homes[key] || (st.homes[key] = { sites: [], owner: st.grid.next++ });
         if (home.sites.indexOf(z.id) < 0) home.sites.push(z.id);
         return z.id;
@@ -1043,7 +1098,7 @@
         if (!(key in S.room)) {
             var plant = d.motion === 'sway';
             if (isFlyer(d) && z.kind === 'air') S.room[key] = !!F.reach(d, sp, copy({ id: z.id, habitat: zoneHabitat(z.id) }, zoneFor(z, {})), st.t.W, st.t.H);
-            else S.room[key] = !!fitIn(S, st.bare, z, d, sp, e, { d: d, sp: plant ? drawnOnly(sp) : sp, need: isFlyer(d) ? 1 : needOf(d, sp, z, still || plant), end: 1, dry: true });
+            else S.room[key] = !!fitIn(S, st.bare, z, d, sp, e, { d: d, sp: plant ? drawnOnly(sp) : sp, still: still || plant, end: 1, dry: true });
         }
         return S.room[key];
     }
@@ -1110,8 +1165,8 @@
             var md = sc.moth;
             if (md && !S.picked[md.key]) {
                 var msp = S.sprites[md.key];
-                var me = bodyExt(S, md.key);
                 var still = stillOf(S, md, msp);
+                var me = bodyExt(S, md.key, still && still.rest);
                 var sheet = null;
                 var air = null;
                 zonesOf(st).forEach(function (z) {
@@ -1129,11 +1184,11 @@
                           })[0]
                         : null;
                 var site = st.t.trapDrawn ? sheet : front;
-                var fit = site ? fitIn(S, st, site, md, msp, me, { d: md, sp: msp, need: 1, want: 2, at: site.at != null ? site.at : 0.5 }) : null;
+                var fit = site ? fitIn(S, st, site, md, msp, me, { d: still ? copy(md, still) : md, sp: msp, need: 1, want: 2, at: site.at != null ? site.at : 0.5 }) : null;
                 if (fit) {
                     var ids = [take(st, md.key, fit)];
                     // 休む効果か絵が idle の効果なら、幕に止まったまま灯りのまわりを飛ばない
-                    if (site === sheet && air && !still) ids.push(share(st, md.key, air));
+                    if (site === sheet && air && !still) ids.push(share(st, md, msp, air));
                     put(S, st, md, ids, still);
                     st.fly++;
                     S.secs[site.sec].n++;
@@ -1185,8 +1240,37 @@
         );
     }
 
+    // 合う場所の組が同じ種が場所の数より多いときに、その種どうしの順を日替わりの抽選で変える。重みの順のままでは、重みの低い種がどの日にも配置されない。
+    // 先になる見込みは重みの 2 乗に比例し、1 未満の重みは 1 と数える。favor が真の種は、ほかの種より先にする。乱数は種ごとに引き、
+    // ほかの種がいるかで変えない。spots は key ごとの合う場所で、空の種の順は変えない。この世界に合う場所のない種と、止まり場のない飛ぶ種が当たる
+    function takeTurns(S, ordered, spots) {
+        var rivals = {};
+        ordered.forEach(function (d, i) {
+            var at = spots[d.key].join(' ');
+            (rivals[at] = rivals[at] || []).push(i);
+        });
+        var out = ordered.slice();
+        Object.keys(rivals).forEach(function (at) {
+            var turns = rivals[at];
+            if (!at || turns.length <= spots[ordered[turns[0]].key].length) return;
+            turns
+                .map(function (i) {
+                    var d = ordered[i];
+                    var w = Math.max(1, orderW(S.eff[d.key]));
+                    return { d: d, after: d.favor === true ? 0 : 1, wait: -Math.log(1 - dayRand(S.day + '|turn|' + d.key)()) / (w * w) };
+                })
+                .sort(function (p, q) {
+                    return p.after - q.after || p.wait - q.wait;
+                })
+                .forEach(function (x, k) {
+                    out[turns[k]] = x.d;
+                });
+        });
+        return out;
+    }
+
     // 候補を配置する順にする。重み → ラベルを表示した回数 → 合う場所の少ない種 → 日替わりの順で、同じ重みの中は group ごとに 1 種ずつ回す。
-    // 循環では、まだ表示されていない種を重みより先にする
+    // 合う場所の組が同じ種どうしは takeTurns が順を変える。循環では順を変えず、まだ表示されていない種を重みより先にする
     function orderCandidates(S, cands) {
         var o = S.o;
         var eff = S.eff;
@@ -1198,18 +1282,17 @@
             var t = d.activity === want ? 0 : (d.months || []).length && d.months.length <= 4 ? 1 : 2;
             return (w > 1 || (d.favor === true && w > 0) ? 0 : w >= 1 ? 3 : 6) + t;
         };
-        // この世界で種に合う場所の数。出現場所は、配置するときと同じく moodFor が決定する
-        var places = {};
+        // この世界で種に合う場所。出現場所は、配置するときと同じく moodFor が決定する
+        var spots = {};
         cands.forEach(function (d) {
             var a = moodFor(S, d);
-            var n = 0;
-            S.stages.forEach(function (st) {
+            var at = (spots[d.key] = []);
+            S.stages.forEach(function (st, si) {
                 zonesOf(st).forEach(function (z) {
                     if (isFlyer(d) && z.kind === 'air') return;
-                    if (matches(a.d, a.sp, z) && roomIn(S, st, z, a.d, a.sp, a.e, a.resting)) n++;
+                    if (matches(a.d, a.sp, z) && roomIn(S, st, z, a.d, a.sp, a.e, a.resting)) at.push(si + z.id);
                 });
             });
-            places[d.key] = n;
         });
         var seenOf = function (d) {
             return (o.seen && o.seen[d.key]) || 0;
@@ -1219,7 +1302,7 @@
                 return { d: d, i: i };
             })
             .sort(function (p, q) {
-                return seenOf(p.d) - seenOf(q.d) || places[p.d.key] - places[q.d.key] || p.i - q.i;
+                return seenOf(p.d) - seenOf(q.d) || spots[p.d.key].length - spots[q.d.key].length || p.i - q.i;
             })
             .map(function (x) {
                 return x.d;
@@ -1246,33 +1329,37 @@
             ordered = ordered
                 .filter(isNew)
                 .sort(function (p, q) {
-                    return places[p.key] - places[q.key];
+                    return spots[p.key].length - spots[q.key].length;
                 })
                 .concat(
                     ordered.filter(function (d) {
                         return !isNew(d);
                     }),
                 );
-        }
+        } else ordered = takeTurns(S, ordered, spots);
         // 飛ぶ種も地上と水の種も、この順のまま配置する。止まり場は 1 匹ごとに占有するので、飛ぶ種を後に回すと止まり場がなくなる
         return ordered;
     }
 
-    // 場所に配置する種の、この条件での出現場所と fauna.js へ渡す mood。戻り値は {d, sp, e, mood, resting}
+    // 場所に配置する種の、この条件での出現場所と fauna.js へ渡す mood。戻り値は {d, sp, e, mood, resting}。
+    // d は、出現場所の habitats と、描く絵を決定する rest と pose を設定した値で、Fauna.reach が体の範囲を求めるときにも使用する
     function moodFor(S, d0) {
         var ef = S.eff[d0.key];
         var sp = S.sprites[d0.key];
-        var e = bodyExt(S, d0.key);
         var fly = isFlyer(d0);
         // mode が rest なら、fauna.js は休む姿のまま移動させない。飛ぶ種は、mode が active で絵が idle の効果のときも止まり場で休み、空を飛び続けない
         var perchIdle = fly && ef.mode !== 'rest' && ef.anim === 'idle';
         var resting = ef.mode === 'rest' || perchIdle;
+        var pose = activeAnim(ef, sp);
+        var shown = {};
+        if (resting) shown.rest = perchIdle ? 'idle' : ef.anim && sp.anims && sp.anims[ef.anim] ? ef.anim : true;
+        if (pose) shown.pose = pose;
+        var e = bodyExt(S, d0.key, shown.rest);
         // 出現場所は効果の habitats で決定する。効果に habitats がないときと、habitats に合う場所がこの世界にないときは fieldHabitats で決定する
         var fh = fieldHabitats(d0, S.month);
-        if (Array.isArray(ef.habitats) && ef.habitats.length && fitsSomewhere(S, copy(d0, { habitats: ef.habitats.slice() }), sp, e, resting)) fh = ef.habitats;
-        var d = fh === d0.habitats ? d0 : copy(d0, { habitats: fh.slice() });
+        if (Array.isArray(ef.habitats) && ef.habitats.length && fitsSomewhere(S, copy(d0, copy(shown, { habitats: ef.habitats.slice() })), sp, e, resting)) fh = ef.habitats;
+        var d = copy(d0, copy(shown, { habitats: (fh || []).slice() }));
         var mood = {};
-        if (resting) mood.rest = perchIdle ? 'idle' : ef.anim && sp.anims && sp.anims[ef.anim] ? ef.anim : true;
         if (ef.pace && ef.pace !== 'normal') mood.pace = ef.pace;
         // mode が active で絵が idle の効果なら、pace を still にして休む時間を長くする
         else if (!resting && ef.anim === 'idle') mood.pace = 'still';
@@ -1383,7 +1470,7 @@
         // 休まない種には、morePerches が止まり場を追加する
         if (ids.length && !resting) st.perchers.push({ d: d, sp: sp, e: e, legs: legs, weight: weight });
         best.airs.forEach(function (z) {
-            ids.push(share(st, d.key, z));
+            ids.push(share(st, d, sp, z));
             var use = st.air[z.id] || (st.air[z.id] = { n: 0, load: 0 });
             use.n++;
             use.load += F.measure(sp).fpArea;
@@ -1430,8 +1517,8 @@
         });
     }
 
-    // 5) 地上と水の種。合う場所のうち、数の少ない区画にある場所へ配置する。a は moodFor の戻り値、d0 は生息地を変える前の値
-    function placeGrounded(S, a, d0) {
+    // 5) 地上と水の種。合う場所のうち、数の少ない区画にある場所へ配置する。a は moodFor の戻り値
+    function placeGrounded(S, a) {
         var d = a.d;
         var sp = a.sp;
         var e = a.e;
@@ -1448,28 +1535,31 @@
                 var here = st.fits.filter(function (f) {
                     return f.z === z;
                 }).length;
-                // 1 匹目は場所の右端から、2 匹目は左端から探す。plantAt が left の場所は逆。乱数は配置できる場所のみで引き、
-                // 配置できない種がいても、ほかの種の乱数を変えない
+                // 1 匹目は場所の右端から、2 匹目は左端から探す。plantAt が left の場所は逆
                 var end = (here + (z.plantAt === 'left' ? 1 : 0)) % 2 ? 0 : 1;
-                var fit = fitIn(S, st, z, d, sp, e, { d: d, sp: spE, need: needOf(d, sp, z, still || a.resting), at: z.at, end: end });
+                var fit = fitIn(S, st, z, d, sp, e, { d: d, sp: spE, still: still || a.resting, at: z.at, end: end });
                 if (!fit) return;
-                // 泳ぐ範囲が足りない水は、ほかに場所がないときのみ使用する
-                var score = (s.n + 0.5) / s.cap + here * 0.3 + S.rand() * 0.2 + (fit.tight ? 10 : 0);
+                // 移動できる長さのない水・枝・低木は、ほかに場所がないときのみ使用する。乱数は種と場所ごとに引き、ほかの種がいるかで変えない
+                var luck = dayRand(S.day + '|' + d.key + '|' + z.id)();
+                var score = (s.n + 0.5) / s.cap + here * 0.3 + luck * 0.2 + (fit.tight ? 10 : 0);
                 if (!choice || score < choice.score) choice = { st: st, fit: fit, score: score, s: s };
             });
         });
         if (!choice) return;
-        var extra = copy(a.mood, d !== d0 ? { habitats: d.habitats } : {});
+        var extra = copy(a.mood);
         if (still) {
             choice.st.still = choice.st.still || {};
             choice.st.still[d.key] = true;
         }
         // 植物・菌と、止まったまま移動しない motion の種は、飛ぶ種が回り込む体にする
         choice.fit.hard = still || !!motionOf(d).stays;
-        // 泳ぐ範囲が足りない水では、流れに向かって定位する魚のように、移動の絵のままその場に留まる
-        if (choice.fit.tight && !still && !a.resting) extra.pace = 'hold';
+        // 泳ぐ範囲が足りない水では、流れに向かって定位する魚のように、移動の絵のままその場に留まる。跳ぶ種は待機の姿で留まる
+        if (choice.fit.tight && !still && !a.resting) {
+            if (d.motion === 'hop') extra.rest = 'idle';
+            else extra.pace = 'hold';
+        }
         // 歩く種と跳ぶ種の範囲は、全部の種を配置した後に grow が広げる
-        choice.fit.grows = !still && !a.resting && !choice.fit.q.r.area;
+        choice.fit.grows = !still && !a.resting && !extra.rest && !choice.fit.q.r.area;
         put(S, choice.st, d, [take(choice.st, d.key, choice.fit)], extra);
         choice.s.n++;
         if (isBig) choice.s.big++;
@@ -1528,6 +1618,9 @@
                             more = true;
                         }
                     }
+                    var ends = footed(q, k0, k1);
+                    k0 = ends[0];
+                    k1 = ends[1];
                     var wider = k0 !== f.k0 || k1 !== f.k1 ? settle(st, q, k0, k1) : null;
                     if (wider) {
                         f.k0 = k0;
@@ -1659,7 +1752,7 @@
             if (!S.drawn[d0.key]) return;
             var a = moodFor(S, d0);
             if (isFlyer(d0)) placeFlyer(S, a);
-            else placeGrounded(S, a, d0);
+            else placeGrounded(S, a);
         });
         morePerches(S);
         grow(S);
@@ -1679,5 +1772,5 @@
         );
     }
 
-    root.FieldPlan = { plan: plan, effects: effects, extents: extents, reachKey: reachKey, MARGIN: MARGIN };
+    root.FieldPlan = { plan: plan, effects: effects, extents: extents, reachKey: reachKey, MARGIN: MARGIN, EDGE_GAP: EDGE_GAP };
 })(window);
